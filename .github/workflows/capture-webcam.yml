@@ -1,10 +1,13 @@
 name: Capture dusk webcam frame
 
+# GitHub delivers scheduled runs hours late and drops most of them, so instead of
+# aiming for sunset, any run that starts earlier in the day sleeps until then.
 on:
   schedule:
-    # Every 10 min, 22:00–02:59 UTC: covers sunset-30min in Colorado year-round
-    # (~16:05 MST in Dec to ~20:00 MDT in Jun). The script only saves once/day.
-    - cron: '*/10 22,23,0,1,2 * * *'
+    - cron: '23 * * * *'
+  workflow_run:   # extra chances to start before sunset
+    workflows: ['Fetch avalanche data', 'Fetch Sentinel-2 imagery']
+    types: [completed]
   workflow_dispatch:
     inputs:
       force:
@@ -14,16 +17,20 @@ on:
 
 permissions:
   contents: write
+  actions: write   # lets a run hand the wait over to a fresh run
 
 concurrency:
-  group: capture-webcam
+  group: capture-webcam${{ inputs.force && '-force' || '' }}
   cancel-in-progress: false
 
 jobs:
   capture:
     runs-on: ubuntu-latest
+    timeout-minutes: 350
     steps:
       - uses: actions/checkout@v4
+        with:
+          ref: main
 
       - name: Set up Python
         uses: actions/setup-python@v5
@@ -33,15 +40,42 @@ jobs:
       - name: Install dependencies
         run: pip install requests astral
 
-      - name: Capture
-        run: python .github/scripts/capture_webcam.py ${{ inputs.force && '--force' || '' }}
-
-      - name: Commit and push
+      - name: Write commit helper
         run: |
+          cat > "$RUNNER_TEMP/push.sh" <<'EOF'
+          set -e
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
           git add avi_conditions/data/webcam/ docs/avi_conditions/data/webcam/
           git diff --staged --quiet && exit 0
           git commit -m "chore: dusk webcam frame"
+          for i in 1 2 3; do
+            git pull --rebase && git push && exit 0
+            sleep 5
+          done
+          exit 1
+          EOF
+
+      - name: Capture now (interim daylight frame, or dusk if in window)
+        continue-on-error: ${{ !inputs.force }}   # a camera hiccup shouldn't cancel the wait
+        run: |
+          python .github/scripts/capture_webcam.py ${{ inputs.force && '--force' || '' }}
+          bash "$RUNNER_TEMP/push.sh"
+
+      - name: Wait for dusk
+        id: wait
+        if: ${{ !inputs.force }}
+        run: python .github/scripts/capture_webcam.py --wait
+
+      - name: Capture after waiting
+        if: ${{ !inputs.force && steps.wait.outputs.again != 'true' }}
+        run: |
           git pull --rebase
-          git push
+          python .github/scripts/capture_webcam.py
+          bash "$RUNNER_TEMP/push.sh"
+
+      - name: Hand the wait to a fresh run
+        if: ${{ steps.wait.outputs.again == 'true' }}
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh workflow run capture-webcam.yml --ref main

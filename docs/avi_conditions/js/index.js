@@ -46,7 +46,6 @@ const LOCATIONS = {
 };
 
 let webcamInterval = null;
-let webcamSunsetTimeout = null;
 
 ///////////////////////
 // CAIC helpers
@@ -369,13 +368,13 @@ async function setupRoadConditions(segments) {
   roadInterval = setInterval(refresh, 5 * 60_000);
 }
 
-// Live webcam by day; from 30 min before sunset until sunrise show the dusk
+// Live webcam by day; from ~30 min before sunset until sunrise show the latest
 // frame saved by .github/scripts/capture_webcam.py (the live image is black).
+// After sunset the live image is never shown, even if no frame was saved.
 const DUSK_LEAD_MS = 30 * 60 * 1000;
 
 function setupWebcam(key, lat, lon, webcams) {
-  if (webcamInterval)      clearInterval(webcamInterval);
-  if (webcamSunsetTimeout) clearTimeout(webcamSunsetTimeout);
+  if (webcamInterval) clearInterval(webcamInterval);
 
   const strip      = document.getElementById("webcam-strip");
   const webcamTime = document.getElementById("webcam-time");
@@ -393,56 +392,66 @@ function setupWebcam(key, lat, lon, webcams) {
     </figure>`).join('');
   const imgFor = cam => strip.querySelector(`img[data-cam="${cam.id}"]`);
 
-  const now      = new Date();
-  const today    = SunCalc.getTimes(now, lat, lon);
-  const pinStart = new Date(today.sunset - DUSK_LEAD_MS);
-  const fmtTime  = d => d.toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' });
-  // Re-run setup at the next switch point (pinStart by day, sunrise by night)
-  const rerunAt = when => {
-    webcamSunsetTimeout = setTimeout(() => setupWebcam(key, lat, lon, webcams), when - Date.now());
-  };
+  const fmtTime = d => d.toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' });
 
-  function showLive(note = '') {
-    const refresh = () => {
-      webcams.forEach(cam => { imgFor(cam).src = `${cam.url}?t=${Date.now()}`; });
-      webcamTime.textContent = `Live · fetched at ${fmtTime(new Date())}${note}`;
-    };
-    refresh();
-    webcamInterval = setInterval(refresh, 60_000);
+  function showLive() {
+    webcams.forEach(cam => {
+      const img = imgFor(cam);
+      img.style.display = '';
+      img.src = `${cam.url}?t=${Date.now()}`;
+    });
+    webcamTime.textContent = `Live · fetched at ${fmtTime(new Date())}`;
   }
 
-  async function showDusk(nextSunrise) {
+  async function loadFrame() {
     try {
       const res = await fetch(`data/webcam/${key}-dusk.json`, { cache: 'no-cache' });
-      if (!res.ok) throw new Error(res.status);
-      const meta = await res.json();
-      const captured = new Date(meta.captured);
-      // Must be this evening's frame (or last evening's, if it's before sunrise)
-      if (now - captured > 18 * 3600 * 1000 || captured > now) throw new Error('stale');
-      webcams.forEach(cam => {
-        imgFor(cam).src = meta.views?.includes(cam.id)
-          ? `data/webcam/${key}-${cam.id}-dusk.jpg?v=${encodeURIComponent(meta.captured)}`
-          : `${cam.url}?t=${Date.now()}`;
-      });
-      const day = captured.toDateString() === now.toDateString() ? 'today' : 'yesterday';
-      webcamTime.textContent =
-        `Pinned: ${day} at ${fmtTime(captured)} (before sunset) · live again at sunrise, ${fmtTime(nextSunrise)}`;
-    } catch {
-      showLive(' · no dusk snapshot yet');
-    }
+      return res.ok ? await res.json() : null;
+    } catch { return null; }
   }
 
-  if (now < today.sunrise) {                    // before dawn
-    showDusk(today.sunrise);
-    rerunAt(today.sunrise);
-  } else if (now >= pinStart) {                 // evening / night
-    const tomorrow = SunCalc.getTimes(new Date(now.getTime() + 864e5), lat, lon);
-    showDusk(tomorrow.sunrise);
-    rerunAt(tomorrow.sunrise);
-  } else {                                      // daytime
-    showLive();
-    rerunAt(pinStart);
+  function showFrame(meta, sunrise) {
+    const until = `live again at sunrise, ${fmtTime(sunrise)}`;
+    webcams.forEach(cam => {
+      const img = imgFor(cam);
+      const has = meta?.views?.includes(cam.id);
+      img.style.display = has ? '' : 'none';
+      const src = has && `data/webcam/${key}-${cam.id}-dusk.jpg?v=${encodeURIComponent(meta.captured)}`;
+      if (!has) img.removeAttribute('src');
+      else if (img.getAttribute('src') !== src) img.src = src;
+    });
+    if (!meta) {
+      webcamTime.textContent = `No daylight snapshot available · ${until}`;
+      return;
+    }
+    const captured = new Date(meta.captured);
+    const date = captured.toLocaleDateString([], { weekday: 'short', month: 'short', day: 'numeric' });
+    webcamTime.textContent = `Pinned: ${date} at ${fmtTime(captured)} · ${until}`;
   }
+
+  // Re-checked every minute rather than on a long timer: long timers stall while
+  // the computer sleeps, which would leave a tab on the live feed after dark.
+  let tickId = 0;
+  async function tick() {
+    const id    = ++tickId;
+    const now   = new Date();
+    const today = SunCalc.getTimes(now, lat, lon);
+    if (now >= today.sunrise && now < today.sunset - DUSK_LEAD_MS) return showLive();
+
+    const meta = await loadFrame();
+    // Superseded by a newer tick, or by a location switch
+    if (id !== tickId || !strip.contains(firstImg)) return;
+    const beforeSunset = now >= today.sunrise && now < today.sunset;
+    const fresh = meta && new Date(meta.captured) >= today.sunset - DUSK_LEAD_MS;
+    if (beforeSunset && !fresh) return showLive();   // still light; frame not in yet
+    const sunrise = now < today.sunrise
+      ? today.sunrise
+      : SunCalc.getTimes(new Date(now.getTime() + 864e5), lat, lon).sunrise;
+    showFrame(meta, sunrise);
+  }
+  const firstImg = imgFor(webcams[0]);
+  tick();
+  webcamInterval = setInterval(tick, 60_000);
 }
 
 ///////////////////////

@@ -1,17 +1,21 @@
 """Save a "dusk" webcam frame ~30 min before sunset for each location with a webcam.
 
-The page shows this saved frame from sunset-30min until sunrise instead of the
-live (dark) image. Runs every 10 min in the evening via capture-webcam.yml and
-only saves once per day, on the first run inside the capture window.
+From shortly before sunset until sunrise the page shows this saved frame instead
+of the live (dark) image. GitHub starts scheduled runs hours late, so we can't
+rely on one landing near sunset: any run that starts within MAX_WAIT of the
+target sleeps until it (--wait), in hops short enough for the 6 h job limit.
+Daylight runs also save an interim frame, so there is a fallback for the night.
 
-    python .github/scripts/capture_webcam.py          # capture if in window
+    python .github/scripts/capture_webcam.py          # capture if useful now
     python .github/scripts/capture_webcam.py --force  # capture now regardless
+    python .github/scripts/capture_webcam.py --wait   # sleep until target (one hop)
 
 Output: avi_conditions/data/webcam/<location>-<view>-dusk.jpg + <location>-dusk.json (mirrored to docs/)
 """
 import json
 import os
 import sys
+import time
 from datetime import datetime, timedelta, timezone
 
 import requests
@@ -33,7 +37,45 @@ WEBCAMS = {
 }
 
 LEAD = timedelta(minutes=30)      # target: 30 min before sunset
-WINDOW = timedelta(minutes=35)    # accept runs up to 35 min late (Actions cron often lags)
+MAX_WAIT = timedelta(hours=12, minutes=30)   # don't hold a runner longer than this
+HOP = timedelta(hours=5, minutes=15)         # one job's share of the wait
+
+
+def sun_times(name, cam, now):
+    loc = LocationInfo(name, "", TZ, cam["lat"], cam["lon"])
+    today = now.astimezone(loc.tzinfo).date()
+    s = sun(loc.observer, date=today, tzinfo=loc.tzinfo)
+    return today, s["sunrise"], s["sunset"]
+
+
+def have_dusk(name, today):
+    path = os.path.join(OUT_DIRS[0], f"{name}-dusk.json")
+    if not os.path.exists(path):
+        return False
+    with open(path) as fh:
+        meta = json.load(fh)
+    return meta.get("date") == today.isoformat() and meta.get("kind") == "dusk"
+
+
+def wait():
+    """Sleep toward the nearest pending target; report whether another hop is needed."""
+    now = datetime.now(timezone.utc)
+    targets = []
+    for name, cam in WEBCAMS.items():
+        today, _, sunset = sun_times(name, cam, now)
+        if not have_dusk(name, today) and now < sunset - LEAD:
+            targets.append(sunset - LEAD)
+    again = False
+    if targets and min(targets) - now <= MAX_WAIT:
+        left = min(targets) - now
+        again = left > HOP
+        print(f"waiting {min(left, HOP)} of {left}", flush=True)
+        time.sleep(min(left, HOP).total_seconds() + 1)
+    else:
+        print("nothing to wait for")
+    if os.environ.get("GITHUB_OUTPUT"):
+        with open(os.environ["GITHUB_OUTPUT"], "a") as fh:
+            fh.write(f"again={'true' if again else 'false'}\n")
 
 
 def main(force=False):
@@ -42,21 +84,14 @@ def main(force=False):
         os.makedirs(d, exist_ok=True)
 
     for name, cam in WEBCAMS.items():
-        loc = LocationInfo(name, "", TZ, cam["lat"], cam["lon"])
-        today_local = now.astimezone(loc.tzinfo).date()
-        sunset = sun(loc.observer, date=today_local, tzinfo=loc.tzinfo)["sunset"]
+        today_local, sunrise, sunset = sun_times(name, cam, now)
         target = sunset - LEAD
-
-        meta_path = os.path.join(OUT_DIRS[0], f"{name}-dusk.json")
-        already = False
-        if os.path.exists(meta_path):
-            with open(meta_path) as fh:
-                already = json.load(fh).get("date") == today_local.isoformat()
-
-        in_window = target <= now <= target + WINDOW
+        dusk = target <= now <= sunset
+        daylight = sunrise + LEAD <= now < target
+        already = have_dusk(name, today_local)
         print(f"{name}: sunset {sunset:%H:%M %Z}, target {target:%H:%M}, "
-              f"in_window={in_window}, already={already}")
-        if not force and (already or not in_window):
+              f"dusk={dusk}, daylight={daylight}, already={already}")
+        if not force and (already or not (dusk or daylight)):
             continue
 
         frames = {}
@@ -74,6 +109,7 @@ def main(force=False):
 
         meta = {
             "date": today_local.isoformat(),
+            "kind": "dusk" if dusk else "interim",
             "captured": now.isoformat(timespec="seconds"),
             "sunset": sunset.astimezone(timezone.utc).isoformat(timespec="seconds"),
             "views": sorted(frames),
@@ -88,4 +124,7 @@ def main(force=False):
 
 
 if __name__ == "__main__":
+    if "--wait" in sys.argv:
+        wait()
+        sys.exit()
     main(force="--force" in sys.argv)
