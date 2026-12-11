@@ -144,9 +144,10 @@ SCL_BARE = {4, 5}          # vegetation, not-vegetated
 SCL_SNOW = {11}
 
 # Legend classes (inches) and Web Mercator colours: one blue ramp, light → dark
-CLASS_BREAKS_IN = [0.5, 6, 12, 24, 36, 48, 60, 80]
-CLASS_COLORS = ["#cce3fd", "#9dc8f7", "#6aabf1", "#338ced", "#257de0",
-                "#2370cd", "#1757ac", "#0e3d7e"]
+# Fixed depth colour scale (inches → colour); the page uses the same stops
+CLASS_BREAKS_IN = [0.5, 6, 12, 18, 24, 36, 48, 66, 84, 102, 120]
+CLASS_COLORS = ["#f4f8fc", "#d6e7f5", "#a9cdec", "#5f9bdc", "#2c46c4", "#4b2ec4",
+                "#7a17c0", "#b70fb5", "#b01a6f", "#9a2343", "#8b4444"]
 OVERLAY_ALPHA = 200
 
 session = requests.Session()
@@ -655,12 +656,14 @@ def hex_rgb(h):
 
 
 def colourise(depth):
+    """Depth → RGBA, blending smoothly between CLASS_COLORS anchored at CLASS_BREAKS_IN
+    (under 0.5 in: transparent; beyond the last anchor: its colour)."""
+    stops = np.array(CLASS_BREAKS_IN, dtype=float)
+    rgb = np.array([hex_rgb(c) for c in CLASS_COLORS], dtype=float)
     rgba = np.zeros(depth.shape + (4,), dtype="uint8")
-    cls = np.digitize(depth, CLASS_BREAKS_IN) - 1          # −1 below 0.5 in: transparent
-    for i, col in enumerate(CLASS_COLORS):
-        m = cls == i
-        rgba[m, :3] = hex_rgb(col)
-        rgba[m, 3] = OVERLAY_ALPHA
+    for ch in range(3):
+        rgba[..., ch] = np.round(np.interp(depth, stops, rgb[:, ch]))
+    rgba[..., 3] = np.where(depth >= stops[0], OVERLAY_ALPHA, 0)
     return rgba
 
 
@@ -901,6 +904,10 @@ def run_location(name, loc, all_stations):
         "loo": loo,
         "sentinel2": s2,
         "area": {"median_in": int(np.median(depth_in)), "p90_in": int(np.percentile(depth_in, 90)),
+                 "range_in": [int(depth_in[depth_in >= 1].min()) if (depth_in >= 1).any() else 0,
+                              int(depth_in.max())],
+                 "p2_in": int(np.percentile(depth_in[depth_in >= 1], 2)) if (depth_in >= 1).any() else 0,
+                 "p98_in": int(np.percentile(depth_in[depth_in >= 1], 98)) if (depth_in >= 1).any() else 0,
                  "elev_ft": [int(elev_ft.min()), int(elev_ft.max())]},
         "dem": dem_sources,
         "treeline_ft": int(treeline_ft),

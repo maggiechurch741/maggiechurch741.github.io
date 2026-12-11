@@ -853,7 +853,8 @@ function sdLoadValues(locKey, bounds) {
     }
     sdDepthRange = [lo, hi];
     sdValues = t;
-    sdShowLegend();
+    if (sdLayer === 'depth') sdShowLayer(sdManifest.locations[locKey]);
+    else sdShowLegend();
   });
   sdReadPng(`data/snowdepth/${locKey}_classes.png?v=${v}`, bounds, t => {
     sdClasses = t;
@@ -865,7 +866,7 @@ function sdLoadValues(locKey, bounds) {
 function sdShowLegend() {
   const el = document.getElementById('snowdepth-legend');
   if (sdLayer === 'depth') {
-    if (sdDepthRange) sdLegend(sdManifest.legend, ...sdDepthRange);
+    sdLegend();
     return;
   }
   const list = sdLayer === 'surface' ? sdManifest.surface_classes : sdManifest.shark_classes;
@@ -888,8 +889,11 @@ function sdShowLayer(entry) {
     b.classList.toggle('active', b.dataset.layer === sdLayer);
     b.disabled = !layers.includes(b.dataset.layer);
   });
-  const file = sdLayer === 'depth' ? `${sdLocKey}.png` : `${sdLocKey}_${sdLayer}.png`;
-  sdOverlay = L.imageOverlay(`data/snowdepth/${file}?v=${encodeURIComponent(sdManifest.generated)}`, entry.bounds, {
+  const src = sdLayer === 'depth'
+    ? sdDepthImage()   // null until the values image has loaded; sdLoadValues calls back
+    : `data/snowdepth/${sdLocKey}_${sdLayer}.png?v=${encodeURIComponent(sdManifest.generated)}`;
+  if (!src) { sdShowLegend(); return; }
+  sdOverlay = L.imageOverlay(src, entry.bounds, {
     pane: 'snowdepth', opacity: 0.85,
     attribution: 'Depth from NRCS SNOTEL; terrain USGS 3DEP; ESA WorldCover; weather Open-Meteo',
   }).addTo(sdMap);
@@ -903,15 +907,53 @@ document.getElementById('snowdepth-layers').addEventListener('click', e => {
   sdShowLayer(sdManifest?.locations?.[sdLocKey]);
 });
 
-function sdLegend(legend, lo, hi) {
-  const { breaks_in: b, colors } = legend;
-  const label = i => (i === b.length - 1 ? `${b[i]}+` : `${i === 0 ? '<' + b[1] : b[i] + '–' + b[i + 1]}`);
-  const cls = v => b.filter(x => v >= x).length - 1;   // which colour a depth gets
-  const [from, to] = hi >= lo ? [cls(lo), cls(hi)] : [0, colors.length - 1];
+// Depth colours run the full blue scale from the shallowest to the deepest spot across
+// all sites, so the same colour means the same depth on every tab.
+// Fixed depth scale (inches → colour), the same at every site and in every season:
+// white → light blue to 18", darker blues to 24", then purple → magenta → crimson to 120", brown beyond.
+const DEPTH_STOPS = [
+  [0, '#f4f8fc'], [6, '#d6e7f5'], [12, '#a9cdec'], [18, '#5f9bdc'], [24, '#2c46c4'],
+  [36, '#4b2ec4'], [48, '#7a17c0'], [66, '#b70fb5'], [84, '#b01a6f'], [102, '#9a2343'], [120, '#8b4444'],
+].map(([v, c]) => [v, [1, 3, 5].map(i => parseInt(c.slice(i, i + 2), 16))]);
+const DEPTH_MAX = DEPTH_STOPS[DEPTH_STOPS.length - 1][0];
+
+function sdRamp(v) {   // → [r, g, b]
+  if (v <= 0) return DEPTH_STOPS[0][1];
+  if (v >= DEPTH_MAX) return DEPTH_STOPS[DEPTH_STOPS.length - 1][1];
+  const i = DEPTH_STOPS.findIndex(([x], k) => v >= x && v < DEPTH_STOPS[k + 1][0]);
+  const [x0, c0] = DEPTH_STOPS[i], [x1, c1] = DEPTH_STOPS[i + 1];
+  const f = (v - x0) / (x1 - x0);
+  return c0.map((c, k) => Math.round(c + f * (c1[k] - c)));
+}
+
+// Colour the depth grid in the page from the values image
+function sdDepthImage() {
+  if (!sdValues) return null;
+  const { w, h, px } = sdValues;
+  const c = document.createElement('canvas');
+  c.width = w; c.height = h;
+  const ctx = c.getContext('2d');
+  const img = ctx.createImageData(w, h);
+  for (let i = 0; i < px.length; i += 4) {
+    const d = px[i];
+    if (d === 255 || d < 1) continue;            // no data / no snow: transparent
+    const [r, g, b] = sdRamp(d);
+    img.data[i] = r; img.data[i + 1] = g; img.data[i + 2] = b; img.data[i + 3] = 210;
+  }
+  ctx.putImageData(img, 0, 0);
+  return c.toDataURL();
+}
+
+// Gradient bar for the fixed scale, ticks at the colour changes
+function sdLegend() {
+  const pct = v => (100 * v / DEPTH_MAX).toFixed(1);
+  const steps = [];
+  for (let v = 0; v <= DEPTH_MAX; v += 2) steps.push(`rgb(${sdRamp(v).join(',')}) ${pct(v)}%`);
+  const ticks = [[0, '0'], [18, '18"'], [48, '48"'], [84, '84"'], [120, '120"+']];
   document.getElementById('snowdepth-legend').innerHTML =
-    '<span class="sd-legend-title">inches</span>' +
-    colors.map((c, i) => (i < from || i > to ? '' :
-      `<span class="sd-key"><i style="background:${c}"></i>${label(i)}</span>`)).join('');
+    `<span class="sd-legend-title">inches</span>
+     <span class="sd-ramp"><i style="background:linear-gradient(to right, ${steps.join(', ')})"></i>
+       <span class="sd-ramp-ticks">${ticks.map(([v, t]) => `<span style="left:${pct(v)}%">${t}</span>`).join('')}</span></span>`;
 }
 
 // CAIC field reports that give a snow depth (HS) are the only measurements away from
