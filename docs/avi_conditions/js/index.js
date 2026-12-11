@@ -883,7 +883,7 @@ function sdShowLegend() {
 function sdShowLayer(entry) {
   if (sdOverlay) { sdMap.removeLayer(sdOverlay); sdOverlay = null; }
   if (!entry) return;
-  const layers = entry.layers || ['depth'];
+  const layers = (entry.layers || ['depth']).filter(l => l !== 'sharks');   // sharks layer not shown
   if (!layers.includes(sdLayer)) sdLayer = 'depth';
   document.querySelectorAll('#snowdepth-layers button').forEach(b => {
     b.classList.toggle('active', b.dataset.layer === sdLayer);
