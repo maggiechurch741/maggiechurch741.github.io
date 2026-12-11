@@ -100,6 +100,58 @@
       <p class="sentinel-hint">Drop a GPX or GeoJSON route on the map to overlay it ·
         <a id="sentinel-copernicus" target="_blank">open in Copernicus Browser</a></p>
     </section>
+
+    <!-- Modelled snow depth over the route area (.github/scripts/estimate_snow_depth.py) -->
+    <section id="snowdepth">
+      <h2>Estimated Snow Depth</h2>
+      <p id="snowdepth-meta">Loading estimate…</p>
+      <div id="snowdepth-map"></div>
+      <div id="snowdepth-legend"></div>
+      <table id="snowdepth-routes">
+        <thead><tr><th>Route</th><th>Typical</th><th>Range</th><th>Deepest</th><th>Flat clearing</th></tr></thead>
+        <tbody></tbody>
+      </table>
+      <details id="snowdepth-method">
+        <summary>How this is estimated</summary>
+        <div id="snowdepth-method-body"></div>
+      </details>
+    </section>
+
+    <!-- Viewer conditions reports (sent to a Google Form; see REPORT_FORM in js/index.js) -->
+    <section id="reports">
+      <h2>Conditions Reports</h2>
+      <div id="recent-reports"></div>
+      <p class="reports-intro">Been out recently? Share what you saw near <span id="reports-location"></span>.</p>
+      <form id="report-form">
+        <div class="report-row">
+          <label>Date observed <input type="date" name="date" required></label>
+          <label>Area / route <input type="text" name="area" maxlength="120" placeholder="e.g. Montgomery Pass"></label>
+        </div>
+        <fieldset>
+          <legend>Signs of instability</legend>
+          <label><input type="checkbox" name="signs" value="Recent avalanches"> Recent avalanches</label>
+          <label><input type="checkbox" name="signs" value="Shooting cracks"> Shooting cracks</label>
+          <label><input type="checkbox" name="signs" value="Collapsing / whumpfing"> Collapsing / whumpfing</label>
+          <label><input type="checkbox" name="signs" value="None observed"> None observed</label>
+        </fieldset>
+        <label>Snow surface
+          <select name="surface">
+            <option value="">—</option>
+            <option>Powder</option>
+            <option>Wind-affected</option>
+            <option>Crust</option>
+            <option>Wet / corn</option>
+            <option>Mixed</option>
+          </select>
+        </label>
+        <label>Notes <textarea name="notes" rows="3" maxlength="1500" placeholder="Snowpack, wind, travel, anything useful to the next person"></textarea></label>
+        <label>Name (optional) <input type="text" name="reporter" maxlength="60"></label>
+        <!-- honeypot: hidden from people, bots tend to fill it -->
+        <input type="text" name="website" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+        <button type="submit">Submit report</button>
+        <p id="report-status" role="status"></p>
+      </form>
+    </section>
   </div>
 
 </main>

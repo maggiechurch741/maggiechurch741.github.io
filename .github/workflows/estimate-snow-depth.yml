@@ -1,0 +1,47 @@
+name: Estimate snow depth
+
+on:
+  schedule:
+    - cron: '17 */3 * * *'   # every 3 hours; SNOTEL reports hourly
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: estimate-snow-depth
+  cancel-in-progress: false
+
+jobs:
+  estimate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      AWS_NO_SIGN_REQUEST: 'YES'
+      GDAL_DISABLE_READDIR_ON_OPEN: EMPTY_DIR
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Install dependencies
+        run: pip install requests numpy pillow rasterio
+
+      - name: Estimate
+        run: python .github/scripts/estimate_snow_depth.py
+
+      - name: Commit and push
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add -A avi_conditions/data/snowdepth/ docs/avi_conditions/data/snowdepth/
+          git diff --staged --quiet && exit 0
+          git commit -m "chore: update snow depth estimate"
+          for i in 1 2 3; do
+            git pull --rebase && git push && exit 0
+            sleep 5
+          done
+          exit 1

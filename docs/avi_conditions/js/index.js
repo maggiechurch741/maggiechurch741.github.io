@@ -48,6 +48,40 @@ const LOCATIONS = {
 let webcamInterval = null;
 
 ///////////////////////
+// Conditions-report survey → Google Form
+//
+// GitHub Pages can't store anything, so submissions go to a Google Form you own
+// (responses land in its linked Google Sheet). Setup:
+//  1. Make a Google Form with these questions, titled exactly as below:
+//       Location (short answer) · Date observed (short answer) · Area / route (short answer)
+//       Signs of instability (checkboxes: Recent avalanches, Shooting cracks,
+//         Collapsing / whumpfing, None observed)
+//       Snow surface (multiple choice: Powder, Wind-affected, Crust, Wet / corn, Mixed)
+//       Notes (paragraph) · Name (short answer)
+//     Option text must match the page's options exactly. Turn off "Collect email".
+//  2. ⋮ → "Get pre-filled link", fill every field, copy the link: each
+//     "entry.123456789" in it is a field id below; formId is the part after /d/e/.
+//  3. Optional, to list recent reports on the page: in the response Sheet,
+//     File → Share → Publish to web → the responses sheet as CSV; paste the URL.
+//     Anything submitted then shows publicly, so check the Sheet now and then.
+// Until formId is filled in, the form shows but is disabled.
+
+const REPORT_FORM = {
+  formId: '',
+  fields: {
+    location: 'entry.',
+    date:     'entry.',
+    area:     'entry.',
+    signs:    'entry.',
+    surface:  'entry.',
+    notes:    'entry.',
+    name:     'entry.',
+  },
+  sheetCsvUrl: '',
+  recentCount: 5,
+};
+
+///////////////////////
 // CAIC helpers
 
 function pointInRing(lat, lon, ring) {
@@ -729,6 +763,269 @@ async function loadSentinel(locKey, loc) {
 }
 
 ///////////////////////
+// Snow-depth estimate — grids are made by .github/scripts/estimate_snow_depth.py
+// (data/snowdepth/manifest.json + <location>.png colour overlay and
+// <location>_values.png, whose grey level is the depth in whole inches).
+
+let sdMap = null, sdOverlay = null, sdRoutes = null, sdStations = null;
+let sdManifest = null, sdValues = null, sdTip = null;
+
+function sdInitMap() {
+  sdMap = L.map('snowdepth-map', { zoomSnap: 0.25 });
+  L.tileLayer('https://{s}.tile.opentopomap.org/{z}/{x}/{y}.png', {
+    maxZoom: 17, attribution: 'Map © OpenTopoMap (CC-BY-SA), © OpenStreetMap contributors',
+  }).addTo(sdMap);
+  sdMap.createPane('snowdepth').style.zIndex = 350;
+  sdRoutes = L.featureGroup().addTo(sdMap);
+  sdStations = L.featureGroup().addTo(sdMap);
+  sdTip = L.tooltip({ direction: 'top', offset: [0, -6], className: 'sd-tip' });
+  sdMap.on('mousemove', e => {
+    const v = sdValueAt(e.latlng);
+    if (v == null) { sdMap.closeTooltip(sdTip); return; }
+    sdTip.setLatLng(e.latlng).setContent(v === 0 ? 'little or none' : `~${v} in`);
+    if (!sdMap.hasLayer(sdTip)) sdTip.addTo(sdMap);
+  });
+  sdMap.on('mouseout', () => sdMap.closeTooltip(sdTip));
+}
+
+// Depth under a map position, read from the values PNG (null = outside the grid)
+function sdValueAt(latlng) {
+  if (!sdValues) return null;
+  const { ctx, w, h, nw, se } = sdValues;
+  const p = L.CRS.EPSG3857.project(latlng);
+  const col = Math.floor((p.x - nw.x) / (se.x - nw.x) * w);
+  const row = Math.floor((p.y - nw.y) / (se.y - nw.y) * h);
+  if (col < 0 || row < 0 || col >= w || row >= h) return null;
+  const v = ctx.getImageData(col, row, 1, 1).data[0];
+  return v === 255 ? null : v;
+}
+
+function sdLoadValues(locKey, bounds) {
+  sdValues = null;
+  const img = new Image();
+  img.onload = () => {
+    const c = document.createElement('canvas');
+    c.width = img.width; c.height = img.height;
+    const ctx = c.getContext('2d', { willReadFrequently: true });
+    ctx.drawImage(img, 0, 0);
+    sdValues = {
+      ctx, w: img.width, h: img.height,
+      nw: L.CRS.EPSG3857.project(L.latLng(bounds[1][0], bounds[0][1])),
+      se: L.CRS.EPSG3857.project(L.latLng(bounds[0][0], bounds[1][1])),
+    };
+  };
+  img.src = `data/snowdepth/${locKey}_values.png?v=${encodeURIComponent(sdManifest.generated)}`;
+}
+
+function sdLegend(legend) {
+  const { breaks_in: b, colors } = legend;
+  const label = i => (i === b.length - 1 ? `${b[i]}+` : `${i === 0 ? '<' + b[1] : b[i] + '–' + b[i + 1]}`);
+  document.getElementById('snowdepth-legend').innerHTML =
+    '<span class="sd-legend-title">inches</span>' +
+    colors.map((c, i) => `<span class="sd-key"><i style="background:${c}"></i>${label(i)}</span>`).join('');
+}
+
+function sdMethod(entry) {
+  const st = entry.stations;
+  const loo = entry.loo || {};
+  const fmt = k => loo[k] ? `±${loo[k].rmse_in} in` : '—';
+  const rose = Object.entries(entry.wind.rose).sort((a, b) => b[1] - a[1]);
+  const compass = d => ['N', 'NE', 'E', 'SE', 'S', 'SW', 'W', 'NW'][Math.round(+d / 45) % 8];
+  const topWinds = rose.filter(([, p]) => p >= 0.15).map(([d, p]) => `${compass(d)} ${Math.round(p * 100)}%`).join(', ');
+  const s2 = entry.sentinel2 || {};
+  const s2Text = !s2.date ? 'No clear Sentinel-2 pass in the last 20 days, so no satellite check was applied.'
+    : s2.used ? `Open ground that the ${s2.date} Sentinel-2 pass saw as bare is set to zero (SNOTEL shows ${s2.network_change_since_in} in change since then).`
+    : `The ${s2.date} Sentinel-2 pass was not applied: SNOTEL shows ${s2.network_change_since_in ?? '?'} in of change since, so it is out of date.`;
+  document.getElementById('snowdepth-method-body').innerHTML = `
+    <p><b>1. Elevation.</b> Depth at the ${st.length} SNOTEL sites within ${entry.radius_km} km is
+      fitted against elevation (${entry.trend.in_per_1000ft} in more per 1,000 ft today, weighted toward nearer
+      sites). That gives the depth a flat, sheltered clearing would hold at each spot's elevation; above
+      ${entry.trend.capped_above_ft.toLocaleString()} ft it is held flat rather than extrapolated.</p>
+    <p><b>2. Local differences.</b> What the trend misses at each site is spread out by distance, fading
+      to nothing ~15 km from any site.</p>
+    <p><b>3. Wind and terrain.</b> In open terrain, lee slopes and gullies gain snow and ridges and windward
+      slopes lose it, using a shelter index (Winstral's Sx) and this season's snow-moving winds
+      (${topWinds || 'mostly westerly'}). Forest gets a small interception loss instead, and slopes steeper
+      than ~30° shed snow. These adjustments are educated guesses, not calibrated.</p>
+    <p><b>4. Satellite check.</b> ${s2Text}</p>
+    <p><b>Check.</b> Predicting each SNOTEL from the others: this model ${fmt('model')}, the nearest
+      site ${fmt('nearest')}, a plain distance average ${fmt('idw')} (typical error, inches). That tests steps
+      1–2 only; nothing measures the wind adjustment.</p>
+    <p class="sd-warn">A rough guide to where the snow is, not a measurement. It can't see
+      a wind slab or a weak layer: read the CAIC forecast.</p>`;
+}
+
+async function loadSnowDepth(locKey, loc) {
+  if (!sdMap) sdInitMap();
+  sdRoutes.clearLayers();
+  sdStations.clearLayers();
+  if (sdOverlay) { sdMap.removeLayer(sdOverlay); sdOverlay = null; }
+  sdValues = null;
+  const meta = document.getElementById('snowdepth-meta');
+  const tbody = document.querySelector('#snowdepth-routes tbody');
+  tbody.innerHTML = '';
+
+  if (!sdManifest) {
+    try {
+      const r = await fetch('data/snowdepth/manifest.json', { cache: 'no-cache' });
+      sdManifest = r.ok ? await r.json() : null;
+    } catch { sdManifest = null; }
+  }
+  const entry = sdManifest?.locations?.[locKey];
+  if (!entry) {
+    sdMap.setView([loc.lat, loc.lon], 12);
+    meta.textContent = sdManifest
+      ? 'No estimate for this location yet.'
+      : 'Not computed yet — run the "Estimate snow depth" GitHub Action.';
+    return;
+  }
+
+  const v = encodeURIComponent(sdManifest.generated);
+  sdOverlay = L.imageOverlay(`data/snowdepth/${locKey}.png?v=${v}`, entry.bounds, {
+    pane: 'snowdepth', opacity: 0.85,
+    attribution: 'Depth from NRCS SNOTEL; terrain Copernicus DEM; ESA WorldCover; wind Open-Meteo',
+  }).addTo(sdMap);
+  sdLoadValues(locKey, entry.bounds);
+  sdMap.fitBounds(entry.bounds);
+  sdLegend(sdManifest.legend);
+
+  entry.stations.forEach(s => {
+    if (!L.latLngBounds(entry.bounds).pad(0.15).contains([s.lat, s.lon])) return;
+    L.circleMarker([s.lat, s.lon], {
+      radius: 6, color: '#5c4400', weight: 2, fillColor: '#ffd60a', fillOpacity: 1,
+    }).bindTooltip(`SNOTEL ${s.name} · ${Math.round(s.elev_ft).toLocaleString()} ft · ${Math.round(s.depth_in)} in`,
+      { direction: 'top', offset: [0, -6] }).addTo(sdStations);
+  });
+
+  fetch(`data/routes/${locKey}.geojson`)
+    .then(r => (r.ok ? r.json() : null))
+    .then(gj => gj && L.geoJSON(gj, {
+      style: { color: '#ff3b30', weight: 3, opacity: 0.9 },
+      onEachFeature: (f, l) => f.properties?.name && l.bindTooltip(f.properties.name, { sticky: true }),
+    }).addTo(sdRoutes))
+    .catch(() => {});
+
+  entry.routes.forEach(r => {
+    const row = document.createElement('tr');
+    row.innerHTML = `<td>${escHtml(r.name)}<br><span class="sd-sub">${r.elev_ft[0].toLocaleString()}–${r.elev_ft[1].toLocaleString()} ft</span></td>
+      <td>${r.median_in} in</td><td>${r.p10_in}–${r.p90_in} in</td><td>${r.max_in} in</td>
+      <td class="sd-sub">${r.flat_median_in} in</td>`;
+    tbody.appendChild(row);
+  });
+
+  const asOf = entry.stations.map(s => s.as_of).filter(Boolean).sort().pop() || '';
+  const hoursAgo = Math.round((Date.now() - new Date(sdManifest.generated)) / 36e5);
+  meta.textContent = `From ${entry.stations.length} SNOTEL sites (latest reading ${asOf.slice(5, 16)}) · ` +
+    `updated ${hoursAgo < 1 ? 'within the hour' : hoursAgo + ' h ago'} · hover the map for a value. ` +
+    '"Flat clearing" is the same spot before the wind and terrain adjustment.';
+  sdMethod(entry);
+}
+
+///////////////////////
+// Conditions reports
+
+let reportLocation = null;
+let reportRowsP = null;   // published sheet, fetched once per page view
+
+const escHtml = t => String(t ?? '').replace(/[&<>"']/g, c =>
+  ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+
+// Minimal CSV parser (quoted fields may hold commas, quotes and newlines)
+function parseCsv(text) {
+  const rows = [];
+  let row = [], field = '', quoted = false;
+  for (let i = 0; i < text.length; i++) {
+    const c = text[i];
+    if (quoted) {
+      if (c === '"' && text[i + 1] === '"') { field += '"'; i++; }
+      else if (c === '"') quoted = false;
+      else field += c;
+    } else if (c === '"') quoted = true;
+    else if (c === ',') { row.push(field); field = ''; }
+    else if (c === '\n') { row.push(field); rows.push(row); row = []; field = ''; }
+    else if (c !== '\r') field += c;
+  }
+  if (field || row.length) { row.push(field); rows.push(row); }
+  const [header, ...body] = rows;
+  return body.map(r => Object.fromEntries(header.map((h, i) => [h.trim(), r[i] ?? ''])));
+}
+
+async function showRecentReports(loc) {
+  const el = document.getElementById('recent-reports');
+  if (!REPORT_FORM.sheetCsvUrl) { el.innerHTML = ''; return; }
+  el.innerHTML = '<p class="reports-empty">Loading reports…</p>';
+  reportRowsP ??= fetch(REPORT_FORM.sheetCsvUrl)
+    .then(r => { if (!r.ok) throw new Error(r.status); return r.text(); })
+    .then(parseCsv);
+  try {
+    const rows = await reportRowsP;
+    if (reportLocation !== loc) return;   // tab changed while loading
+    const mine = rows.filter(r => r['Location'] === loc.label).reverse().slice(0, REPORT_FORM.recentCount);
+    el.innerHTML = mine.length
+      ? mine.map(r => `
+          <div class="report-card">
+            <div class="report-meta">${escHtml(r['Date observed'])}${r['Area / route'] ? ` · ${escHtml(r['Area / route'])}` : ''}${r['Name'] ? ` · ${escHtml(r['Name'])}` : ''}</div>
+            ${r['Signs of instability'] ? `<div class="report-signs${r['Signs of instability'] === 'None observed' ? ' none' : ''}">${escHtml(r['Signs of instability'])}</div>` : ''}
+            ${r['Snow surface'] ? `<div class="report-meta">Surface: ${escHtml(r['Snow surface'])}</div>` : ''}
+            ${r['Notes'] ? `<p>${escHtml(r['Notes'])}</p>` : ''}
+          </div>`).join('')
+      : `<p class="reports-empty">No reports yet for ${escHtml(loc.label)}.</p>`;
+  } catch {
+    if (reportLocation === loc) el.innerHTML = '<p class="reports-empty">Couldn\'t load recent reports.</p>';
+  }
+}
+
+function setupReports(loc) {
+  reportLocation = loc;
+  document.getElementById('reports-location').textContent = loc.label;
+  const form = document.getElementById('report-form');
+  if (!form.date.value) form.date.value = new Date().toLocaleDateString('en-CA');   // YYYY-MM-DD
+  if (REPORT_FORM.formId) document.getElementById('report-status').textContent = '';
+  showRecentReports(loc);
+}
+
+(function initReportForm() {
+  const form = document.getElementById('report-form');
+  const status = document.getElementById('report-status');
+  if (!form) return;
+  if (!REPORT_FORM.formId) {
+    form.querySelectorAll('input, select, textarea, button').forEach(x => x.disabled = true);
+    status.textContent = 'Reports aren\'t open yet.';
+    return;
+  }
+  form.addEventListener('submit', async e => {
+    e.preventDefault();
+    if (form.website.value) return;   // honeypot tripped
+    const f = REPORT_FORM.fields;
+    const body = new URLSearchParams();
+    body.append(f.location, reportLocation.label);
+    body.append(f.date, form.date.value);
+    body.append(f.area, form.area.value.trim());
+    form.querySelectorAll('input[name="signs"]:checked').forEach(cb => body.append(f.signs, cb.value));
+    if (form.surface.value) body.append(f.surface, form.surface.value);
+    body.append(f.notes, form.notes.value.trim());
+    body.append(f.name, form.reporter.value.trim());
+
+    const button = form.querySelector('button');
+    button.disabled = true;
+    status.textContent = 'Sending…';
+    try {
+      // Google Forms sends no CORS headers, so the reply can't be read;
+      // a network error is the only failure we can detect.
+      await fetch(`https://docs.google.com/forms/d/e/${REPORT_FORM.formId}/formResponse`,
+                  { method: 'POST', mode: 'no-cors', body });
+      form.reset();
+      form.date.value = new Date().toLocaleDateString('en-CA');
+      status.textContent = 'Thanks! Your report should appear here within a few minutes.';
+    } catch {
+      status.textContent = 'Couldn\'t send — check your connection and try again.';
+    } finally {
+      button.disabled = false;
+    }
+  });
+})();
+
+///////////////////////
 // Load a location
 
 function loadLocation(loc) {
@@ -786,10 +1083,14 @@ function loadLocation(loc) {
   // Sentinel-2 map
   const locKey = Object.keys(LOCATIONS).find(k => LOCATIONS[k] === loc);
   loadSentinel(locKey, loc);
+  loadSnowDepth(locKey, loc);
 
   // Webcam
   setupWebcam(locKey, lat, lon, webcams);
   setupRoadConditions(loc.roadSegments);
+
+  // Viewer conditions reports
+  setupReports(loc);
 
   // SNOTEL
   loadSnotel(snotelStation)

@@ -96,11 +96,13 @@ header h1 {
   .left-column, .right-column { display: contents; }
   #snotel-container          { order: 1; }
   #sentinel                  { order: 2; }
+  #snowdepth                 { order: 2; }
   #webcam                    { order: 3; }
   #chart-container           { order: 4; }
   #caic-container            { order: 10; }
   #caic-discussion-container { order: 11; }
   #caic-photos-container     { order: 12; }
+  #reports                   { order: 5; }
 }
 
 /* ── Cards ────────────────────────────────────────────────── */
@@ -399,3 +401,79 @@ td img { width: 36px; border-radius: 4px; }
 #sentinel-map.dragging { outline: 3px dashed #ff3b30; outline-offset: -3px; }
 
 #sentinel .sentinel-hint { margin-top: 0.4rem; }
+
+/* ── Snow-depth estimate ─────────────────────────────────── */
+#snowdepth > p { font-size: 0.8rem; color: #6b7686; margin-bottom: 0.5rem; }
+#snowdepth-map { width: 100%; height: 480px; border-radius: 6px; }
+#snowdepth-legend {
+  display: flex; flex-wrap: wrap; align-items: center; gap: 0.25rem 0.75rem;
+  margin: 0.5rem 0 0.75rem; font-size: 0.75rem; color: #4a5565;
+}
+.sd-legend-title { color: #6b7686; }
+.sd-key { display: inline-flex; align-items: center; gap: 0.3rem; }
+.sd-key i { width: 14px; height: 10px; border-radius: 2px; display: inline-block; }
+#snowdepth-routes td, #snowdepth-routes th { padding: 0.4rem 0.6rem; font-size: 0.85rem; }
+.sd-sub { color: #6b7686; font-size: 0.75rem; }
+#snowdepth-method { margin-top: 0.75rem; font-size: 0.8rem; color: #4a5565; }
+#snowdepth-method summary { cursor: pointer; color: #1f3a5f; }
+#snowdepth-method p { margin-top: 0.5rem; line-height: 1.45; }
+#snowdepth-method .sd-warn { color: #8a4b00; }
+.sd-tip { font-weight: 600; }
+
+/* ── Conditions reports ───────────────────────────────────── */
+.reports-intro { font-size: 0.85rem; color: #4a5565; }
+.reports-empty { font-size: 0.8rem; color: #9aa5b4; }
+
+#recent-reports { display: flex; flex-direction: column; gap: 0.5rem; }
+#recent-reports:empty { display: none; }
+.report-card {
+  padding: 0.55rem 0.7rem;
+  background: #f5f8f8;
+  border: 1px solid #e1eaea;
+  border-radius: 8px;
+  font-size: 0.85rem;
+}
+.report-card p { margin-top: 0.25rem; line-height: 1.45; white-space: pre-line; }
+.report-meta { font-size: 0.75rem; color: #6b7686; }
+.report-signs { font-weight: 600; color: #8a3b12; font-size: 0.82rem; margin-top: 0.15rem; }
+.report-signs.none { color: #2f5f5f; }
+
+#report-form { display: flex; flex-direction: column; gap: 0.6rem; font-size: 0.85rem; }
+#report-form label { display: flex; flex-direction: column; gap: 0.2rem; color: #4a5565; }
+.report-row { display: grid; grid-template-columns: 1fr; gap: 0.6rem; }
+@media (min-width: 600px) { .report-row { grid-template-columns: 180px 1fr; } }
+
+#report-form input[type="text"], #report-form input[type="date"],
+#report-form select, #report-form textarea {
+  font: inherit;
+  padding: 0.4rem 0.55rem;
+  border: 1px solid #d5dbe3;
+  border-radius: 6px;
+  background: #fff;
+  color: #1f2933;
+}
+#report-form textarea { resize: vertical; }
+#report-form input:focus, #report-form select:focus, #report-form textarea:focus {
+  outline: 2px solid #5ecfb1; outline-offset: -1px;
+}
+
+#report-form fieldset { border: none; display: flex; flex-wrap: wrap; gap: 0.3rem 1rem; }
+#report-form legend { color: #4a5565; margin-bottom: 0.3rem; }
+#report-form fieldset label { flex-direction: row; align-items: center; gap: 0.35rem; color: #1f2933; }
+
+#report-form button {
+  align-self: flex-start;
+  padding: 0.45rem 1.1rem;
+  border: none;
+  border-radius: 6px;
+  background: #2f5f5f;
+  color: #fff;
+  font-size: 0.85rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+#report-form button:hover:not(:disabled) { background: #1a3a3a; }
+#report-form :disabled { opacity: 0.55; cursor: not-allowed; }
+#report-status { font-size: 0.8rem; color: #2f5f5f; }
+#report-status:empty { display: none; }
+.hp { position: absolute; left: -9999px; width: 1px; height: 1px; opacity: 0; }
