@@ -29,6 +29,9 @@ observations exist in the route areas to fit them to.
 
 Output: avi_conditions/data/snowdepth/{location}.png        colour overlay (Web Mercator)
         avi_conditions/data/snowdepth/{location}_values.png depth in whole inches (255 = no data)
+        avi_conditions/data/snowdepth/{location}_surface.png snow-surface layer (colour overlay)
+        avi_conditions/data/snowdepth/{location}_sharks.png  shark-potential layer (colour overlay)
+        avi_conditions/data/snowdepth/{location}_classes.png R = surface class, G = shark class
         avi_conditions/data/snowdepth/manifest.json         bounds, stations, wind, routes, checks
         (mirrored into docs/avi_conditions/data/snowdepth/)
 """
@@ -36,12 +39,16 @@ import json
 import math
 import os
 import shutil
+import time
 from datetime import datetime, timedelta, timezone
+from urllib.parse import urlencode
 
 import numpy as np
 import rasterio
 import requests
 from PIL import Image
+
+from caic_hs import hs_readings, report_text
 from rasterio.enums import Resampling
 from rasterio.transform import from_origin
 from rasterio.vrt import WarpedVRT
@@ -59,6 +66,10 @@ LOCATIONS = {
 AWDB = "https://wcc.sc.egov.usda.gov/awdbRestApi/services/v1"
 OPEN_METEO = "https://api.open-meteo.com/v1/forecast"
 EARTH_SEARCH = "https://earth-search.aws.element84.com/v1/search"
+CAIC_REPORTS = "https://api.avalanche.state.co.us/api/v2/reports"
+# USGS 3DEP 1/3 arc-second (~10 m) bare-earth DEM, one tile per degree named by its NW corner
+USGS_3DEP = ("https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/13/TIFF/current/"
+             "n{n:02d}w{w:03d}/USGS_13_n{n:02d}w{w:03d}.tif")
 COP_DEM = ("https://copernicus-dem-30m.s3.amazonaws.com/"
            "Copernicus_DSM_COG_10_{ns}{lat:02d}_00_{ew}{lon:03d}_00_DEM/"
            "Copernicus_DSM_COG_10_{ns}{lat:02d}_00_{ew}{lon:03d}_00_DEM.tif")
@@ -89,6 +100,42 @@ CANOPY_INTERCEPTION = 0.2  # depth under full canopy = (1 − this) × open dept
 SLOPE_SHED_START = 30.0    # degrees; depth factor falls linearly from here…
 SLOPE_SHED_PER_DEG = 0.02  # …by this much per degree…
 SLOPE_SHED_FLOOR = 0.3     # …to no less than this
+
+# Route table: alpine top vs below-treeline ride-out
+TREELINE_FOREST_CANOPY = 0.5   # cells this wooded define where forest grows…
+TREELINE_PCTL = 97             # …and treeline is this percentile of their elevation
+ALPINE_MAX_CANOPY = 0.15       # alpine = nearly treeless and at/above treeline
+TREELINE_BAND_FT = 200
+ALPINE_BUFFER_PX = 5           # alpine depth is read within ~150 m of the route
+TREELINE_FALLBACK_FT = 11400   # Front Range treeline if WorldCover is unavailable
+SURFACE_WIND_MS = 10.0         # 650 hPa wind that strips and packs the alpine surface
+SHARK_HIGH_BELOW_IN = 18       # thinnest tenth of the ride-out below this: sharks likely
+SHARK_LOW_ABOVE_IN = 36        # …above this: most rocks and logs covered
+
+# Snow-surface layer: the weather rules above, per 30 m cell. Temperature follows
+# elevation (rain or snow, melt or not); terrain decides wind and sun effects.
+LAPSE_C_PER_M = 0.0065         # air cools ~6.5 °C per km of height
+SURFACE_BIN_FT = 250           # weather worked out once per 250 ft band
+SX_EXPOSED = -3.0              # Sx below this: wind-exposed (ridges, windward slopes)
+SX_LEE = 4.0                   # Sx above this: lee / loading
+SUN_ASPECT = (120, 240)        # aspects (°) that get strong winter sun…
+SUN_MIN_SLOPE = 15             # …on slopes at least this steep
+SUN_WM2 = 500                  # shortwave radiation that counts as strong sun
+SURFACE_CLASSES = [            # index 0 = no snow (transparent)
+    ("No snow", None),
+    ("Powder", "#2f7fd8"),
+    ("Dense new snow", "#7fb2e5"),
+    ("Thin new snow over old", "#b9d3ec"),
+    ("Settled / faceting", "#c8c0a4"),
+    ("Wind-packed", "#b48fd6"),
+    ("Wind-loaded", "#7b4fb0"),
+    ("Wind-scoured", "#e0b04a"),
+    ("Sun crust", "#f08a3c"),
+    ("Melt-freeze crust", "#d6452f"),
+    ("Rain crust", "#8c2424"),
+]
+SURF = {name: i for i, (name, _) in enumerate(SURFACE_CLASSES)}
+SHARK_CLASSES = [("No snow", None), ("High", "#c2570c"), ("Moderate", "#f5c242"), ("Low", "#6fae6a")]
 
 S2_LOOKBACK_DAYS = 20
 S2_MAX_LOCAL_CLOUD = 0.25
@@ -187,16 +234,26 @@ def one_degree_tiles(bbox_ll):
 
 
 def read_dem(grid, bbox_ll):
+    """Ground elevation (m) on the grid: USGS 3DEP bare earth averaged from 10 m, or
+    Copernicus 30 m where a 3DEP tile can't be read."""
     dem = np.full((grid.height, grid.width), np.nan, dtype="float32")
+    sources = set()
     for lat, lon in one_degree_tiles(bbox_ll):
-        href = COP_DEM.format(ns="N" if lat >= 0 else "S", lat=abs(lat),
-                              ew="E" if lon >= 0 else "W", lon=abs(lon))
-        tile = grid.read(href, Resampling.bilinear, nodata=-32767).astype("float32")
+        try:
+            href = USGS_3DEP.format(n=lat + 1, w=-lon)
+            tile = grid.read(href, Resampling.average, nodata=-999999).astype("float32")
+            sources.add("3DEP")
+        except Exception as exc:   # noqa: BLE001 — fall back tile by tile
+            print(f"  3DEP tile n{lat + 1}w{-lon} unavailable ({exc}); using Copernicus")
+            href = COP_DEM.format(ns="N" if lat >= 0 else "S", lat=abs(lat),
+                                  ew="E" if lon >= 0 else "W", lon=abs(lon))
+            tile = grid.read(href, Resampling.bilinear, nodata=-32767).astype("float32")
+            sources.add("Copernicus")
         tile[tile <= -1000] = np.nan
         dem = np.where(np.isnan(dem), tile, dem)
     if np.isnan(dem).any():
         raise RuntimeError("DEM has gaps over this area")
-    return dem
+    return dem, sorted(sources)
 
 
 def read_canopy(grid, bbox_ll):
@@ -217,6 +274,12 @@ def read_canopy(grid, bbox_ll):
 
 
 # ---------------------------------------------------------------- terrain
+
+def aspect_deg(dem, px):
+    """Compass direction each cell faces (downslope), 0 = north, 90 = east. Rows run north→south."""
+    gy, gx = np.gradient(dem, px)          # gy: per row (southward), gx: per column (eastward)
+    return (np.degrees(np.arctan2(-gx, gy)) + 360) % 360
+
 
 def slope_deg(dem, px):
     gy, gx = np.gradient(dem, px)
@@ -251,16 +314,30 @@ def sx_index(dem, px, wind_from_deg):
 
 # ---------------------------------------------------------------- data
 
-def awdb(path, **params):
-    r = session.get(f"{AWDB}/{path}", params=params, timeout=90)
-    r.raise_for_status()
-    return r.json()
+def awdb(path, tries=4, **params):
+    """GET from NRCS AWDB, which often answers 5xx or very slowly: retry with backoff.
+
+    AWDB answers 503 when the wildcard in stationTriplets arrives encoded (%2A),
+    so the query is built with * : , left as they are.
+    """
+    query = urlencode(params, safe="*:,")
+    for attempt in range(1, tries + 1):
+        try:
+            r = session.get(f"{AWDB}/{path}?{query}", timeout=(15, 180))
+            r.raise_for_status()
+            return r.json()
+        except (requests.RequestException, ValueError) as exc:
+            if attempt == tries:
+                raise
+            print(f"  AWDB {path}: attempt {attempt} failed ({exc}); retrying")
+            time.sleep(15 * attempt)
 
 
 def snotel_stations():
-    """Active SNOTEL sites reporting snow depth in CO and WY."""
-    meta = awdb("stations", stationTriplets="*:CO:SNTL,*:WY:SNTL", elements="SNWD",
-                activeOnly="true")
+    """Active SNOTEL sites in CO and WY. (AWDB answers 5xx when this call also
+    filters by elements=SNWD; sites without a depth sensor drop out later, in
+    current_depths, because they return no SNWD data.)"""
+    meta = awdb("stations", stationTriplets="*:CO:SNTL,*:WY:SNTL", activeOnly="true")
     return [{"triplet": m["stationTriplet"], "name": m["name"].title(),
              "lat": float(m["latitude"]), "lon": float(m["longitude"]),
              "elev_ft": float(m["elevation"])}
@@ -362,6 +439,151 @@ def s2_scl(grid, lat, lon):
     return None, None, None
 
 
+# CAIC field reports: total snow depth (HS) only appears in the observer's notes.
+# Take a report only when it gives exactly one HS, as a single value or a tight
+# range; several HS readings can't be placed.
+GENERIC_SPOT_DEG = 0.0005   # reports placed exactly on a location's pass point aren't pit locations
+
+
+def caic_pits(bbox_ll):
+    """This season's CAIC field reports inside bbox_ll that give one usable snow depth."""
+    w, s, e, n = bbox_ll
+    now = datetime.now(timezone.utc)
+    season = datetime(now.year if now.month >= 10 else now.year - 1, 10, 1, tzinfo=timezone.utc)
+    reports, page = [], 1
+    while True:
+        r = session.get(f"{CAIC_REPORTS}?" + urlencode({
+            "page": page, "per": 250, "r[observed_at_gteq]": season.isoformat(),
+            "r[latitude_gteq]": s, "r[latitude_lteq]": n,
+            "r[longitude_gteq]": w, "r[longitude_lteq]": e}, safe="[]:"), timeout=60)
+        r.raise_for_status()
+        reports += r.json()
+        if page >= int(r.headers.get("total-pages", 1)):
+            break
+        page += 1
+    pits = []
+    for rep in reports:
+        if rep.get("is_anonymous_location"):
+            continue
+        obs = (rep.get("snowpack_observations") or [{}])[0]
+        lat, lon = obs.get("latitude") or rep.get("latitude"), obs.get("longitude") or rep.get("longitude")
+        if lat is None or lon is None or any(
+                abs(lat - l["lat"]) < GENERIC_SPOT_DEG and abs(lon - l["lon"]) < GENERIC_SPOT_DEG
+                for l in LOCATIONS.values()):
+            continue
+        hs = hs_readings(report_text(rep))
+        if len(hs) != 1:
+            continue
+        lo, hi = hs[0]["lo_in"], hs[0]["hi_in"]
+        if hi - lo > max(6, 0.35 * (lo + hi) / 2):   # too variable to compare with one cell
+            continue
+        pits.append({"date": rep["observed_at"][:10], "lat": lat, "lon": lon,
+                     "hs_in": round((lo + hi) / 2, 1), "hs_text": hs[0]["text"],
+                     "url": (rep.get("related_report_links") or {}).get("external_canonical_report")})
+    return pits
+
+
+def surface_weather(lat, lon, elev_m):
+    """Last week of hourly Open-Meteo weather at one reference elevation."""
+    now = datetime.now(timezone.utc)
+    r = session.get(OPEN_METEO, params={
+        "latitude": lat, "longitude": lon, "elevation": round(elev_m), "past_days": 7, "forecast_days": 1,
+        "hourly": "temperature_2m,snowfall,rain,precipitation,wind_speed_650hPa,shortwave_radiation",
+        "wind_speed_unit": "ms", "timezone": "UTC"}, timeout=60)
+    r.raise_for_status()
+    hr = r.json()["hourly"]
+    times = [datetime.fromisoformat(t).replace(tzinfo=timezone.utc) for t in hr["time"]]
+    keep = [i for i, t in enumerate(times) if t <= now]
+    arr = lambda k: np.array([np.nan if hr[k][i] is None else hr[k][i] for i in keep], dtype=float)
+    w = {k: arr(k) for k in ("temperature_2m", "snowfall", "rain", "precipitation",
+                             "wind_speed_650hPa", "shortwave_radiation")}
+    for k in ("snowfall", "rain", "precipitation", "shortwave_radiation"):
+        w[k] = np.nan_to_num(w[k])
+    w["elev_m"] = elev_m
+    return w
+
+
+def band_stats(w, elev_m):
+    """The surface rules' inputs at one elevation: temperature shifted by the lapse rate,
+    and precipitation falling as snow or rain by that temperature."""
+    temp = w["temperature_2m"] - LAPSE_C_PER_M * (elev_m - w["elev_m"])
+    cold = np.nan_to_num(temp, nan=0.0) <= 0.5
+    snow = np.where(cold, w["snowfall"] + w["rain"], 0.0)          # cm; rain mm at 10:1 is the same number
+    rain = np.where(cold, 0.0, w["precipitation"])
+    n = len(temp)
+    snowing = np.flatnonzero(snow >= 0.1)
+    since = snowing[-1] + 1 if len(snowing) else 0                 # hours after the last snowfall
+    storm = slice(max(0, n - 72), n)
+    water = float(w["precipitation"][storm][cold[storm]].sum())
+    return {
+        "new72_cm": float(snow[storm].sum()),
+        "slr": 10 * float(snow[storm].sum()) / water if water > 0.5 else None,
+        "warm_h": int(np.nansum(temp[since:] > 0.5)),
+        "rained": float(rain[since:].sum()) > 0.5,
+        "windy_since": int(np.nansum(w["wind_speed_650hPa"][since:] >= SURFACE_WIND_MS)),
+        "windy_week": int(np.nansum(w["wind_speed_650hPa"] >= SURFACE_WIND_MS)),
+        "sun_h": int(np.nansum((w["shortwave_radiation"][since:] >= SUN_WM2) & (temp[since:] > -8))),
+    }
+
+
+def classify_surface(st, cover, sunny):
+    """Surface class for a band's weather and a cell's terrain.
+    cover: forest (sheltered), open, exposed (ridge/windward) or lee (loading)."""
+    windy_cover = cover != "forest"
+    wind_kind = {"exposed": "Wind-scoured", "lee": "Wind-loaded"}.get(cover, "Wind-packed")
+    if st["rained"]:
+        return "Rain crust"
+    if st["warm_h"] >= 3:
+        return "Melt-freeze crust"
+    if sunny and st["sun_h"] >= 3:
+        return "Sun crust"
+    if st["new72_cm"] >= 2.5 and windy_cover and st["windy_since"] >= 6:
+        return wind_kind
+    if st["new72_cm"] >= 10:
+        return "Powder" if st["slr"] and st["slr"] >= 13 else "Dense new snow"
+    if st["new72_cm"] >= 2.5:
+        return "Thin new snow over old"
+    if windy_cover and st["windy_week"] >= 12:
+        return wind_kind
+    return "Settled / faceting"
+
+
+def surface_why(kind, st):
+    inch = lambda cm: f'{cm / 2.54:.0f}"'
+    return {
+        "Rain crust": "rain since the last snow",
+        "Melt-freeze crust": f"{st['warm_h']} h above freezing since the last snow",
+        "Sun crust": f"{st['sun_h']} h of strong sun on sunny slopes since the last snow",
+        "Powder": f"{inch(st['new72_cm'])} in 3 days, light (about {st['slr'] or 0:.0f}:1 snow-to-water)",
+        "Dense new snow": f"{inch(st['new72_cm'])} in 3 days" + (f", heavy (about {st['slr']:.0f}:1)" if st["slr"] else ""),
+        "Thin new snow over old": f"{inch(st['new72_cm'])} in 3 days",
+        "Settled / faceting": '<1" new in 3 days; likely faceting',
+    }.get(kind, f"{max(st['windy_since'], st['windy_week'])} h strong wind" +
+          (f" after {inch(st['new72_cm'])} new" if st["new72_cm"] >= 2.5 else " this week"))
+
+
+def surface_grid(w, elev_ft, canopy, sx, aspect, slope, depth_in):
+    """Per-cell surface class (index into SURFACE_CLASSES) and each band's weather stats."""
+    cover = np.full(elev_ft.shape, "open", dtype=object)
+    cover[sx <= SX_EXPOSED] = "exposed"
+    cover[sx >= SX_LEE] = "lee"
+    cover[canopy >= ALPINE_MAX_CANOPY] = "forest"
+    sunny = (aspect >= SUN_ASPECT[0]) & (aspect <= SUN_ASPECT[1]) & (slope >= SUN_MIN_SLOPE)
+    band = np.floor(elev_ft / SURFACE_BIN_FT).astype(int)
+    out = np.zeros(elev_ft.shape, dtype="uint8")
+    stats = {}
+    for b in np.unique(band):
+        st = stats[b] = band_stats(w, (b + 0.5) * SURFACE_BIN_FT / 3.281)
+        inb = band == b
+        for cv in ("forest", "open", "exposed", "lee"):
+            for sn in (False, True):
+                m = inb & (cover == cv) & (sunny == sn)
+                if m.any():
+                    out[m] = SURF[classify_surface(st, cv, sn)]
+    out[depth_in < 1] = 0
+    return out, stats
+
+
 # ---------------------------------------------------------------- statistics
 
 def fit_trend(stations, lat, lon):
@@ -442,6 +664,17 @@ def colourise(depth):
     return rgba
 
 
+def paint(cls, classes):
+    """Class grid → RGBA overlay using each class's colour (no colour = transparent)."""
+    rgba = np.zeros(cls.shape + (4,), dtype="uint8")
+    for i, (_, col) in enumerate(classes):
+        if col:
+            m = cls == i
+            rgba[m, :3] = hex_rgb(col)
+            rgba[m, 3] = OVERLAY_ALPHA
+    return rgba
+
+
 def sample_line(grid, line, crop, values, elev_ft):
     """Values every ~20 m along a route."""
     pts = []
@@ -453,7 +686,7 @@ def sample_line(grid, line, crop, values, elev_ft):
     r, c = grid.latlon_to_rc(lat, lon)
     r = np.clip(np.floor(r).astype(int) - crop, 0, values.shape[0] - 1)
     c = np.clip(np.floor(c).astype(int) - crop, 0, values.shape[1] - 1)
-    return values[r, c], elev_ft[r, c]
+    return values[r, c], elev_ft[r, c], r, c
 
 
 def run_location(name, loc, all_stations):
@@ -475,7 +708,7 @@ def run_location(name, loc, all_stations):
         raise RuntimeError(f"only {len(stations)} SNOTEL stations with data within {radius} km")
 
     # Terrain
-    dem = read_dem(grid, big_bbox)
+    dem, dem_sources = read_dem(grid, big_bbox)
     px = grid.true_px
     rose, strong_hours, season_snow_cm = wind_rose(loc["lat"], loc["lon"])
     sx = np.zeros_like(dem)
@@ -487,6 +720,7 @@ def run_location(name, loc, all_stations):
     dem, sx = dem[crop, crop], sx[crop, crop]
     elev_ft = dem * 3.281
     slope = slope_deg(dem, px)
+    aspect = aspect_deg(dem, px)
     try:
         canopy = read_canopy(grid, big_bbox)[crop, crop]
     except Exception as exc:   # noqa: BLE001 — fall back to "open everywhere" rather than fail
@@ -536,25 +770,122 @@ def run_location(name, loc, all_stations):
 
     depth_in = np.clip(np.round(depth), 0, 254).astype("uint8")
 
-    # Routes
-    routes = []
+    # Treeline from the land cover: high percentile of the elevations where forest grows
+    forest_z = elev_ft[canopy >= TREELINE_FOREST_CANOPY]
+    treeline_ft = (float(np.percentile(forest_z, TREELINE_PCTL)) if forest_z.size >= 50
+                   else TREELINE_FALLBACK_FT)
+    alpine = (canopy < ALPINE_MAX_CANOPY) & (elev_ft >= treeline_ft - TREELINE_BAND_FT)
+
+    def stats(v):
+        return None if v.size == 0 else {
+            "median_in": int(np.median(v)), "p10_in": int(np.percentile(v, 10)),
+            "p90_in": int(np.percentile(v, 90))}
+
+    # Routes: the alpine top (terrain within ~150 m of the route's alpine part) and
+    # the ride out (the route below treeline), where thin snow means sharks
+    routes, ride_z, ride_v = [], [], []
     for rname, line in lines:
-        v, z = sample_line(grid, line, sx_pad, depth_in, elev_ft)
-        routes.append({"name": rname,
-                       "median_in": int(np.median(v)), "p10_in": int(np.percentile(v, 10)),
-                       "p90_in": int(np.percentile(v, 90)), "max_in": int(v.max()),
-                       "flat_median_in": int(np.median(sample_line(grid, line, sx_pad,
-                                                                   np.round(flat), elev_ft)[0])),
-                       "elev_ft": [int(z.min()), int(z.max())]})
+        v, z, r, c = sample_line(grid, line, sx_pad, depth_in, elev_ft)
+        up = alpine[r, c]
+        near = np.zeros_like(alpine)
+        near[r[up], c[up]] = True
+        b = ALPINE_BUFFER_PX
+        padded = np.pad(near, b)
+        near = np.zeros_like(alpine)
+        for dr in range(-b, b + 1):
+            for dc in range(-b, b + 1):
+                if dr * dr + dc * dc <= b * b:
+                    near |= padded[b + dr: b + dr + alpine.shape[0], b + dc: b + dc + alpine.shape[1]]
+        top = stats(depth_in[near & alpine])
+        ride = stats(v[~up])
+        ride_z += list(z[~up])
+        ride_v += list(v[~up])
+        if ride:
+            thin = ride["p10_in"]
+            ride["sharks"] = ("High" if thin < SHARK_HIGH_BELOW_IN else
+                              "Moderate" if thin < SHARK_LOW_ABOVE_IN else "Low")
+        routes.append({"name": rname, "elev_ft": [int(z.min()), int(z.max())],
+                       "alpine": top, "ride_out": ride,
+                       "median_in": int(np.median(v)), "max_in": int(v.max())})
+
+    # Check against CAIC pit depths. Steps 1-2 are recomputed from the SNOTEL readings on
+    # the day of each report; the wind and terrain step is the same factor the map uses.
+    terrain = wind * shed * forest
+    pits = []
+    try:
+        for pit in caic_pits(bbox_ll):
+            r, c = grid.latlon_to_rc(pit["lat"], pit["lon"])
+            r, c = int(np.floor(r[0])) - sx_pad, int(np.floor(c[0])) - sx_pad
+            if not (0 <= r < depth.shape[0] and 0 <= c < depth.shape[1]):
+                continue
+            then = [s | {"depth_in": s["daily"][pit["date"]]} for s in stations if pit["date"] in s["daily"]]
+            if len(then) < 3:
+                continue
+            f, _ = predict_flat(then, loc["lat"], loc["lon"], [pit["lat"]], [pit["lon"]],
+                                np.array([elev_ft[r, c]]))
+            pits.append(pit | {"location": name, "elev_ft": int(elev_ft[r, c]),
+                               "flat_in": round(float(f[0]), 1),
+                               "model_in": round(float(f[0] * terrain[r, c]), 1)})
+    except Exception as exc:   # noqa: BLE001 — optional
+        print(f"  {name}: CAIC check skipped ({exc})")
+
+    # Shark potential for the area: the thinnest tenth of all the routes' ride outs
+    sharks = None
+    if ride_v:
+        thin = float(np.percentile(ride_v, 10))
+        sharks = ("High" if thin < SHARK_HIGH_BELOW_IN else
+                  "Moderate" if thin < SHARK_LOW_ABOVE_IN else "Low")
+
+    # Snow surface per cell, and one summary per zone: the most common surface there
+    surface, surf_cls = {}, None
+    try:
+        w = surface_weather(loc["lat"], loc["lon"], float(np.median(dem)))
+        surf_cls, band = surface_grid(w, elev_ft, canopy, sx, aspect, slope, depth_in)
+
+        def summary(mask, z_ft):
+            v = surf_cls[mask & (surf_cls > 0)]
+            if v.size == 0:
+                return None
+            kind = SURFACE_CLASSES[int(np.bincount(v).argmax())][0]
+            st = band.get(int(z_ft // SURFACE_BIN_FT)) or band_stats(w, z_ft / 3.281)
+            return {"type": kind, "why": surface_why(kind, st), "elev_ft": int(z_ft)}
+
+        if alpine.any():
+            surface["alpine"] = summary(alpine, float(np.median(elev_ft[alpine])))
+        below = np.zeros_like(alpine)
+        for rname, line in lines:
+            v, z, r, c = sample_line(grid, line, sx_pad, depth_in, elev_ft)
+            below[r[~alpine[r, c]], c[~alpine[r, c]]] = True
+        if below.any():
+            surface["below"] = summary(below, float(np.median(elev_ft[below])))
+        surface = {k: x for k, x in surface.items() if x}
+    except Exception as exc:   # noqa: BLE001 — optional
+        print(f"  {name}: snow-surface layer skipped ({exc})")
+        surf_cls = None
+
+    # Shark potential per cell, from depth alone
+    shark_cls = np.where(depth_in < 1, 0,
+                         np.where(depth_in < SHARK_HIGH_BELOW_IN, 1,
+                                  np.where(depth_in < SHARK_LOW_ABOVE_IN, 2, 3))).astype("uint8")
 
     # Files
     Image.fromarray(colourise(depth_in.astype(float))).save(os.path.join(OUT_DIRS[0], f"{name}.png"))
     Image.fromarray(depth_in).save(os.path.join(OUT_DIRS[0], f"{name}_values.png"))
+    Image.fromarray(paint(shark_cls, SHARK_CLASSES)).save(os.path.join(OUT_DIRS[0], f"{name}_sharks.png"))
+    classes = np.zeros(depth_in.shape + (3,), dtype="uint8")    # R: surface class, G: shark class
+    classes[..., 1] = shark_cls
+    if surf_cls is not None:
+        Image.fromarray(paint(surf_cls, SURFACE_CLASSES)).save(os.path.join(OUT_DIRS[0], f"{name}_surface.png"))
+        classes[..., 0] = surf_cls
+    Image.fromarray(classes).save(os.path.join(OUT_DIRS[0], f"{name}_classes.png"))
 
     loo = leave_one_out(stations, loc["lat"], loc["lon"])
     width = 360 / WIND_SECTORS
     print(f"{name}: {len(stations)} stations ≤{radius} km · trend {trend['b'] * 1000:.1f} in/1000 ft · "
-          f"routes median {[r['median_in'] for r in routes]} in · LOO {loo}")
+          f"treeline {int(treeline_ft)} ft · LOO {loo}")
+    for r in routes:
+        print(f"    {r['name']}: alpine {r['alpine']} · ride out {r['ride_out']}")
+    print(f"    surface {surface}")
     return {
         "bounds": grid.leaflet_bounds(sx_pad),
         "size": [int(depth_in.shape[1]), int(depth_in.shape[0])],
@@ -571,6 +902,13 @@ def run_location(name, loc, all_stations):
         "sentinel2": s2,
         "area": {"median_in": int(np.median(depth_in)), "p90_in": int(np.percentile(depth_in, 90)),
                  "elev_ft": [int(elev_ft.min()), int(elev_ft.max())]},
+        "dem": dem_sources,
+        "treeline_ft": int(treeline_ft),
+        "surface": surface,
+        "layers": ["depth"] + (["surface"] if surf_cls is not None else []) + ["sharks"],
+        "sharks_in": [SHARK_HIGH_BELOW_IN, SHARK_LOW_ABOVE_IN],
+        "sharks": sharks,
+        "caic_pits": pits,
         "routes": routes,
     }
 
@@ -584,12 +922,22 @@ def main():
     near_any = current_depths(near_any)
     manifest = {"generated": datetime.now(timezone.utc).isoformat(timespec="seconds"),
                 "legend": {"breaks_in": CLASS_BREAKS_IN, "colors": CLASS_COLORS},
+                "surface_classes": [{"name": n, "color": c} for n, c in SURFACE_CLASSES],
+                "shark_classes": [{"name": n, "color": c} for n, c in SHARK_CLASSES],
                 "locations": {}}
     for name, loc in LOCATIONS.items():
         try:
             manifest["locations"][name] = run_location(name, loc, near_any)
         except Exception as exc:   # noqa: BLE001 — keep other locations going
             print(f"{name}: failed ({exc})")
+    # Wind/terrain check across all locations: elevation-only vs the full model at CAIC pits
+    pits = [p for loc in manifest["locations"].values() for p in loc.get("caic_pits", [])]
+    def err(key):
+        e = np.array([p[key] - p["hs_in"] for p in pits])
+        return {"rmse_in": round(float(np.sqrt(np.mean(e ** 2))), 1), "bias_in": round(float(e.mean()), 1)}
+    manifest["caic_check"] = ({"n": len(pits), "elevation_only": err("flat_in"), "with_terrain": err("model_in")}
+                              if pits else {"n": 0})
+    print(f"CAIC check: {manifest['caic_check']}")
     with open(os.path.join(OUT_DIRS[0], "manifest.json"), "w") as fh:
         json.dump(manifest, fh, indent=1)
     shutil.rmtree(OUT_DIRS[1], ignore_errors=True)

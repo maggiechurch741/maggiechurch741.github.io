@@ -53,10 +53,12 @@ let webcamInterval = null;
 // GitHub Pages can't store anything, so submissions go to a Google Form you own
 // (responses land in its linked Google Sheet). Setup:
 //  1. Make a Google Form with these questions, titled exactly as below:
-//       Location (short answer) · Date observed (short answer) · Area / route (short answer)
+//       Date observed (date) · Area / route (short answer)
 //       Signs of instability (checkboxes: Recent avalanches, Shooting cracks,
 //         Collapsing / whumpfing, None observed)
-//       Snow surface (multiple choice: Powder, Wind-affected, Crust, Wet / corn, Mixed)
+//       Snow surface (multiple choice: Powder, Wind-scoured, Crust, Wet / corn, Mixed)
+//       Sharks? (multiple choice: Yes, No) · Probe Depth (short answer)
+//     Location is optional: without it, the page puts the location in front of Area / route.
 //       Notes (paragraph) · Name (short answer)
 //     Option text must match the page's options exactly. Turn off "Collect email".
 //  2. ⋮ → "Get pre-filled link", fill every field, copy the link: each
@@ -67,18 +69,20 @@ let webcamInterval = null;
 // Until formId is filled in, the form shows but is disabled.
 
 const REPORT_FORM = {
-  formId: '',
+  formId: '1FAIpQLSf8oAfo_Q2kD_4p-SpJRxNKrtv9skSZ_fduBT2ibgbeHr8U_w',
   fields: {
-    location: 'entry.',
-    date:     'entry.',
-    area:     'entry.',
-    signs:    'entry.',
-    surface:  'entry.',
-    notes:    'entry.',
-    name:     'entry.',
+    location: '',                  // no Location question: it goes in front of Area / route instead
+    date:     'entry.1544336853',  // a Date question: sent as _year/_month/_day
+    area:     'entry.1245823483',
+    signs:    'entry.791880231',
+    surface:  'entry.1984154923',
+    sharks:   'entry.426362460',
+    probe:    'entry.1438704155',
+    notes:    'entry.196207185',
+    name:     'entry.697582357',
   },
-  sheetCsvUrl: '',
-  recentCount: 5,
+  // Response sheet shared as "anyone with the link can view"; this export URL allows cross-site reads
+  sheetCsvUrl: 'https://docs.google.com/spreadsheets/d/1f0WollMyi1je1NPzdtHaGu-wfjJK9_2zsxeW4L0IttA/export?format=csv',
 };
 
 ///////////////////////
@@ -759,6 +763,12 @@ async function loadSentinel(locKey, loc) {
 
 let sdMap = null, sdOverlay = null, sdRoutes = null, sdStations = null;
 let sdManifest = null, sdValues = null, sdTip = null;
+let sdHoverRoute = null;   // name of the route under the pointer, if any
+let sdRequest = 0;         // bumped per tab switch; stale responses are dropped
+let sdLayer = 'depth';     // which map layer is showing: depth, surface or sharks
+let sdClasses = null;      // surface and shark class per cell, for the hover text
+let sdDepthRange = null;   // [shallowest, deepest] on this map, for the depth legend
+let sdLocKey = null;
 
 function sdInitMap() {
   sdMap = L.map('snowdepth-map', { zoomSnap: 0.25 });
@@ -769,10 +779,17 @@ function sdInitMap() {
   sdRoutes = L.featureGroup().addTo(sdMap);
   sdStations = L.featureGroup().addTo(sdMap);
   sdTip = L.tooltip({ direction: 'top', offset: [0, -6], className: 'sd-tip' });
+  // One tooltip for both: the route name (as on the Sentinel map) and the depth here
   sdMap.on('mousemove', e => {
     const v = sdValueAt(e.latlng);
-    if (v == null) { sdMap.closeTooltip(sdTip); return; }
-    sdTip.setLatLng(e.latlng).setContent(v === 0 ? 'little or none' : `~${v} in`);
+    const depth = v == null ? null : (v === 0 ? 'little or none' : `~${v}"`);
+    const k = sdClassAt(e.latlng);
+    const extra = !k ? null
+      : sdLayer === 'surface' && k[0] ? sdManifest.surface_classes[k[0]].name
+      : sdLayer === 'sharks' && k[1] ? `sharks: ${sdManifest.shark_classes[k[1]].name.toLowerCase()}` : null;
+    const text = [sdHoverRoute && escHtml(sdHoverRoute), depth, extra].filter(Boolean).join(' · ');
+    if (!text) { sdMap.closeTooltip(sdTip); return; }
+    sdTip.setLatLng(e.latlng).setContent(text);
     if (!sdMap.hasLayer(sdTip)) sdTip.addTo(sdMap);
   });
   sdMap.on('mouseout', () => sdMap.closeTooltip(sdTip));
@@ -790,70 +807,197 @@ function sdValueAt(latlng) {
   return v === 255 ? null : v;
 }
 
-function sdLoadValues(locKey, bounds) {
-  sdValues = null;
+// Surface and shark class under a map position, from the classes PNG (R, G)
+function sdClassAt(latlng) {
+  if (!sdClasses) return null;
+  const { ctx, w, h, nw, se } = sdClasses;
+  const p = L.CRS.EPSG3857.project(latlng);
+  const col = Math.floor((p.x - nw.x) / (se.x - nw.x) * w);
+  const row = Math.floor((p.y - nw.y) / (se.y - nw.y) * h);
+  if (col < 0 || row < 0 || col >= w || row >= h) return null;
+  const d = ctx.getImageData(col, row, 1, 1).data;
+  return [d[0], d[1]];
+}
+
+// Reads a PNG into a canvas for lookups; calls back with {ctx, w, h, nw, se, px}
+function sdReadPng(src, bounds, done) {
+  const my = sdRequest;
   const img = new Image();
   img.onload = () => {
+    if (my !== sdRequest) return;
     const c = document.createElement('canvas');
     c.width = img.width; c.height = img.height;
     const ctx = c.getContext('2d', { willReadFrequently: true });
     ctx.drawImage(img, 0, 0);
-    sdValues = {
+    done({
       ctx, w: img.width, h: img.height,
+      px: ctx.getImageData(0, 0, img.width, img.height).data,
       nw: L.CRS.EPSG3857.project(L.latLng(bounds[1][0], bounds[0][1])),
       se: L.CRS.EPSG3857.project(L.latLng(bounds[0][0], bounds[1][1])),
-    };
+    });
   };
-  img.src = `data/snowdepth/${locKey}_values.png?v=${encodeURIComponent(sdManifest.generated)}`;
+  img.src = src;
 }
 
-function sdLegend(legend) {
+function sdLoadValues(locKey, bounds) {
+  sdValues = null; sdClasses = null; sdDepthRange = null;
+  const v = encodeURIComponent(sdManifest.generated);
+  sdReadPng(`data/snowdepth/${locKey}_values.png?v=${v}`, bounds, t => {
+    // Depth legend covers only the depths on this map (grey level = inches; 255 = no data)
+    let lo = Infinity, hi = -Infinity;
+    for (let i = 0; i < t.px.length; i += 4) {
+      const d = t.px[i];
+      if (d === 255 || d < 0.5) continue;
+      if (d < lo) lo = d;
+      if (d > hi) hi = d;
+    }
+    sdDepthRange = [lo, hi];
+    sdValues = t;
+    sdShowLegend();
+  });
+  sdReadPng(`data/snowdepth/${locKey}_classes.png?v=${v}`, bounds, t => {
+    sdClasses = t;
+    sdShowLegend();
+  });
+}
+
+// Legend for the layer showing: depth classes, or the surface / shark classes on this map
+function sdShowLegend() {
+  const el = document.getElementById('snowdepth-legend');
+  if (sdLayer === 'depth') {
+    if (sdDepthRange) sdLegend(sdManifest.legend, ...sdDepthRange);
+    return;
+  }
+  const list = sdLayer === 'surface' ? sdManifest.surface_classes : sdManifest.shark_classes;
+  if (!sdClasses || !list) { el.innerHTML = ''; return; }
+  const seen = new Set();
+  const ch = sdLayer === 'surface' ? 0 : 1;
+  for (let i = ch; i < sdClasses.px.length; i += 4) seen.add(sdClasses.px[i]);
+  el.innerHTML = `<span class="sd-legend-title">${sdLayer === 'surface' ? 'surface' : 'sharks'}</span>` +
+    list.map((c, i) => (c.color && seen.has(i)
+      ? `<span class="sd-key"><i style="background:${c.color}"></i>${escHtml(c.name)}</span>` : '')).join('');
+}
+
+// Show one layer's image over the base map
+function sdShowLayer(entry) {
+  if (sdOverlay) { sdMap.removeLayer(sdOverlay); sdOverlay = null; }
+  if (!entry) return;
+  const layers = entry.layers || ['depth'];
+  if (!layers.includes(sdLayer)) sdLayer = 'depth';
+  document.querySelectorAll('#snowdepth-layers button').forEach(b => {
+    b.classList.toggle('active', b.dataset.layer === sdLayer);
+    b.disabled = !layers.includes(b.dataset.layer);
+  });
+  const file = sdLayer === 'depth' ? `${sdLocKey}.png` : `${sdLocKey}_${sdLayer}.png`;
+  sdOverlay = L.imageOverlay(`data/snowdepth/${file}?v=${encodeURIComponent(sdManifest.generated)}`, entry.bounds, {
+    pane: 'snowdepth', opacity: 0.85,
+    attribution: 'Depth from NRCS SNOTEL; terrain USGS 3DEP; ESA WorldCover; weather Open-Meteo',
+  }).addTo(sdMap);
+  sdShowLegend();
+}
+
+document.getElementById('snowdepth-layers').addEventListener('click', e => {
+  const b = e.target.closest('button[data-layer]');
+  if (!b || b.disabled) return;
+  sdLayer = b.dataset.layer;
+  sdShowLayer(sdManifest?.locations?.[sdLocKey]);
+});
+
+function sdLegend(legend, lo, hi) {
   const { breaks_in: b, colors } = legend;
   const label = i => (i === b.length - 1 ? `${b[i]}+` : `${i === 0 ? '<' + b[1] : b[i] + '–' + b[i + 1]}`);
+  const cls = v => b.filter(x => v >= x).length - 1;   // which colour a depth gets
+  const [from, to] = hi >= lo ? [cls(lo), cls(hi)] : [0, colors.length - 1];
   document.getElementById('snowdepth-legend').innerHTML =
     '<span class="sd-legend-title">inches</span>' +
-    colors.map((c, i) => `<span class="sd-key"><i style="background:${c}"></i>${label(i)}</span>`).join('');
+    colors.map((c, i) => (i < from || i > to ? '' :
+      `<span class="sd-key"><i style="background:${c}"></i>${label(i)}</span>`)).join('');
+}
+
+// CAIC field reports that give a snow depth (HS) are the only measurements away from
+// SNOTEL. Compare depth at elevation alone vs with wind and terrain at those spots.
+function caicCheck(chk, pits) {
+  if (!chk || !chk.n) return 'No CAIC field report in these areas has given a usable snow depth yet this season.';
+  const one = p => `${p.hs_in}" (${escHtml(p.hs_text)}, ${p.date}) where the model said ${Math.round(p.model_in)}"` +
+    ` (${Math.round(p.flat_in)}" from elevation alone)`;
+  const here = (pits || []).map(one).join('; ');
+  if (chk.n < 5) return `So far ${chk.n} CAIC field report${chk.n === 1 ? '' : 's'} in these areas gave a usable
+    snow depth${here ? `: here, ${here}` : ''}. Too few to judge; this fills in as the season goes.`;
+  const e = chk.elevation_only, t = chk.with_terrain;
+  return `Against ${chk.n} snow depths from CAIC field reports this season, elevation alone was off by ${e.rmse_in}"
+    on average and with wind and terrain by ${t.rmse_in}". ${t.rmse_in < e.rmse_in ? 'So the adjustment helps.'
+    : 'So the adjustment is not helping yet.'} Pits are dug where observers choose, so treat this as a rough check.`;
 }
 
 function sdMethod(entry) {
   const st = entry.stations;
-  const loo = entry.loo || {};
-  const fmt = k => loo[k] ? `±${loo[k].rmse_in} in` : '—';
   const rose = Object.entries(entry.wind.rose).sort((a, b) => b[1] - a[1]);
   const compass = d => ['N', 'NE', 'E', 'SE', 'S', 'SW', 'W', 'NW'][Math.round(+d / 45) % 8];
   const topWinds = rose.filter(([, p]) => p >= 0.15).map(([d, p]) => `${compass(d)} ${Math.round(p * 100)}%`).join(', ');
-  const s2 = entry.sentinel2 || {};
-  const s2Text = !s2.date ? 'No clear Sentinel-2 pass in the last 20 days, so no satellite check was applied.'
-    : s2.used ? `Open ground that the ${s2.date} Sentinel-2 pass saw as bare is set to zero (SNOTEL shows ${s2.network_change_since_in} in change since then).`
-    : `The ${s2.date} Sentinel-2 pass was not applied: SNOTEL shows ${s2.network_change_since_in ?? '?'} in of change since, so it is out of date.`;
+  const [sharkHigh, sharkLow] = entry.sharks_in || [18, 36];
+  const near = st[0];   // stations are sorted nearest first
+  const miss = Math.round(near.depth_in) - Math.round(near.trend_in);
   document.getElementById('snowdepth-method-body').innerHTML = `
-    <p><b>1. Elevation.</b> Depth at the ${st.length} SNOTEL sites within ${entry.radius_km} km is
-      fitted against elevation (${entry.trend.in_per_1000ft} in more per 1,000 ft today, weighted toward nearer
-      sites). That gives the depth a flat, sheltered clearing would hold at each spot's elevation; above
-      ${entry.trend.capped_above_ft.toLocaleString()} ft it is held flat rather than extrapolated.</p>
-    <p><b>2. Local differences.</b> What the trend misses at each site is spread out by distance, fading
-      to nothing ~15 km from any site.</p>
-    <p><b>3. Wind and terrain.</b> In open terrain, lee slopes and gullies gain snow and ridges and windward
+    <p><b>1. Depth at elevation.</b> Depth at the ${st.length} SNOTEL sites within ${entry.radius_km} km is
+      fitted against elevation (${entry.trend.in_per_1000ft}" more per 1,000 ft today, weighted toward nearer
+      sites): what a flat, sheltered clearing would hold at each spot's elevation. We don't extrapolate depth
+      above ${entry.trend.capped_above_ft.toLocaleString()} ft. We then apply a local correction: the fit was off
+      by ${Math.abs(miss)}" at ${near.name} SNOTEL (${Math.round(near.depth_in)}" measured,
+      ${Math.round(near.trend_in)}" predicted), so we ${miss < 0 ? `take ${-miss}" off` : `add ${miss}"`} nearby,
+      less with distance (half by ~15 km).</p>
+    <p><b>2. Wind and terrain.</b> In open terrain, lee slopes and gullies gain snow and ridges and windward
       slopes lose it, using a shelter index (Winstral's Sx) and this season's snow-moving winds
       (${topWinds || 'mostly westerly'}). Forest gets a small interception loss instead, and slopes steeper
-      than ~30° shed snow. These adjustments are educated guesses, not calibrated.</p>
-    <p><b>4. Satellite check.</b> ${s2Text}</p>
-    <p><b>Check.</b> Predicting each SNOTEL from the others: this model ${fmt('model')}, the nearest
-      site ${fmt('nearest')}, a plain distance average ${fmt('idw')} (typical error, inches). That tests steps
-      1–2 only; nothing measures the wind adjustment.</p>
+      than ~30° shed snow. Elevation, slope, aspect and the shelter index come from the USGS 3DEP 10 m
+      bare-earth elevation model (mostly airborne lidar), averaged to the map's ~30 m cells, and forest cover
+      from the ESA WorldCover 10 m land-cover map. These adjustments are educated guesses.</p>
+    ${sdManifest.caic_check ? `<p><b>Checking wind and terrain.</b> ${caicCheck(sdManifest.caic_check, entry.caic_pits)}</p>` : ''}
+    <p><b>The table.</b> Treeline here is taken as ~${(entry.treeline_ft || 0).toLocaleString()} ft, where the
+      ESA WorldCover satellite land-cover map stops showing forest. <i>Alpine</i> is the depth on treeless
+      terrain within ~150 m of the route above treeline, and <i>Below treeline</i> the depth along the route below
+      treeline. <i>Shark potential</i> (rocks and logs just under
+      the surface) uses the thinnest tenth of all the routes' ride outs: under ${sharkHigh}" high, ${sharkHigh}–${sharkLow}"
+      moderate, over ${sharkLow}" low. These are rules of thumb.</p>
+    <p><b>Snow surface</b> is a guess from the last week of modelled weather (Open-Meteo): new snow, how light it
+      was (snow-to-water ratio), strong ridge-top wind, strong sun, and any hours above freezing or rain since it
+      fell. The same things OpenSnow's Powder Quality looks at, as simple rules. Temperature is adjusted for
+      elevation every 250 ft, so rain and melt can stop partway up. On the map, terrain then decides the wind and
+      sun effects: forest is sheltered, ridges and windward slopes are scoured, lee slopes loaded (the same
+      shelter index as step 2), and south-facing slopes over 15° can get a sun crust. The lines above the
+      table give the most common surface in each zone.</p>
+    <p><b>Sharks</b> on the map uses depth alone, with the same thresholds as the table. It can't see how
+      rocky or brushy the ground is underneath.</p>
     <p class="sd-warn">A rough guide to where the snow is, not a measurement. It can't see
       a wind slab or a weak layer: read the CAIC forecast.</p>`;
 }
 
 async function loadSnowDepth(locKey, loc) {
   if (!sdMap) sdInitMap();
+  const my = ++sdRequest;
+  sdLocKey = locKey;
   sdRoutes.clearLayers();
+  sdHoverRoute = null;
   sdStations.clearLayers();
   if (sdOverlay) { sdMap.removeLayer(sdOverlay); sdOverlay = null; }
   sdValues = null;
   const meta = document.getElementById('snowdepth-meta');
   const tbody = document.querySelector('#snowdepth-routes tbody');
   tbody.innerHTML = '';
+  document.getElementById('snowdepth-surface').innerHTML = '';
+  document.getElementById('snowdepth-legend').innerHTML = '';
+
+  // Same saved routes, red line and hover name as the Sentinel map, shown
+  // whether or not an estimate exists yet
+  fetch(`data/routes/${locKey}.geojson`)
+    .then(r => (r.ok ? r.json() : null))
+    .then(gj => gj && my === sdRequest && L.geoJSON(gj, {
+      style: ROUTE_STYLE,
+      onEachFeature: (f, l) => l.on({
+        mouseover: () => { sdHoverRoute = f.properties?.name || null; },
+        mouseout:  () => { sdHoverRoute = null; },
+      }),
+    }).addTo(sdRoutes))
+    .catch(() => {});
 
   if (!sdManifest) {
     try {
@@ -861,6 +1005,7 @@ async function loadSnowDepth(locKey, loc) {
       sdManifest = r.ok ? await r.json() : null;
     } catch { sdManifest = null; }
   }
+  if (my !== sdRequest) return;
   const entry = sdManifest?.locations?.[locKey];
   if (!entry) {
     sdMap.setView([loc.lat, loc.lon], 12);
@@ -870,44 +1015,42 @@ async function loadSnowDepth(locKey, loc) {
     return;
   }
 
-  const v = encodeURIComponent(sdManifest.generated);
-  sdOverlay = L.imageOverlay(`data/snowdepth/${locKey}.png?v=${v}`, entry.bounds, {
-    pane: 'snowdepth', opacity: 0.85,
-    attribution: 'Depth from NRCS SNOTEL; terrain Copernicus DEM; ESA WorldCover; wind Open-Meteo',
-  }).addTo(sdMap);
+  sdShowLayer(entry);
   sdLoadValues(locKey, entry.bounds);
   sdMap.fitBounds(entry.bounds);
-  sdLegend(sdManifest.legend);
 
   entry.stations.forEach(s => {
     if (!L.latLngBounds(entry.bounds).pad(0.15).contains([s.lat, s.lon])) return;
     L.circleMarker([s.lat, s.lon], {
       radius: 6, color: '#5c4400', weight: 2, fillColor: '#ffd60a', fillOpacity: 1,
-    }).bindTooltip(`SNOTEL ${s.name} · ${Math.round(s.elev_ft).toLocaleString()} ft · ${Math.round(s.depth_in)} in`,
+    }).bindTooltip(`SNOTEL ${s.name} · ${Math.round(s.elev_ft).toLocaleString()} ft · ${Math.round(s.depth_in)}"`,
       { direction: 'top', offset: [0, -6] }).addTo(sdStations);
   });
 
-  fetch(`data/routes/${locKey}.geojson`)
-    .then(r => (r.ok ? r.json() : null))
-    .then(gj => gj && L.geoJSON(gj, {
-      style: { color: '#ff3b30', weight: 3, opacity: 0.9 },
-      onEachFeature: (f, l) => f.properties?.name && l.bindTooltip(f.properties.name, { sticky: true }),
-    }).addTo(sdRoutes))
-    .catch(() => {});
-
+  // Thinnest to deepest tenth (10th–90th percentile), not a single typical value
+  const cell = (z, none) => z ? `${z.p10_in}–${z.p90_in}"` : `<span class="sd-sub">${none}</span>`;
   entry.routes.forEach(r => {
     const row = document.createElement('tr');
     row.innerHTML = `<td>${escHtml(r.name)}<br><span class="sd-sub">${r.elev_ft[0].toLocaleString()}–${r.elev_ft[1].toLocaleString()} ft</span></td>
-      <td>${r.median_in} in</td><td>${r.p10_in}–${r.p90_in} in</td><td>${r.max_in} in</td>
-      <td class="sd-sub">${r.flat_median_in} in</td>`;
+      <td>${cell(r.alpine, 'no open alpine')}</td>
+      <td>${cell(r.ride_out, 'all above treeline')}</td>`;
     tbody.appendChild(row);
   });
+
+  // Snow surface, one best guess per elevation band
+  const surf = entry.surface || {};
+  const band = (label, x) => x && `<div class="sd-surface-band"><span class="sd-sub">${label}:</span>
+    <b>${escHtml(x.type)}</b> <span class="sd-sub">· ${escHtml(x.why)}</span></div>`;
+  const sharks = entry.sharks && `<div class="sd-surface-band"><span class="sd-sub">Shark potential on the ride out:</span>
+    <b>${entry.sharks}</b></div>`;
+  document.getElementById('snowdepth-surface').innerHTML = (surf.alpine || surf.below || sharks)
+    ? [band('Alpine', surf.alpine), band('Below treeline', surf.below), sharks].filter(Boolean).join('')
+    : '';
 
   const asOf = entry.stations.map(s => s.as_of).filter(Boolean).sort().pop() || '';
   const hoursAgo = Math.round((Date.now() - new Date(sdManifest.generated)) / 36e5);
   meta.textContent = `From ${entry.stations.length} SNOTEL sites (latest reading ${asOf.slice(5, 16)}) · ` +
-    `updated ${hoursAgo < 1 ? 'within the hour' : hoursAgo + ' h ago'} · hover the map for a value. ` +
-    '"Flat clearing" is the same spot before the wind and terrain adjustment.';
+    `updated ${hoursAgo < 1 ? 'within the hour' : hoursAgo + ' h ago'} · hover the map or a route for a value.`;
   sdMethod(entry);
 }
 
@@ -915,7 +1058,6 @@ async function loadSnowDepth(locKey, loc) {
 // Conditions reports
 
 let reportLocation = null;
-let reportRowsP = null;   // published sheet, fetched once per page view
 
 const escHtml = t => String(t ?? '').replace(/[&<>"']/g, c =>
   ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -940,29 +1082,110 @@ function parseCsv(text) {
   return body.map(r => Object.fromEntries(header.map((h, i) => [h.trim(), r[i] ?? ''])));
 }
 
+// One table per location: CAIC field reports (cached hourly by the fetch job) plus
+// reports sent through this page's form, newest first.
+const reportCache = {};
+function getReports(url, parse) {
+  return reportCache[url] ??= fetch(url, { cache: 'no-cache' }).then(r => { if (!r.ok) throw new Error(r.status); return r.text(); }).then(parse);
+}
+
+// Place names that tell which location a report is about, when it doesn't say
+const PLACE_NAMES = {
+  'Cameron Pass':  /cameron|montgomery|monty|diamond|zimmerman|joe wright|nokhu|seven utes|mr\.? big|ruby jewel|michigan ditch|lake agnes/i,
+  'Hidden Valley': /hidden valley|bear lake|flattop|dream lake|emerald lake|tyndall|hallett|trail ridge|sprague|odessa|fern lake|bierstadt/i,
+  'Allenspark':    /allenspark|wild basin|st\.? vrain|copeland|ouzel|meadow mountain|rock creek|ski road|finch lake|st\.? vrain/i,
+};
+const guessLocation = text => Object.keys(PLACE_NAMES).find(l => PLACE_NAMES[l].test(text)) || null;
+
+// Long notes: the opening, then "more" to show the rest in place
+const NOTE_SHORT = 160;
+function noteHtml(text) {
+  if (!text) return '<span class="report-sub">–</span>';
+  if (text.length <= NOTE_SHORT + 40) return escHtml(text);
+  const cut = text.slice(0, NOTE_SHORT).replace(/\s+\S*$/, '');
+  return `<span class="note-short">${escHtml(cut)}… </span><span class="note-full">${escHtml(text)} </span>` +
+    `<button type="button" class="note-toggle">more</button>`;
+}
+
+// The form's sign options, worded like CAIC's
+const SITE_SIGNS = {
+  'Recent avalanches': 'Saw avalanche',
+  'Shooting cracks': 'Cracking (shooting)',
+  'Collapsing / whumpfing': 'Collapsing',
+};
+
+// Sheets writes dates as M/D/YYYY; CAIC as YYYY-MM-DD
+const isoDate = d => {
+  const m = String(d || '').match(/^(\d{1,2})\/(\d{1,2})\/(\d{4})/);
+  return m ? `${m[3]}-${m[1].padStart(2, '0')}-${m[2].padStart(2, '0')}` : String(d || '');
+};
+
+const fmtReportDate = d => {
+  const t = new Date(`${d}T12:00:00`);
+  return isNaN(t) ? escHtml(d) : t.toLocaleDateString('en-US', { month: 'short', day: 'numeric' });
+};
+
+// HS readings → one range in inches, e.g. [6–12, 16–26] → 6–26"
+function hsCell(hs) {
+  if (!hs || !hs.length) return '';
+  const lo = Math.round(Math.min(...hs.map(h => h.lo_in)));
+  const hi = Math.round(Math.max(...hs.map(h => h.hi_in)));
+  return `<span title="${escHtml(hs.map(h => h.text).join('; '))}">${lo === hi ? lo : `${lo}–${hi}`}"</span>`;
+}
+
 async function showRecentReports(loc) {
-  const el = document.getElementById('recent-reports');
-  if (!REPORT_FORM.sheetCsvUrl) { el.innerHTML = ''; return; }
-  el.innerHTML = '<p class="reports-empty">Loading reports…</p>';
-  reportRowsP ??= fetch(REPORT_FORM.sheetCsvUrl)
-    .then(r => { if (!r.ok) throw new Error(r.status); return r.text(); })
-    .then(parseCsv);
-  try {
-    const rows = await reportRowsP;
-    if (reportLocation !== loc) return;   // tab changed while loading
-    const mine = rows.filter(r => r['Location'] === loc.label).reverse().slice(0, REPORT_FORM.recentCount);
-    el.innerHTML = mine.length
-      ? mine.map(r => `
-          <div class="report-card">
-            <div class="report-meta">${escHtml(r['Date observed'])}${r['Area / route'] ? ` · ${escHtml(r['Area / route'])}` : ''}${r['Name'] ? ` · ${escHtml(r['Name'])}` : ''}</div>
-            ${r['Signs of instability'] ? `<div class="report-signs${r['Signs of instability'] === 'None observed' ? ' none' : ''}">${escHtml(r['Signs of instability'])}</div>` : ''}
-            ${r['Snow surface'] ? `<div class="report-meta">Surface: ${escHtml(r['Snow surface'])}</div>` : ''}
-            ${r['Notes'] ? `<p>${escHtml(r['Notes'])}</p>` : ''}
-          </div>`).join('')
-      : `<p class="reports-empty">No reports yet for ${escHtml(loc.label)}.</p>`;
-  } catch {
-    if (reportLocation === loc) el.innerHTML = '<p class="reports-empty">Couldn\'t load recent reports.</p>';
-  }
+  const body = document.querySelector('#reports-table tbody');
+  const note = document.getElementById('reports-note');
+  const key = Object.keys(LOCATIONS).find(k => LOCATIONS[k] === loc);
+  body.innerHTML = '';
+  note.textContent = 'Loading reports…';
+  const [caic, mine] = await Promise.all([
+    getReports(`data/caic-reports-${key}.json`, JSON.parse).catch(() => null),
+    REPORT_FORM.sheetCsvUrl ? getReports(REPORT_FORM.sheetCsvUrl, parseCsv).catch(() => null) : [],
+  ]);
+  if (reportLocation !== loc) return;   // tab changed while loading
+  const rows = [
+    ...(caic || []).map(r => ({
+      date: r.date,
+      where: `${escHtml(r.where || 'No route given')}`,
+      who: `${escHtml(r.observer || 'Anonymous')} · ${r.url ? `<a href="${escHtml(r.url)}" target="_blank" rel="noopener">CAIC</a>` : 'CAIC'}`,
+      depth: hsCell(r.hs),
+      signs: r.signs || [],
+      notes: r.notes || '',
+    })),
+    ...(mine || []).map(r => {
+      // Location is its own column, or the start of Area / route ("Cameron Pass · Monty Bowl")
+      // when sent from this page, or guessed from place names when sent to the Google Form directly
+      const area = r['Area / route'] || '';
+      const [first, ...rest] = area.split(' · ');
+      if (r['Location']) return { at: r['Location'], route: area, r };
+      if (Object.values(LOCATIONS).some(l => l.label === first)) return { at: first, route: rest.join(' · '), r };
+      return { at: guessLocation(area), route: area, r };
+    }).filter(x => x.at === loc.label).map(({ route, r }) => {
+      const probe = parseFloat(r['Probe Depth']);
+      return {
+        date: isoDate(r['Date observed']),
+        where: escHtml(route || 'No route given'),
+        who: `${escHtml(r['Name'] || 'Anonymous')} · Site report`,
+        depth: probe >= 0 ? `${Math.round(probe)}"` : '',
+        signs: (r['Signs of instability'] || '').split(',').map(x => x.trim())
+          .filter(x => x && x !== 'None observed').map(x => SITE_SIGNS[x] || x),
+        notes: [r['Sharks?'] && `Sharks: ${r['Sharks?'].toLowerCase()}.`,
+                r['Snow surface'] && `Surface: ${r['Snow surface']}.`, r['Notes']].filter(Boolean).join(' '),
+      };
+    }),
+  ].sort((a, b) => String(b.date).localeCompare(String(a.date)));
+
+  body.innerHTML = rows.map(r => `
+    <tr>
+      <td class="nowrap">${fmtReportDate(r.date)}</td>
+      <td>${r.where}<div class="report-sub">${r.who}</div></td>
+      <td class="nowrap">${r.depth || '<span class="report-sub">–</span>'}</td>
+      <td>${r.signs.length ? `<span class="report-signs">${r.signs.map(escHtml).join(', ')}</span>` : '<span class="report-sub">None noted</span>'}</td>
+      <td class="report-notes">${noteHtml(r.notes)}</td>
+    </tr>`).join('');
+  note.textContent = rows.length ? '' :
+    caic === null ? 'Couldn\'t load reports.' : `No reports near ${loc.label} yet this season.`;
 }
 
 function setupReports(loc) {
@@ -973,6 +1196,13 @@ function setupReports(loc) {
   if (REPORT_FORM.formId) document.getElementById('report-status').textContent = '';
   showRecentReports(loc);
 }
+
+document.getElementById('reports-table').addEventListener('click', e => {
+  const btn = e.target.closest('.note-toggle');
+  if (!btn) return;
+  const open = btn.parentElement.classList.toggle('note-open');
+  btn.textContent = open ? 'less' : 'more';
+});
 
 (function initReportForm() {
   const form = document.getElementById('report-form');
@@ -988,11 +1218,21 @@ function setupReports(loc) {
     if (form.website.value) return;   // honeypot tripped
     const f = REPORT_FORM.fields;
     const body = new URLSearchParams();
-    body.append(f.location, reportLocation.label);
-    body.append(f.date, form.date.value);
-    body.append(f.area, form.area.value.trim());
+    const area = form.area.value.trim();
+    if (f.location) {
+      body.append(f.location, reportLocation.label);
+      body.append(f.area, area);
+    } else {
+      body.append(f.area, `${reportLocation.label}${area ? ` · ${area}` : ''}`);
+    }
+    const [y, m, d] = form.date.value.split('-');
+    body.append(`${f.date}_year`, y);
+    body.append(`${f.date}_month`, String(+m));
+    body.append(`${f.date}_day`, String(+d));
     form.querySelectorAll('input[name="signs"]:checked').forEach(cb => body.append(f.signs, cb.value));
     if (form.surface.value) body.append(f.surface, form.surface.value);
+    if (form.sharks.value) body.append(f.sharks, form.sharks.value);
+    if (form.probe.value) body.append(f.probe, form.probe.value);
     body.append(f.notes, form.notes.value.trim());
     body.append(f.name, form.reporter.value.trim());
 
@@ -1006,7 +1246,7 @@ function setupReports(loc) {
                   { method: 'POST', mode: 'no-cors', body });
       form.reset();
       form.date.value = new Date().toLocaleDateString('en-CA');
-      status.textContent = 'Thanks! Your report should appear here within a few minutes.';
+      status.textContent = 'Thanks! Your report should appear in the table within a few minutes.';
     } catch {
       status.textContent = 'Couldn\'t send — check your connection and try again.';
     } finally {

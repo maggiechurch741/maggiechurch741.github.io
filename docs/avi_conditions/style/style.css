@@ -421,25 +421,34 @@ td img { width: 36px; border-radius: 4px; }
 #snowdepth-routes td, #snowdepth-routes th { padding: 0.4rem 0.6rem; font-size: 0.85rem; }
 .sd-sub { color: #6b7686; font-size: 0.75rem; }
 #snowdepth-method { margin-top: 0.75rem; font-size: 0.8rem; color: #4a5565; }
-#snowdepth-method summary { cursor: pointer; color: #1f3a5f; }
+#snowdepth-method summary, #snowdepth-routes-box summary { cursor: pointer; color: #1f3a5f; }
+#snowdepth-routes-box { font-size: 0.8rem; }
+#snowdepth-routes-box table { margin-top: 0.5rem; }
 #snowdepth-method p { margin-top: 0.5rem; line-height: 1.45; }
 #snowdepth-method .sd-warn { color: #8a4b00; }
 .sd-tip { font-weight: 600; }
+
+#snowdepth-surface { display: flex; flex-direction: column; gap: 0.3rem; font-size: 0.85rem; margin-bottom: 0.6rem; }
+#snowdepth-surface:empty { display: none; }
+.sd-surface-band { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 
 /* ── Conditions reports ───────────────────────────────────── */
 .reports-intro { font-size: 0.85rem; color: #4a5565; }
 .reports-empty { font-size: 0.8rem; color: #9aa5b4; }
 
-#recent-reports { display: flex; flex-direction: column; gap: 0.5rem; }
-#recent-reports:empty { display: none; }
-.report-card {
-  padding: 0.55rem 0.7rem;
-  background: #f5f8f8;
-  border: 1px solid #e1eaea;
-  border-radius: 8px;
-  font-size: 0.85rem;
-}
-.report-card p { margin-top: 0.25rem; line-height: 1.45; white-space: pre-line; }
+#reports-wrap { max-height: 22rem; overflow-y: auto; border: 1px solid #e3e8ee; border-radius: 6px; }
+#reports-table { width: 100%; border-collapse: collapse; font-size: 0.8rem; }
+#reports-table th { position: sticky; top: 0; background: #f4f6f8; text-align: left; font-weight: 600;
+  color: #4a5565; padding: 0.4rem 0.5rem; border-bottom: 1px solid #e3e8ee; }
+#reports-table td { padding: 0.45rem 0.5rem; border-bottom: 1px solid #eef1f4; vertical-align: top; line-height: 1.35; }
+#reports-table tr:last-child td { border-bottom: none; }
+#reports-table .nowrap { white-space: nowrap; }
+#reports-table tbody:empty { display: none; }
+.report-sub { font-size: 0.75rem; color: #6b7686; }
+#reports-note:empty { display: none; }
+#report-submit { margin-top: 0.75rem; }
+#report-submit summary { cursor: pointer; color: #1f3a5f; font-size: 0.85rem; }
+#report-submit[open] summary { margin-bottom: 0.5rem; }
 .report-meta { font-size: 0.75rem; color: #6b7686; }
 .report-signs { font-weight: 600; color: #8a3b12; font-size: 0.82rem; margin-top: 0.15rem; }
 .report-signs.none { color: #2f5f5f; }
@@ -449,7 +458,7 @@ td img { width: 36px; border-radius: 4px; }
 .report-row { display: grid; grid-template-columns: 1fr; gap: 0.6rem; }
 @media (min-width: 600px) { .report-row { grid-template-columns: 180px 1fr; } }
 
-#report-form input[type="text"], #report-form input[type="date"],
+#report-form input[type="text"], #report-form input[type="date"], #report-form input[type="number"],
 #report-form select, #report-form textarea {
   font: inherit;
   padding: 0.4rem 0.55rem;
@@ -483,3 +492,19 @@ td img { width: 36px; border-radius: 4px; }
 #report-status { font-size: 0.8rem; color: #2f5f5f; }
 #report-status:empty { display: none; }
 .hp { position: absolute; left: -9999px; width: 1px; height: 1px; opacity: 0; }
+.report-sharks { align-self: end; }
+#reports-table .report-notes { min-width: 11rem; color: #2f3a48; }
+#reports-wrap { overflow-x: auto; }
+.note-full { display: none; white-space: pre-line; }
+.note-open > .note-full { display: inline; }
+.note-open > .note-short { display: none; }
+.note-toggle { border: none; background: none; padding: 0; color: #1f3a5f; font: inherit; font-size: 0.75rem;
+  text-decoration: underline; cursor: pointer; }
+#snowdepth-layers { display: flex; gap: 0; margin-bottom: 0.4rem; font-size: 0.78rem; }
+#snowdepth-layers button { border: 1px solid #c9d2dc; background: #fff; color: #2f3a48; padding: 0.25rem 0.7rem;
+  cursor: pointer; font: inherit; }
+#snowdepth-layers button + button { border-left: none; }
+#snowdepth-layers button:first-child { border-radius: 5px 0 0 5px; }
+#snowdepth-layers button:last-child { border-radius: 0 5px 5px 0; }
+#snowdepth-layers button.active { background: #1f3a5f; border-color: #1f3a5f; color: #fff; }
+#snowdepth-layers button:disabled { opacity: 0.45; cursor: not-allowed; }

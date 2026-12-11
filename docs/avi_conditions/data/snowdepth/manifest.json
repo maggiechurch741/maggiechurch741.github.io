@@ -1,0 +1,1108 @@
+{
+ "generated": "2026-12-11T17:51:40+00:00",
+ "legend": {
+  "breaks_in": [
+   0.5,
+   6,
+   12,
+   24,
+   36,
+   48,
+   60,
+   80
+  ],
+  "colors": [
+   "#cce3fd",
+   "#9dc8f7",
+   "#6aabf1",
+   "#338ced",
+   "#257de0",
+   "#2370cd",
+   "#1757ac",
+   "#0e3d7e"
+  ]
+ },
+ "surface_classes": [
+  {
+   "name": "No snow",
+   "color": null
+  },
+  {
+   "name": "Powder",
+   "color": "#2f7fd8"
+  },
+  {
+   "name": "Dense new snow",
+   "color": "#7fb2e5"
+  },
+  {
+   "name": "Thin new snow over old",
+   "color": "#b9d3ec"
+  },
+  {
+   "name": "Settled / faceting",
+   "color": "#c8c0a4"
+  },
+  {
+   "name": "Wind-packed",
+   "color": "#b48fd6"
+  },
+  {
+   "name": "Wind-loaded",
+   "color": "#7b4fb0"
+  },
+  {
+   "name": "Wind-scoured",
+   "color": "#e0b04a"
+  },
+  {
+   "name": "Sun crust",
+   "color": "#f08a3c"
+  },
+  {
+   "name": "Melt-freeze crust",
+   "color": "#d6452f"
+  },
+  {
+   "name": "Rain crust",
+   "color": "#8c2424"
+  }
+ ],
+ "shark_classes": [
+  {
+   "name": "No snow",
+   "color": null
+  },
+  {
+   "name": "High",
+   "color": "#c2570c"
+  },
+  {
+   "name": "Moderate",
+   "color": "#f5c242"
+  },
+  {
+   "name": "Low",
+   "color": "#6fae6a"
+  }
+ ],
+ "locations": {
+  "cameron-pass": {
+   "bounds": [
+    [
+     40.455522,
+     -105.927542
+    ],
+    [
+     40.560158,
+     -105.855317
+    ]
+   ],
+   "size": [
+    201,
+    383
+   ],
+   "radius_km": 50,
+   "stations": [
+    {
+     "triplet": "551:CO:SNTL",
+     "name": "Joe Wright",
+     "lat": 40.53285,
+     "lon": -105.88747,
+     "elev_ft": 10140.0,
+     "depth_in": 11.0,
+     "as_of": "2026-12-11 09:00",
+     "km": 1.4,
+     "trend_in": 14.0
+    },
+    {
+     "triplet": "1123:CO:SNTL",
+     "name": "Long Draw Resv",
+     "lat": 40.51154,
+     "lon": -105.7654,
+     "elev_ft": 9980.0,
+     "depth_in": 14.0,
+     "as_of": "2026-12-11 09:00",
+     "km": 10.8,
+     "trend_in": 13.1
+    },
+    {
+     "triplet": "565:CO:SNTL",
+     "name": "Lake Irene",
+     "lat": 40.41446,
+     "lon": -105.81941,
+     "elev_ft": 10680.0,
+     "depth_in": 18.0,
+     "as_of": "2026-12-11 09:00",
+     "km": 13.3,
+     "trend_in": 17.2
+    },
+    {
+     "triplet": "1031:CO:SNTL",
+     "name": "Never Summer",
+     "lat": 40.40392,
+     "lon": -105.95567,
+     "elev_ft": 10300.0,
+     "depth_in": 15.0,
+     "as_of": "2026-12-11 09:00",
+     "km": 14.1,
+     "trend_in": 14.9
+    },
+    {
+     "triplet": "870:CO:SNTL",
+     "name": "Willow Park",
+     "lat": 40.43397,
+     "lon": -105.73588,
+     "elev_ft": 10710.0,
+     "depth_in": 15.0,
+     "as_of": "2026-12-11 09:00",
+     "km": 16.4,
+     "trend_in": 17.3
+    },
+    {
+     "triplet": "1032:CO:SNTL",
+     "name": "Rawah",
+     "lat": 40.70794,
+     "lon": -106.00727,
+     "elev_ft": 9100.0,
+     "depth_in": 9.0,
+     "as_of": "2026-12-11 09:00",
+     "km": 23.0,
+     "trend_in": 7.9
+    },
+    {
+     "triplet": "1122:CO:SNTL",
+     "name": "Hourglass Lake",
+     "lat": 40.57717,
+     "lon": -105.62584,
+     "elev_ft": 9380.0,
+     "depth_in": 8.5,
+     "as_of": "2026-12-11 09:00",
+     "km": 23.4,
+     "trend_in": 9.5
+    },
+    {
+     "triplet": "869:CO:SNTL",
+     "name": "Willow Creek Pass",
+     "lat": 40.34734,
+     "lon": -106.0952,
+     "elev_ft": 9520.0,
+     "depth_in": 10.0,
+     "as_of": "2026-12-11 09:00",
+     "km": 25.8,
+     "trend_in": 10.4
+    },
+    {
+     "triplet": "322:CO:SNTL",
+     "name": "Bear Lake",
+     "lat": 40.31176,
+     "lon": -105.6467,
+     "elev_ft": 9490.0,
+     "depth_in": 10.0,
+     "as_of": "2026-12-11 09:00",
+     "km": 31.2,
+     "trend_in": 10.2
+    },
+    {
+     "triplet": "793:CO:SNTL",
+     "name": "Stillwater Creek",
+     "lat": 40.22532,
+     "lon": -105.9198,
+     "elev_ft": 8760.0,
+     "depth_in": 4.0,
+     "as_of": "2026-12-11 09:00",
+     "km": 32.9,
+     "trend_in": 5.9
+    },
+    {
+     "triplet": "438:CO:SNTL",
+     "name": "Deadman Hill",
+     "lat": 40.80572,
+     "lon": -105.77018,
+     "elev_ft": 10240.0,
+     "depth_in": 17.0,
+     "as_of": "2026-12-11 09:00",
+     "km": 33.3,
+     "trend_in": 14.6
+    },
+    {
+     "triplet": "718:CO:SNTL",
+     "name": "Roach",
+     "lat": 40.87498,
+     "lon": -106.04675,
+     "elev_ft": 9710.0,
+     "depth_in": 14.5,
+     "as_of": "2026-12-11 09:00",
+     "km": 41.5,
+     "trend_in": 11.5
+    },
+    {
+     "triplet": "1042:CO:SNTL",
+     "name": "Wild Basin",
+     "lat": 40.201,
+     "lon": -105.6025,
+     "elev_ft": 9410.0,
+     "depth_in": 10.0,
+     "as_of": "2026-12-11 09:00",
+     "km": 43.2,
+     "trend_in": 9.7
+    },
+    {
+     "triplet": "412:CO:SNTL",
+     "name": "Copeland Lake",
+     "lat": 40.20733,
+     "lon": -105.5695,
+     "elev_ft": 8570.0,
+     "depth_in": 2.0,
+     "as_of": "2026-12-11 09:00",
+     "km": 44.3,
+     "trend_in": 4.8
+    },
+    {
+     "triplet": "1161:CO:SNTL",
+     "name": "Black Mountain",
+     "lat": 40.8879,
+     "lon": -105.66404,
+     "elev_ft": 8940.0,
+     "depth_in": 13.0,
+     "as_of": "2026-12-11 09:00",
+     "km": 45.1,
+     "trend_in": 6.9
+    },
+    {
+     "triplet": "1030:CO:SNTL",
+     "name": "Arapaho Ridge",
+     "lat": 40.35098,
+     "lon": -106.38141,
+     "elev_ft": 10960.0,
+     "depth_in": 22.0,
+     "as_of": "2026-12-11 09:00",
+     "km": 45.5,
+     "trend_in": 18.8
+    }
+   ],
+   "trend": {
+    "in_per_1000ft": 5.9,
+    "capped_above_ft": 11780
+   },
+   "wind": {
+    "rose": {
+     "0": 0.06,
+     "45": 0.009,
+     "90": 0.003,
+     "135": 0.004,
+     "180": 0.02,
+     "225": 0.39,
+     "270": 0.454,
+     "315": 0.06
+    },
+    "strong_fresh_hours": 363,
+    "season_snowfall_cm": 25
+   },
+   "loo": {
+    "nearest": {
+     "rmse_in": 6.0,
+     "bias_in": 1.0,
+     "n": 16
+    },
+    "idw": {
+     "rmse_in": 5.2,
+     "bias_in": -0.1,
+     "n": 16
+    },
+    "model": {
+     "rmse_in": 2.5,
+     "bias_in": -0.4,
+     "n": 16
+    }
+   },
+   "sentinel2": {
+    "date": "2026-12-06",
+    "id": "S2B_13TDE_20261206_0_L2A",
+    "network_change_since_in": 0.0,
+    "open_seen_bare_pct": 0.4,
+    "model_snow_but_s2_bare_pct": 0.4,
+    "used": true
+   },
+   "area": {
+    "median_in": 12,
+    "p90_in": 23,
+    "elev_ft": [
+     9435,
+     12919
+    ]
+   },
+   "dem": [
+    "3DEP"
+   ],
+   "treeline_ft": 11149,
+   "surface": {
+    "alpine": {
+     "type": "Wind-loaded",
+     "why": "75 h strong wind this week",
+     "elev_ft": 11461
+    },
+    "below": {
+     "type": "Settled / faceting",
+     "why": "<1\" new in 3 days; likely faceting",
+     "elev_ft": 10615
+    }
+   },
+   "layers": [
+    "depth",
+    "surface",
+    "sharks"
+   ],
+   "sharks_in": [
+    18,
+    36
+   ],
+   "sharks": "High",
+   "caic_pits": [
+    {
+     "date": "2026-12-09",
+     "lat": 40.5361,
+     "lon": -105.8983,
+     "hs_in": 17.7,
+     "hs_text": "HS 40-50cm",
+     "url": "https://avalanche.state.co.us/report/8e33eae9-a364-42e0-afd3-ef5d0fdaba19",
+     "location": "cameron-pass",
+     "elev_ft": 10913,
+     "flat_in": 17.2,
+     "model_in": 13.7
+    }
+   ],
+   "routes": [
+    {
+     "name": "Fourth of July",
+     "elev_ft": [
+      10259,
+      11917
+     ],
+     "alpine": {
+      "median_in": 24,
+      "p10_in": 13,
+      "p90_in": 38
+     },
+     "ride_out": {
+      "median_in": 13,
+      "p10_in": 11,
+      "p90_in": 17,
+      "sharks": "High"
+     },
+     "median_in": 14,
+     "max_in": 36
+    },
+    {
+     "name": "Hot Dog",
+     "elev_ft": [
+      10021,
+      11153
+     ],
+     "alpine": {
+      "median_in": 17,
+      "p10_in": 12,
+      "p90_in": 21
+     },
+     "ride_out": {
+      "median_in": 11,
+      "p10_in": 9,
+      "p90_in": 13,
+      "sharks": "High"
+     },
+     "median_in": 11,
+     "max_in": 24
+    },
+    {
+     "name": "Monty",
+     "elev_ft": [
+      10015,
+      11385
+     ],
+     "alpine": {
+      "median_in": 21,
+      "p10_in": 8,
+      "p90_in": 26
+     },
+     "ride_out": {
+      "median_in": 11,
+      "p10_in": 9,
+      "p90_in": 13,
+      "sharks": "High"
+     },
+     "median_in": 11,
+     "max_in": 25
+    },
+    {
+     "name": "South Diamond",
+     "elev_ft": [
+      10292,
+      11583
+     ],
+     "alpine": {
+      "median_in": 19,
+      "p10_in": 8,
+      "p90_in": 30
+     },
+     "ride_out": {
+      "median_in": 13,
+      "p10_in": 10,
+      "p90_in": 14,
+      "sharks": "High"
+     },
+     "median_in": 13,
+     "max_in": 34
+    },
+    {
+     "name": "Taliban",
+     "elev_ft": [
+      10232,
+      11247
+     ],
+     "alpine": null,
+     "ride_out": {
+      "median_in": 12,
+      "p10_in": 10,
+      "p90_in": 14,
+      "sharks": "High"
+     },
+     "median_in": 12,
+     "max_in": 15
+    }
+   ]
+  },
+  "hidden-valley": {
+   "bounds": [
+    [
+     40.362771,
+     -105.741051
+    ],
+    [
+     40.433098,
+     -105.641877
+    ]
+   ],
+   "size": [
+    276,
+    257
+   ],
+   "radius_km": 50,
+   "stations": [
+    {
+     "triplet": "870:CO:SNTL",
+     "name": "Willow Park",
+     "lat": 40.43397,
+     "lon": -105.73588,
+     "elev_ft": 10710.0,
+     "depth_in": 15.0,
+     "as_of": "2026-12-11 09:00",
+     "km": 4.7,
+     "trend_in": 16.3
+    },
+    {
+     "triplet": "565:CO:SNTL",
+     "name": "Lake Irene",
+     "lat": 40.41446,
+     "lon": -105.81941,
+     "elev_ft": 10680.0,
+     "depth_in": 18.0,
+     "as_of": "2026-12-11 09:00",
+     "km": 9.8,
+     "trend_in": 16.1
+    },
+    {
+     "triplet": "322:CO:SNTL",
+     "name": "Bear Lake",
+     "lat": 40.31176,
+     "lon": -105.6467,
+     "elev_ft": 9490.0,
+     "depth_in": 10.0,
+     "as_of": "2026-12-11 09:00",
+     "km": 10.8,
+     "trend_in": 9.5
+    },
+    {
+     "triplet": "1123:CO:SNTL",
+     "name": "Long Draw Resv",
+     "lat": 40.51154,
+     "lon": -105.7654,
+     "elev_ft": 9980.0,
+     "depth_in": 14.0,
+     "as_of": "2026-12-11 09:00",
+     "km": 13.6,
+     "trend_in": 12.2
+    },
+    {
+     "triplet": "1122:CO:SNTL",
+     "name": "Hourglass Lake",
+     "lat": 40.57717,
+     "lon": -105.62584,
+     "elev_ft": 9380.0,
+     "depth_in": 8.5,
+     "as_of": "2026-12-11 09:00",
+     "km": 21.0,
+     "trend_in": 8.8
+    },
+    {
+     "triplet": "1031:CO:SNTL",
+     "name": "Never Summer",
+     "lat": 40.40392,
+     "lon": -105.95567,
+     "elev_ft": 10300.0,
+     "depth_in": 15.0,
+     "as_of": "2026-12-11 09:00",
+     "km": 21.2,
+     "trend_in": 14.0
+    },
+    {
+     "triplet": "551:CO:SNTL",
+     "name": "Joe Wright",
+     "lat": 40.53285,
+     "lon": -105.88747,
+     "elev_ft": 10140.0,
+     "depth_in": 11.0,
+     "as_of": "2026-12-11 09:00",
+     "km": 21.5,
+     "trend_in": 13.1
+    },
+    {
+     "triplet": "1042:CO:SNTL",
+     "name": "Wild Basin",
+     "lat": 40.201,
+     "lon": -105.6025,
+     "elev_ft": 9410.0,
+     "depth_in": 10.0,
+     "as_of": "2026-12-11 09:00",
+     "km": 23.6,
+     "trend_in": 9.0
+    },
+    {
+     "triplet": "412:CO:SNTL",
+     "name": "Copeland Lake",
+     "lat": 40.20733,
+     "lon": -105.5695,
+     "elev_ft": 8570.0,
+     "depth_in": 2.0,
+     "as_of": "2026-12-11 09:00",
+     "km": 24.2,
+     "trend_in": 4.3
+    },
+    {
+     "triplet": "793:CO:SNTL",
+     "name": "Stillwater Creek",
+     "lat": 40.22532,
+     "lon": -105.9198,
+     "elev_ft": 8760.0,
+     "depth_in": 4.0,
+     "as_of": "2026-12-11 09:00",
+     "km": 26.4,
+     "trend_in": 5.3
+    },
+    {
+     "triplet": "1251:CO:SNTL",
+     "name": "Sawtooth",
+     "lat": 40.13632,
+     "lon": -105.58486,
+     "elev_ft": 9640.0,
+     "depth_in": 17.0,
+     "as_of": "2026-12-11 09:00",
+     "km": 30.9,
+     "trend_in": 10.3
+    },
+    {
+     "triplet": "869:CO:SNTL",
+     "name": "Willow Creek Pass",
+     "lat": 40.34734,
+     "lon": -106.0952,
+     "elev_ft": 9520.0,
+     "depth_in": 10.0,
+     "as_of": "2026-12-11 09:00",
+     "km": 33.4,
+     "trend_in": 9.6
+    },
+    {
+     "triplet": "1187:CO:SNTL",
+     "name": "High Lonesome",
+     "lat": 40.0359,
+     "lon": -105.75472,
+     "elev_ft": 10630.0,
+     "depth_in": 13.0,
+     "as_of": "2026-12-11 09:00",
+     "km": 40.5,
+     "trend_in": 15.9
+    },
+    {
+     "triplet": "838:CO:SNTL",
+     "name": "University Camp",
+     "lat": 40.03307,
+     "lon": -105.57562,
+     "elev_ft": 10330.0,
+     "depth_in": 8.0,
+     "as_of": "2026-12-11 09:00",
+     "km": 42.1,
+     "trend_in": 14.2
+    },
+    {
+     "triplet": "663:CO:SNTL",
+     "name": "Niwot",
+     "lat": 40.03581,
+     "lon": -105.5452,
+     "elev_ft": 9940.0,
+     "depth_in": 6.5,
+     "as_of": "2026-12-11 09:00",
+     "km": 42.5,
+     "trend_in": 12.0
+    },
+    {
+     "triplet": "1032:CO:SNTL",
+     "name": "Rawah",
+     "lat": 40.70794,
+     "lon": -106.00727,
+     "elev_ft": 9100.0,
+     "depth_in": 9.0,
+     "as_of": "2026-12-11 09:00",
+     "km": 42.8,
+     "trend_in": 7.3
+    },
+    {
+     "triplet": "438:CO:SNTL",
+     "name": "Deadman Hill",
+     "lat": 40.80572,
+     "lon": -105.77018,
+     "elev_ft": 10240.0,
+     "depth_in": 17.0,
+     "as_of": "2026-12-11 09:00",
+     "km": 45.7,
+     "trend_in": 13.7
+    }
+   ],
+   "trend": {
+    "in_per_1000ft": 5.6,
+    "capped_above_ft": 11530
+   },
+   "wind": {
+    "rose": {
+     "0": 0.047,
+     "45": 0.005,
+     "90": 0.001,
+     "135": 0.008,
+     "180": 0.012,
+     "225": 0.215,
+     "270": 0.607,
+     "315": 0.105
+    },
+    "strong_fresh_hours": 449,
+    "season_snowfall_cm": 40
+   },
+   "loo": {
+    "nearest": {
+     "rmse_in": 5.4,
+     "bias_in": 0.6,
+     "n": 17
+    },
+    "idw": {
+     "rmse_in": 4.8,
+     "bias_in": -0.2,
+     "n": 17
+    },
+    "model": {
+     "rmse_in": 2.9,
+     "bias_in": -0.3,
+     "n": 17
+    }
+   },
+   "sentinel2": {
+    "date": "2026-12-06",
+    "id": "S2B_13TDE_20261206_0_L2A",
+    "network_change_since_in": 0.2,
+    "open_seen_bare_pct": 0.5,
+    "model_snow_but_s2_bare_pct": 0.5,
+    "used": true
+   },
+   "area": {
+    "median_in": 11,
+    "p90_in": 21,
+    "elev_ft": [
+     8546,
+     12574
+    ]
+   },
+   "dem": [
+    "3DEP"
+   ],
+   "treeline_ft": 11209,
+   "surface": {
+    "alpine": {
+     "type": "Wind-loaded",
+     "why": "67 h strong wind this week",
+     "elev_ft": 11619
+    },
+    "below": {
+     "type": "Settled / faceting",
+     "why": "<1\" new in 3 days; likely faceting",
+     "elev_ft": 9913
+    }
+   },
+   "layers": [
+    "depth",
+    "surface",
+    "sharks"
+   ],
+   "sharks_in": [
+    18,
+    36
+   ],
+   "sharks": "High",
+   "caic_pits": [],
+   "routes": [
+    {
+     "name": "Columbine",
+     "elev_ft": [
+      9425,
+      11349
+     ],
+     "alpine": {
+      "median_in": 27,
+      "p10_in": 20,
+      "p90_in": 30
+     },
+     "ride_out": {
+      "median_in": 9,
+      "p10_in": 8,
+      "p90_in": 25,
+      "sharks": "High"
+     },
+     "median_in": 10,
+     "max_in": 31
+    }
+   ]
+  },
+  "allenspark": {
+   "bounds": [
+    [
+     40.130195,
+     -105.602711
+    ],
+    [
+     40.200491,
+     -105.511801
+    ]
+   ],
+   "size": [
+    253,
+    256
+   ],
+   "radius_km": 50,
+   "stations": [
+    {
+     "triplet": "1251:CO:SNTL",
+     "name": "Sawtooth",
+     "lat": 40.13632,
+     "lon": -105.58486,
+     "elev_ft": 9640.0,
+     "depth_in": 17.0,
+     "as_of": "2026-12-11 09:00",
+     "km": 4.0,
+     "trend_in": 9.4
+    },
+    {
+     "triplet": "412:CO:SNTL",
+     "name": "Copeland Lake",
+     "lat": 40.20733,
+     "lon": -105.5695,
+     "elev_ft": 8570.0,
+     "depth_in": 2.0,
+     "as_of": "2026-12-11 09:00",
+     "km": 4.8,
+     "trend_in": 4.4
+    },
+    {
+     "triplet": "1042:CO:SNTL",
+     "name": "Wild Basin",
+     "lat": 40.201,
+     "lon": -105.6025,
+     "elev_ft": 9410.0,
+     "depth_in": 10.0,
+     "as_of": "2026-12-11 09:00",
+     "km": 5.5,
+     "trend_in": 8.4
+    },
+    {
+     "triplet": "663:CO:SNTL",
+     "name": "Niwot",
+     "lat": 40.03581,
+     "lon": -105.5452,
+     "elev_ft": 9940.0,
+     "depth_in": 6.5,
+     "as_of": "2026-12-11 09:00",
+     "km": 14.4,
+     "trend_in": 10.8
+    },
+    {
+     "triplet": "838:CO:SNTL",
+     "name": "University Camp",
+     "lat": 40.03307,
+     "lon": -105.57562,
+     "elev_ft": 10330.0,
+     "depth_in": 8.0,
+     "as_of": "2026-12-11 09:00",
+     "km": 14.8,
+     "trend_in": 12.7
+    },
+    {
+     "triplet": "322:CO:SNTL",
+     "name": "Bear Lake",
+     "lat": 40.31176,
+     "lon": -105.6467,
+     "elev_ft": 9490.0,
+     "depth_in": 10.0,
+     "as_of": "2026-12-11 09:00",
+     "km": 18.0,
+     "trend_in": 8.7
+    },
+    {
+     "triplet": "1187:CO:SNTL",
+     "name": "High Lonesome",
+     "lat": 40.0359,
+     "lon": -105.75472,
+     "elev_ft": 10630.0,
+     "depth_in": 13.0,
+     "as_of": "2026-12-11 09:00",
+     "km": 22.1,
+     "trend_in": 14.1
+    },
+    {
+     "triplet": "564:CO:SNTL",
+     "name": "Lake Eldora",
+     "lat": 39.93659,
+     "lon": -105.59031,
+     "elev_ft": 9700.0,
+     "depth_in": 7.0,
+     "as_of": "2026-12-11 09:00",
+     "km": 25.6,
+     "trend_in": 9.7
+    },
+    {
+     "triplet": "793:CO:SNTL",
+     "name": "Stillwater Creek",
+     "lat": 40.22532,
+     "lon": -105.9198,
+     "elev_ft": 8760.0,
+     "depth_in": 4.0,
+     "as_of": "2026-12-11 09:00",
+     "km": 31.5,
+     "trend_in": 5.3
+    },
+    {
+     "triplet": "870:CO:SNTL",
+     "name": "Willow Park",
+     "lat": 40.43397,
+     "lon": -105.73588,
+     "elev_ft": 10710.0,
+     "depth_in": 15.0,
+     "as_of": "2026-12-11 09:00",
+     "km": 33.5,
+     "trend_in": 14.4
+    },
+    {
+     "triplet": "565:CO:SNTL",
+     "name": "Lake Irene",
+     "lat": 40.41446,
+     "lon": -105.81941,
+     "elev_ft": 10680.0,
+     "depth_in": 18.0,
+     "as_of": "2026-12-11 09:00",
+     "km": 35.5,
+     "trend_in": 14.3
+    },
+    {
+     "triplet": "1186:CO:SNTL",
+     "name": "Fool Creek",
+     "lat": 39.86866,
+     "lon": -105.86765,
+     "elev_ft": 11130.0,
+     "depth_in": 15.0,
+     "as_of": "2026-12-11 07:00",
+     "km": 42.3,
+     "trend_in": 16.4
+    },
+    {
+     "triplet": "1123:CO:SNTL",
+     "name": "Long Draw Resv",
+     "lat": 40.51154,
+     "lon": -105.7654,
+     "elev_ft": 9980.0,
+     "depth_in": 14.0,
+     "as_of": "2026-12-11 09:00",
+     "km": 42.3,
+     "trend_in": 11.0
+    },
+    {
+     "triplet": "1031:CO:SNTL",
+     "name": "Never Summer",
+     "lat": 40.40392,
+     "lon": -105.95567,
+     "elev_ft": 10300.0,
+     "depth_in": 15.0,
+     "as_of": "2026-12-11 09:00",
+     "km": 43.0,
+     "trend_in": 12.5
+    },
+    {
+     "triplet": "335:CO:SNTL",
+     "name": "Berthoud Summit",
+     "lat": 39.80364,
+     "lon": -105.77786,
+     "elev_ft": 11300.0,
+     "depth_in": 17.0,
+     "as_of": "2026-12-11 09:00",
+     "km": 44.4,
+     "trend_in": 17.2
+    },
+    {
+     "triplet": "1122:CO:SNTL",
+     "name": "Hourglass Lake",
+     "lat": 40.57717,
+     "lon": -105.62584,
+     "elev_ft": 9380.0,
+     "depth_in": 8.5,
+     "as_of": "2026-12-11 09:00",
+     "km": 46.2,
+     "trend_in": 8.2
+    },
+    {
+     "triplet": "551:CO:SNTL",
+     "name": "Joe Wright",
+     "lat": 40.53285,
+     "lon": -105.88747,
+     "elev_ft": 10140.0,
+     "depth_in": 11.0,
+     "as_of": "2026-12-11 09:00",
+     "km": 49.5,
+     "trend_in": 11.8
+    },
+    {
+     "triplet": "869:CO:SNTL",
+     "name": "Willow Creek Pass",
+     "lat": 40.34734,
+     "lon": -106.0952,
+     "elev_ft": 9520.0,
+     "depth_in": 10.0,
+     "as_of": "2026-12-11 09:00",
+     "km": 49.9,
+     "trend_in": 8.9
+    }
+   ],
+   "trend": {
+    "in_per_1000ft": 4.7,
+    "capped_above_ft": 12120
+   },
+   "wind": {
+    "rose": {
+     "0": 0.028,
+     "45": 0.007,
+     "90": 0.0,
+     "135": 0.005,
+     "180": 0.007,
+     "225": 0.079,
+     "270": 0.709,
+     "315": 0.165
+    },
+    "strong_fresh_hours": 306,
+    "season_snowfall_cm": 27
+   },
+   "loo": {
+    "nearest": {
+     "rmse_in": 4.9,
+     "bias_in": 1.0,
+     "n": 18
+    },
+    "idw": {
+     "rmse_in": 4.5,
+     "bias_in": -0.2,
+     "n": 18
+    },
+    "model": {
+     "rmse_in": 2.9,
+     "bias_in": -0.1,
+     "n": 18
+    }
+   },
+   "sentinel2": {
+    "date": "2026-12-01",
+    "id": "S2C_13TDE_20261201_0_L2A",
+    "network_change_since_in": 4.0,
+    "open_seen_bare_pct": 17.8,
+    "model_snow_but_s2_bare_pct": 17.8
+   },
+   "area": {
+    "median_in": 10,
+    "p90_in": 15,
+    "elev_ft": [
+     8160,
+     12167
+    ]
+   },
+   "dem": [
+    "3DEP"
+   ],
+   "treeline_ft": 11095,
+   "surface": {
+    "alpine": {
+     "type": "Wind-loaded",
+     "why": "69 h strong wind after 1\" new",
+     "elev_ft": 11466
+    },
+    "below": {
+     "type": "Thin new snow over old",
+     "why": "1\" in 3 days",
+     "elev_ft": 9503
+    }
+   },
+   "layers": [
+    "depth",
+    "surface",
+    "sharks"
+   ],
+   "sharks_in": [
+    18,
+    36
+   ],
+   "sharks": "High",
+   "caic_pits": [],
+   "routes": [
+    {
+     "name": "saint vrain",
+     "elev_ft": [
+      8672,
+      12163
+     ],
+     "alpine": {
+      "median_in": 27,
+      "p10_in": 20,
+      "p90_in": 32
+     },
+     "ride_out": {
+      "median_in": 9,
+      "p10_in": 5,
+      "p90_in": 15,
+      "sharks": "High"
+     },
+     "median_in": 10,
+     "max_in": 33
+    }
+   ]
+  }
+ },
+ "caic_check": {
+  "n": 1,
+  "elevation_only": {
+   "rmse_in": 0.5,
+   "bias_in": -0.5
+  },
+  "with_terrain": {
+   "rmse_in": 4.0,
+   "bias_in": -4.0
+  }
+ }
+}

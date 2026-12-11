@@ -1,0 +1,7 @@
+<gpx xmlns:onx="https://wwww.onxmaps.com/" xmlns="http://www.topografix.com/GPX/1/1" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.topografix.com/GPX/1/1 http://www.topografix.com/GPX/1/1/gpx.xsd" version="1.1" creator="onXmaps backcountry web"><metadata/><rte><name xmlns="http://www.topografix.com/GPX/1/1">Route 12/11/26 9:36</name><desc xmlns="http://www.topografix.com/GPX/1/1">name=Route 12/11/26 9:36
+notes=
+id=01M9JZEK4T01HKWRZH2YETSJZ1
+type=Line
+color=rgba(0,0,0,1)
+style=solid
+weight=4.0</desc><type>Line</type><extensions><onx:color>rgba(0,0,0,1)</onx:color><onx:style>solid</onx:style><onx:weight>4.0</onx:weight></extensions><rtept lat="40.5205" lon="-105.89397"/><rtept lat="40.52084" lon="-105.8951"/><rtept lat="40.52065" lon="-105.89549"/><rtept lat="40.52054" lon="-105.8965"/><rtept lat="40.52033" lon="-105.89709"/><rtept lat="40.51993" lon="-105.89863"/><rtept lat="40.51929" lon="-105.89987"/><rtept lat="40.51809" lon="-105.90113"/><rtept lat="40.51822" lon="-105.90277"/><rtept lat="40.51755" lon="-105.90562"/><rtept lat="40.51661" lon="-105.90514"/><rtept lat="40.51671" lon="-105.90655"/><rtept lat="40.51557" lon="-105.90654"/></rte></gpx>

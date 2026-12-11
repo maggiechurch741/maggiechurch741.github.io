@@ -105,12 +105,21 @@
     <section id="snowdepth">
       <h2>Estimated Snow Depth</h2>
       <p id="snowdepth-meta">Loading estimate…</p>
+      <div id="snowdepth-layers" role="group" aria-label="Map layer">
+        <button type="button" data-layer="depth" class="active">Depth</button>
+        <button type="button" data-layer="surface">Snow surface</button>
+        <button type="button" data-layer="sharks">Sharks</button>
+      </div>
       <div id="snowdepth-map"></div>
       <div id="snowdepth-legend"></div>
-      <table id="snowdepth-routes">
-        <thead><tr><th>Route</th><th>Typical</th><th>Range</th><th>Deepest</th><th>Flat clearing</th></tr></thead>
-        <tbody></tbody>
-      </table>
+      <div id="snowdepth-surface"></div>
+      <details id="snowdepth-routes-box">
+        <summary>Depth by route</summary>
+        <table id="snowdepth-routes">
+          <thead><tr><th>Route</th><th>Alpine</th><th>Below treeline</th></tr></thead>
+          <tbody></tbody>
+        </table>
+      </details>
       <details id="snowdepth-method">
         <summary>How this is estimated</summary>
         <div id="snowdepth-method-body"></div>
@@ -120,7 +129,15 @@
     <!-- Viewer conditions reports (sent to a Google Form; see REPORT_FORM in js/index.js) -->
     <section id="reports">
       <h2>Conditions Reports</h2>
-      <div id="recent-reports"></div>
+      <div id="reports-wrap">
+        <table id="reports-table">
+          <thead><tr><th>Date</th><th>Where</th><th>Snow depth</th><th>Signs</th><th class="report-notes">Notes</th></tr></thead>
+          <tbody></tbody>
+        </table>
+      </div>
+      <p id="reports-note" class="reports-empty"></p>
+      <details id="report-submit">
+      <summary>Submit a report</summary>
       <p class="reports-intro">Been out recently? Share what you saw near <span id="reports-location"></span>.</p>
       <form id="report-form">
         <div class="report-row">
@@ -138,12 +155,20 @@
           <select name="surface">
             <option value="">—</option>
             <option>Powder</option>
-            <option>Wind-affected</option>
+            <option>Wind-scoured</option>
             <option>Crust</option>
             <option>Wet / corn</option>
             <option>Mixed</option>
           </select>
         </label>
+        <div class="report-row">
+          <label>Probe depth (inches) <input type="number" name="probe" min="0" max="400" step="1" inputmode="numeric" placeholder="e.g. 30"></label>
+          <fieldset class="report-sharks">
+            <legend>Sharks?</legend>
+            <label><input type="radio" name="sharks" value="Yes"> Yes</label>
+            <label><input type="radio" name="sharks" value="No"> No</label>
+          </fieldset>
+        </div>
         <label>Notes <textarea name="notes" rows="3" maxlength="1500" placeholder="Snowpack, wind, travel, anything useful to the next person"></textarea></label>
         <label>Name (optional) <input type="text" name="reporter" maxlength="60"></label>
         <!-- honeypot: hidden from people, bots tend to fill it -->
@@ -151,6 +176,7 @@
         <button type="submit">Submit report</button>
         <p id="report-status" role="status"></p>
       </form>
+      </details>
     </section>
   </div>
 
