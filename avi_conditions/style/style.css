@@ -88,6 +88,12 @@ header h1 {
     grid-template-columns: 340px 1fr;
     align-items: start;
   }
+  /* stack each column's cards with a little space so they don't touch */
+  .left-column, .right-column {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+  }
 }
 
 /* Phone: flatten the two columns into one list and reorder:

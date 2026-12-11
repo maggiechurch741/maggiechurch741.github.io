@@ -2,15 +2,21 @@ name: Fetch avalanche data
 
 on:
   schedule:
-    - cron: '0 * * * *'   # every hour
+    # Off the top of the hour: GitHub drops many :00 scheduled runs under load
+    - cron: '23 * * * *'   # every hour
   workflow_dispatch:        # allow manual trigger from GitHub UI
 
 permissions:
   contents: write
 
+concurrency:
+  group: fetch-avi-data
+  cancel-in-progress: false
+
 jobs:
   fetch:
     runs-on: ubuntu-latest
+    timeout-minutes: 25
     steps:
       - uses: actions/checkout@v4
 
@@ -30,5 +36,11 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
           git add avi_conditions/data/ docs/avi_conditions/data/
-          git diff --staged --quiet || git commit -m "chore: update avalanche data"
-          git push
+          git diff --staged --quiet && exit 0
+          git commit -m "chore: update avalanche data"
+          # other workflows push to main too: rebase onto them and retry
+          for i in 1 2 3; do
+            git pull --rebase && git push && exit 0
+            sleep 5
+          done
+          exit 1

@@ -491,22 +491,16 @@ function setupWebcam(key, lat, lon, webcams) {
 ///////////////////////
 // SNOTEL
 
-const AWDB = 'https://wcc.sc.egov.usda.gov/awdbRestApi/services/v1/data';
-
-// Last ~3 days of hourly snow depth, live from NRCS AWDB (CORS-open, no key).
-// Times are "YYYY-MM-DD HH:MM" in the station's data time zone, which for
-// SNOTEL is UTC-8 year-round (dataTimeZone: -8 in the station metadata).
+// Daily (season) and hourly (last 3 days) snow depth, cached from NRCS AWDB by
+// the "Fetch avalanche data" GitHub Action (.github/scripts/fetch_avi_data.py),
+// so page loads never wait on NRCS. Hourly times are "YYYY-MM-DD HH:MM" in
+// station time, which for SNOTEL is UTC-8 year-round.
 const SNOTEL_TZ = '-08:00';
 
-async function getHourlyDepth(station) {
-  const fmt = d => d.toISOString().slice(0, 10);
-  const end = new Date(Date.now() + 864e5), begin = new Date(Date.now() - 3 * 864e5);
-  const url = `${AWDB}?stationTriplets=${station}&elements=SNWD&duration=HOURLY` +
-              `&beginDate=${fmt(begin)}%2000:00&endDate=${fmt(end)}%2000:00`;
-  const res = await fetch(url);
-  if (!res.ok) throw new Error(res.status);
-  return ((await res.json())[0]?.data?.[0]?.values || []).filter(v => v.value != null);
-}
+const getJson = url => fetch(url, { cache: 'no-cache' }).then(r => {
+  if (!r.ok) throw new Error(r.status);
+  return r.json();
+});
 
 // Each tab switch bumps this; responses for an older tab are dropped, so a
 // slow request can't overwrite the station you're looking at now.
@@ -518,20 +512,18 @@ async function loadSnotel(station) {
   const el = document.getElementById('snotel');
   el.innerHTML = '<p class="snotel-asof">Loading…</p>';
 
-  // 1) daily file (fast, same origin): numbers + chart right away
-  const daily = await fetch(`data/snotel-${id}.json`, { cache: 'no-cache' }).then(r => r.json());
+  const [daily, hourlyRaw] = await Promise.all([
+    getJson(`data/snotel-${id}.json`),
+    getJson(`data/snotel-${id}-hourly.json`).catch(() => null),
+  ]);
   if (my !== snotelRequest) return;
-  displaySnotel({ snowDepth: daily, hourly: null });
-
-  // 2) live hourly reading (slower, NRCS): refine the numbers when it arrives
-  const hourly = await getHourlyDepth(station).catch(() => null);
-  if (my !== snotelRequest || !hourly?.length) return;
-  displaySnotel({ snowDepth: daily, hourly }, { numbersOnly: true });
+  const hourly = (hourlyRaw?.[0]?.data?.[0]?.values || []).filter(v => v.value != null);
+  displaySnotel({ snowDepth: daily, hourly });
 }
 
 let snotelChart;
 
-function displaySnotel(data, { numbersOnly = false } = {}) {
+function displaySnotel(data) {
   const container = document.getElementById("snotel");
   if (!container) return;
 
@@ -569,8 +561,6 @@ function displaySnotel(data, { numbersOnly = false } = {}) {
     <p><strong>New Snow (48h):</strong> ${snow48} in</p>
     <div class="snotel-asof">${asOf}</div>
   `;
-
-  if (numbersOnly) return;
 
   // Chart the current snow season from Oct 1
   const now = new Date();
