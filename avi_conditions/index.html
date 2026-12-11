@@ -101,31 +101,6 @@
         <a id="sentinel-copernicus" target="_blank">open in Copernicus Browser</a></p>
     </section>
 
-    <!-- Modelled snow depth over the route area (.github/scripts/estimate_snow_depth.py) -->
-    <section id="snowdepth">
-      <h2>Estimated Snow Depth</h2>
-      <p id="snowdepth-meta">Loading estimate…</p>
-      <div id="snowdepth-layers" role="group" aria-label="Map layer">
-        <button type="button" data-layer="depth" class="active">Depth</button>
-        <button type="button" data-layer="surface">Snow surface</button>
-        <button type="button" data-layer="sharks">Sharks</button>
-      </div>
-      <div id="snowdepth-map"></div>
-      <div id="snowdepth-legend"></div>
-      <div id="snowdepth-surface"></div>
-      <details id="snowdepth-routes-box">
-        <summary>Depth by route</summary>
-        <table id="snowdepth-routes">
-          <thead><tr><th>Route</th><th>Alpine</th><th>Below treeline</th></tr></thead>
-          <tbody></tbody>
-        </table>
-      </details>
-      <details id="snowdepth-method">
-        <summary>How this is estimated</summary>
-        <div id="snowdepth-method-body"></div>
-      </details>
-    </section>
-
     <!-- Viewer conditions reports (sent to a Google Form; see REPORT_FORM in js/index.js) -->
     <section id="reports">
       <h2>Conditions Reports</h2>
@@ -176,6 +151,31 @@
         <button type="submit">Submit report</button>
         <p id="report-status" role="status"></p>
       </form>
+      </details>
+    </section>
+
+    <!-- Modelled snow depth over the route area (.github/scripts/estimate_snow_depth.py) -->
+    <section id="snowdepth">
+      <h2>Estimated Snow Depth</h2>
+      <p id="snowdepth-meta">Loading estimate…</p>
+      <div id="snowdepth-layers" role="group" aria-label="Map layer">
+        <button type="button" data-layer="depth" class="active">Depth</button>
+        <button type="button" data-layer="surface">Snow surface</button>
+        <button type="button" data-layer="sharks">Sharks</button>
+      </div>
+      <div id="snowdepth-map"></div>
+      <div id="snowdepth-legend"></div>
+      <div id="snowdepth-surface"></div>
+      <details id="snowdepth-routes-box">
+        <summary>Depth by route</summary>
+        <table id="snowdepth-routes">
+          <thead><tr><th>Route</th><th>Alpine</th><th>Below treeline</th></tr></thead>
+          <tbody></tbody>
+        </table>
+      </details>
+      <details id="snowdepth-method">
+        <summary>How this is estimated</summary>
+        <div id="snowdepth-method-body"></div>
       </details>
     </section>
   </div>
