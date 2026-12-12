@@ -1,5 +1,20 @@
 [
  {
+  "date": "2026-12-12",
+  "observer": "Hudson",
+  "where": "",
+  "hs": [],
+  "notes": "Location: Hotdogog Bowl\nElevation: 11,160 ft\nAspect: Northeast\nSlope Angle: 30\u201335\u00b0\nAvalanche Type: Suspected Persistent Slab\nDestructive Size: D1\nTrigger: Remote human trigger\nWhile traveling through the Hotdogog Bowl area, we approached from within the bowl and began ascending toward the ridge above. During the ascent, we experienced widespread whumpfing and observed shooting cracks throughout open areas along our skin track. Cracks propagated up to approximately 50 feet in diameter, including across relatively flat terrain.\nAs we progressed into more exposed sections of the bowl, we intentionally avoided avalanche terrain and selected a route that minimized exposure to steeper slopes while continuing toward the ridge.\nFor our descent, we selected a line that primarily avoided steeper terrain. However, a steeper adjacent slope remained immediately to skier\u2019s right of our intended route. The first two skiers descended without incident. On the third descent, the skier remotely triggered a small D1 persistent slab avalanche on the adjacent steeper slope. The skier was approximately 15 feet from the release point.\nThe avalanche had an estimated crown depth of up to 18 inches, a width of approximately 40 feet, and a vertical fall of approximately 10 feet. The avalanche propagated across the slope.\nWe did not perform snowpack tests to identify the specific weak layer responsible for the failure. Therefore, the avalanche is classified as a suspected persistent slab based on the\u2026",
+  "signs": [
+   "Triggered avalanche",
+   "Cracking (shooting)",
+   "Collapsing (rumbling)"
+  ],
+  "lat": 40.5237509,
+  "lon": -105.8738336,
+  "url": "https://avalanche.state.co.us/report/08e91651-9254-402a-9b3b-909020b501e2"
+ },
+ {
   "date": "2026-12-09",
   "observer": "Rodney",
   "where": "Skinned up to Montgomery Bowls on Cameron Pass via the standard approach trail.",
