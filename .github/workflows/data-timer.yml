@@ -1,0 +1,51 @@
+name: Data timer
+
+# GitHub starts only a few scheduled runs a day, hours late. This run stays up
+# and starts the data jobs on time, then hands over to a fresh run before the
+# 6-hour job limit. The cron only restarts the chain if it ever breaks.
+# To stop it: disable this workflow in the Actions tab and cancel the current run.
+on:
+  schedule:
+    - cron: '41 * * * *'
+  workflow_dispatch:
+
+permissions:
+  actions: write
+
+concurrency:   # one running, at most one waiting
+  group: data-timer
+  cancel-in-progress: false
+
+jobs:
+  timer:
+    runs-on: ubuntu-latest
+    timeout-minutes: 345
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: ${{ github.repository }}
+    steps:
+      - name: Start data jobs when due
+        run: |
+          # start_if_due WORKFLOW MINUTES: start it if its last run began that long
+          # ago, or if that run failed (NRCS outages) and an hour has passed
+          start_if_due() {
+            local last created result age
+            last=$(gh run list --workflow "$1" --limit 1 --json createdAt,conclusion \
+                     --jq '.[0] | "\(.createdAt) \(.conclusion)"') || return 0
+            read -r created result <<< "$last"
+            age=$(( ($(date +%s) - $(date -d "$created" +%s)) / 60 )) || return 0
+            if [ "$age" -ge "$2" ] || { [ "$result" = failure ] && [ "$age" -ge 60 ]; }; then
+              echo "$(date -u +%H:%M) starting $1 (last run ${age} min ago)"
+              gh workflow run "$1" --ref main || true
+            fi
+          }
+          end=$(( $(date +%s) + 330 * 60 ))
+          while [ "$(date +%s)" -lt "$end" ]; do
+            start_if_due fetch-avi-data.yml 60
+            start_if_due estimate-snow-depth.yml 180
+            sleep 300
+          done
+
+      - name: Hand over to a fresh run
+        if: ${{ !cancelled() }}
+        run: gh workflow run data-timer.yml --ref main
