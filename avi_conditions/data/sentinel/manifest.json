@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-13T05:19:02+00:00",
+  "generated": "2026-12-14T04:29:50+00:00",
   "locations": {
     "cameron-pass": {
       "bounds": [
@@ -13,6 +13,16 @@
         ]
       ],
       "scenes": [
+        {
+          "date": "2026-12-13",
+          "file": "cameron-pass_2026-12-13_s2.jpg",
+          "sensor": "s2",
+          "platform": "Sentinel-2A",
+          "resolution_m": 10,
+          "local_cloud": 0.137,
+          "scene_cloud": 12.502953,
+          "id": "S2A_13TDE_20261213_1_L2A"
+        },
         {
           "date": "2026-12-11",
           "file": "cameron-pass_2026-12-11_s2.jpg",
@@ -32,16 +42,6 @@
           "local_cloud": 0.031,
           "scene_cloud": 69.175792,
           "id": "S2B_13TDE_20261206_0_L2A"
-        },
-        {
-          "date": "2026-11-16",
-          "file": "cameron-pass_2026-11-16_s2.jpg",
-          "sensor": "s2",
-          "platform": "Sentinel-2B",
-          "resolution_m": 10,
-          "local_cloud": 0.0,
-          "scene_cloud": 0.224356,
-          "id": "S2B_13TDE_20261116_0_L2A"
         }
       ]
     },
@@ -57,6 +57,16 @@
         ]
       ],
       "scenes": [
+        {
+          "date": "2026-12-13",
+          "file": "hidden-valley_2026-12-13_s2.jpg",
+          "sensor": "s2",
+          "platform": "Sentinel-2A",
+          "resolution_m": 10,
+          "local_cloud": 0.14,
+          "scene_cloud": 12.502953,
+          "id": "S2A_13TDE_20261213_1_L2A"
+        },
         {
           "date": "2026-12-11",
           "file": "hidden-valley_2026-12-11_s2.jpg",
@@ -76,16 +86,6 @@
           "local_cloud": 0.111,
           "scene_cloud": 69.175792,
           "id": "S2B_13TDE_20261206_0_L2A"
-        },
-        {
-          "date": "2026-12-01",
-          "file": "hidden-valley_2026-12-01_s2.jpg",
-          "sensor": "s2",
-          "platform": "Sentinel-2C",
-          "resolution_m": 10,
-          "local_cloud": 0.037,
-          "scene_cloud": 32.574859,
-          "id": "S2C_13TDE_20261201_0_L2A"
         }
       ]
     },
@@ -101,6 +101,16 @@
         ]
       ],
       "scenes": [
+        {
+          "date": "2026-12-13",
+          "file": "allenspark_2026-12-13_s2.jpg",
+          "sensor": "s2",
+          "platform": "Sentinel-2A",
+          "resolution_m": 10,
+          "local_cloud": 0.22,
+          "scene_cloud": 12.502953,
+          "id": "S2A_13TDE_20261213_1_L2A"
+        },
         {
           "date": "2026-12-11",
           "file": "allenspark_2026-12-11_s2.jpg",
@@ -120,16 +130,6 @@
           "local_cloud": 0.147,
           "scene_cloud": 32.574859,
           "id": "S2C_13TDE_20261201_0_L2A"
-        },
-        {
-          "date": "2026-11-16",
-          "file": "allenspark_2026-11-16_s2.jpg",
-          "sensor": "s2",
-          "platform": "Sentinel-2B",
-          "resolution_m": 10,
-          "local_cloud": 0.0,
-          "scene_cloud": 0.224356,
-          "id": "S2B_13TDE_20261116_0_L2A"
         }
       ]
     }
