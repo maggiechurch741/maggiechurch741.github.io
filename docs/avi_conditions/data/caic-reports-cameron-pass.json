@@ -1,6 +1,21 @@
 [
  {
   "date": "2026-12-12",
+  "observer": "Austin",
+  "where": "Skinned up to West Hotdog from Zimmerman Lake Trailhead.",
+  "hs": [],
+  "notes": "We observed a party of three skiing the West Hotdog Bowl from the skin track\nslightly higher on the ridge. The party gather on a ridge feature running down the east facing bowl. This first two skiers continued down the ridge dropping onto the roughly southeast aspect near the treed gulley. The third skier dropped into the southeast face much higher in the ridge and some seconds later a collapse was heard and a slide formed above the group. It broke down or near to ground with about a 12-18 inch crown. Luckily, the slide didn\u2019t continue travelling downslope to where the group had gathered.",
+  "signs": [
+   "Triggered avalanche",
+   "Cracking (shooting)",
+   "Collapsing (rumbling)"
+  ],
+  "lat": 40.5235,
+  "lon": -105.8767,
+  "url": "https://avalanche.state.co.us/report/06e444da-7b50-43b7-91c2-c3e308f57e89"
+ },
+ {
+  "date": "2026-12-12",
   "observer": "Hudson",
   "where": "",
   "hs": [],
@@ -89,19 +104,6 @@
  },
  {
   "date": "2026-11-30",
-  "observer": "Anonymous",
-  "where": "Ascended Montgomery pass and then followed the ridge up to Mr Big.",
-  "hs": [],
-  "notes": "Lots of variable snow conditions. High winds have moved all of the snow to other areas and deposited them in deeper pockets",
-  "signs": [
-   "Cracking (minor)"
-  ],
-  "lat": 40.5428,
-  "lon": -105.907,
-  "url": "https://avalanche.state.co.us/report/ba6136cc-a407-485f-b30a-7143faa98367"
- },
- {
-  "date": "2026-11-30",
   "observer": "Ian",
   "where": "I went up the southeast ridge of South Diamond peak to the summit then descended towards the saddle and back\u2026",
   "hs": [],
@@ -114,6 +116,19 @@
   "lat": 40.5208,
   "lon": -105.8925,
   "url": "https://avalanche.state.co.us/report/4002379d-0341-4f7b-a87c-c03f7ad20206"
+ },
+ {
+  "date": "2026-11-30",
+  "observer": "Anonymous",
+  "where": "Ascended Montgomery pass and then followed the ridge up to Mr Big.",
+  "hs": [],
+  "notes": "Lots of variable snow conditions. High winds have moved all of the snow to other areas and deposited them in deeper pockets",
+  "signs": [
+   "Cracking (minor)"
+  ],
+  "lat": 40.5428,
+  "lon": -105.907,
+  "url": "https://avalanche.state.co.us/report/ba6136cc-a407-485f-b30a-7143faa98367"
  },
  {
   "date": "2026-11-29",
