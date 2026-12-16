@@ -112,6 +112,15 @@ SURFACE_WIND_MS = 10.0         # 650 hPa wind that strips and packs the alpine s
 SHARK_HIGH_BELOW_IN = 18       # thinnest tenth of the ride-out below this: sharks likely
 SHARK_LOW_ABOVE_IN = 36        # …above this: most rocks and logs covered
 
+# New snow for the surface layer: measured at SNOTEL, because the weather model can
+# miss most of a storm and converts all its snow at a fixed 7:1 snow-to-water ratio.
+NEW_SNOW_HOURS = 72
+NEW_SNOW_SMOOTH_H = 3          # depth noise (±1–2 in): median of readings within ±3 h
+NEW_SNOW_MIN_READINGS = 48     # of the 72 h, or the station is left out
+NEW_SNOW_MIN_STATIONS = 3      # fewer than this: fall back to the weather model
+SLR_MIN_GAIN_IN = 2.0          # only stations with this much new snow inform density
+SLR_MIN_WATER_IN = 0.3         # and their water gains (0.1 in resolution) must add to this
+
 # Snow-surface layer: the weather rules above, per 30 m cell. Temperature follows
 # elevation (rain or snow, melt or not); terrain decides wind and sun effects.
 LAPSE_C_PER_M = 0.0065         # air cools ~6.5 °C per km of height
@@ -345,15 +354,47 @@ def snotel_stations():
             for m in meta if m.get("latitude") and m.get("elevation")]
 
 
-def snotel_values(triplets, duration, begin, end):
+def snotel_values(triplets, duration, begin, end, element="SNWD", tries=4):
     out = {}
     for i in range(0, len(triplets), 25):
         chunk = triplets[i:i + 25]
-        for st in awdb("data", stationTriplets=",".join(chunk), elements="SNWD",
+        for st in awdb("data", tries=tries, stationTriplets=",".join(chunk), elements=element,
                        duration=duration, beginDate=begin, endDate=end):
             vals = [(v["date"], float(v["value"])) for v in (st.get("data") or [{}])[0].get("values", [])
                     if v.get("value") is not None]
             out[st["stationTriplet"]] = vals
+    return out
+
+
+def station_time(text):
+    """SNOTEL timestamp (UTC−8 all year) → aware datetime."""
+    return datetime.fromisoformat(text).replace(tzinfo=timezone(timedelta(hours=-8)))
+
+
+def smoothed(readings):
+    """[(time, value)] → same times, median of the readings within ±NEW_SNOW_SMOOTH_H."""
+    reach = timedelta(hours=NEW_SNOW_SMOOTH_H)
+    return [(t, float(np.median([v for u, v in readings if abs(u - t) <= reach])))
+            for t, _ in readings]
+
+
+def new_snow(depth, water, now):
+    """New snow at one station over the last NEW_SNOW_HOURS, or None with too few readings.
+
+    Depth now minus the lowest depth in the window, so settling before a storm
+    doesn't hide it. Settling since isn't added back: this is what is left of it.
+    """
+    start = now - timedelta(hours=NEW_SNOW_HOURS)
+    d = smoothed([(t, v) for t, v in depth if start <= t <= now])
+    if len(d) < NEW_SNOW_MIN_READINGS:
+        return None
+    i_low = min(range(len(d)), key=lambda i: (d[i][1], -i))     # last time it was this low
+    i_top = max(range(i_low, len(d)), key=lambda i: (d[i][1], -i))
+    out = {"gain_in": d[-1][1] - d[i_low][1], "ended": d[i_top][0], "water_in": None}
+    w = smoothed([(t, v) for t, v in water if start <= t <= now])
+    before = [v for t, v in w if t <= d[i_low][0]]
+    if before:
+        out["water_in"] = max(0.0, w[-1][1] - before[-1])
     return out
 
 
@@ -364,9 +405,20 @@ def current_depths(stations):
     trip = [s["triplet"] for s in stations]
     season = f"{now.year if now.month >= 10 else now.year - 1}-10-01"
     daily = snotel_values(trip, "DAILY", season, now.strftime("%Y-%m-%d"))
-    hourly = snotel_values(trip, "HOURLY", (now - timedelta(days=1)).strftime("%Y-%m-%d %H:00"),
-                           (now + timedelta(hours=1)).strftime("%Y-%m-%d %H:00"))
+    span = ((now - timedelta(hours=NEW_SNOW_HOURS)).strftime("%Y-%m-%d %H:00"),
+            (now + timedelta(hours=1)).strftime("%Y-%m-%d %H:00"))
+    recent = snotel_values(trip, "HOURLY", *span)
+    try:
+        water = snotel_values(trip, "HOURLY", *span, element="WTEQ", tries=2)
+    except (requests.RequestException, ValueError) as exc:   # only costs the density
+        print(f"  SNOTEL snow water unavailable ({exc})")
+        water = {}
+    day_ago = (now - timedelta(days=1)).strftime("%Y-%m-%d %H:00")
+    hourly = {k: [(t, v) for t, v in vals if t >= day_ago] for k, vals in recent.items()}
     for s in stations:
+        readings = {k: [(station_time(t), v) for t, v in src.get(s["triplet"], []) if 0 <= v < 400]
+                    for k, src in (("depth", recent), ("water", water))}
+        s["new"] = new_snow(readings["depth"], readings["water"], datetime.now(timezone.utc))
         h = [v for _, v in hourly.get(s["triplet"], []) if 0 <= v < 400][-6:]
         d = [(t, v) for t, v in daily.get(s["triplet"], []) if 0 <= v < 400]
         if h:
@@ -501,12 +553,34 @@ def surface_weather(lat, lon, elev_m):
     for k in ("snowfall", "rain", "precipitation", "shortwave_radiation"):
         w[k] = np.nan_to_num(w[k])
     w["elev_m"] = elev_m
+    w["times"] = [times[i] for i in keep]
     return w
+
+
+def measured_new_snow(stations, lat, lon):
+    """New snow from the SNOTEL network around one location: gain by elevation, when it
+    stopped falling and its snow-to-water ratio. None with too few reporting stations."""
+    got = [s for s in stations if s.get("new")]
+    if len(got) < NEW_SNOW_MIN_STATIONS:
+        return None
+    gains = [s | {"depth_in": s["new"]["gain_in"]} for s in got]
+    snowed = [s for s in got if s["new"]["gain_in"] >= 1]
+    nearest = min(snowed, key=lambda s: km_between(lat, lon, s["lat"], s["lon"]), default=None)
+    dense = [(s["new"]["gain_in"], s["new"]["water_in"]) for s in snowed
+             if s["new"]["gain_in"] >= SLR_MIN_GAIN_IN and s["new"]["water_in"]]
+    water = sum(x for _, x in dense)
+    return {
+        "gain_in": lambda elev_ft: float(predict_flat(gains, lat, lon, [lat], [lon],
+                                                      np.array([elev_ft]))[0][0]),
+        "ended": nearest["new"]["ended"] if nearest else None,
+        "slr": sum(g for g, _ in dense) / water if water >= SLR_MIN_WATER_IN else None,
+    }
 
 
 def band_stats(w, elev_m):
     """The surface rules' inputs at one elevation: temperature shifted by the lapse rate,
-    and precipitation falling as snow or rain by that temperature."""
+    and precipitation falling as snow or rain by that temperature. New snow is SNOTEL's
+    (w["measured"]) when there is one, else the weather model's."""
     temp = w["temperature_2m"] - LAPSE_C_PER_M * (elev_m - w["elev_m"])
     cold = np.nan_to_num(temp, nan=0.0) <= 0.5
     snow = np.where(cold, w["snowfall"] + w["rain"], 0.0)          # cm; rain mm at 10:1 is the same number
@@ -514,11 +588,16 @@ def band_stats(w, elev_m):
     n = len(temp)
     snowing = np.flatnonzero(snow >= 0.1)
     since = snowing[-1] + 1 if len(snowing) else 0                 # hours after the last snowfall
-    storm = slice(max(0, n - 72), n)
-    water = float(w["precipitation"][storm][cold[storm]].sum())
+    new_cm, slr = float(snow[max(0, n - NEW_SNOW_HOURS):].sum()), None
+    measured = w.get("measured")
+    if measured:
+        new_cm, slr = 2.54 * measured["gain_in"](elev_m * 3.281), measured["slr"]
+        if new_cm >= 2.5 and measured["ended"]:                    # snow the model may have missed
+            since = max(since, sum(t <= measured["ended"] for t in w["times"]))
     return {
-        "new72_cm": float(snow[storm].sum()),
-        "slr": 10 * float(snow[storm].sum()) / water if water > 0.5 else None,
+        "new72_cm": new_cm,
+        "slr": slr,
+        "source": "nearby SNOTEL" if measured else "modelled",
         "warm_h": int(np.nansum(temp[since:] > 0.5)),
         "rained": float(rain[since:].sum()) > 0.5,
         "windy_since": int(np.nansum(w["wind_speed_650hPa"][since:] >= SURFACE_WIND_MS)),
@@ -550,17 +629,19 @@ def classify_surface(st, cover, sunny):
 
 
 def surface_why(kind, st):
-    inch = lambda cm: f'{cm / 2.54:.0f}"'
+    new = f"{st['new72_cm'] / 2.54:.0f}\""
+    recent = f"{new} in 3 days ({st['source']})"
+    ratio = f"about {st['slr']:.0f}:1 snow-to-water" if st["slr"] else None
     return {
         "Rain crust": "rain since the last snow",
         "Melt-freeze crust": f"{st['warm_h']} h above freezing since the last snow",
         "Sun crust": f"{st['sun_h']} h of strong sun on sunny slopes since the last snow",
-        "Powder": f"{inch(st['new72_cm'])} in 3 days, light (about {st['slr'] or 0:.0f}:1 snow-to-water)",
-        "Dense new snow": f"{inch(st['new72_cm'])} in 3 days" + (f", heavy (about {st['slr']:.0f}:1)" if st["slr"] else ""),
-        "Thin new snow over old": f"{inch(st['new72_cm'])} in 3 days",
-        "Settled / faceting": '<1" new in 3 days; likely faceting',
+        "Powder": f"{recent}, light ({ratio})",
+        "Dense new snow": f"{recent}, " + (f"heavier ({ratio})" if ratio else "density unknown"),
+        "Thin new snow over old": recent,
+        "Settled / faceting": f'<1" new in 3 days ({st["source"]}); likely faceting',
     }.get(kind, f"{max(st['windy_since'], st['windy_week'])} h strong wind" +
-          (f" after {inch(st['new72_cm'])} new" if st["new72_cm"] >= 2.5 else " this week"))
+          (f" this week, {recent}" if st["new72_cm"] >= 2.5 else " this week"))
 
 
 def surface_grid(w, elev_ft, canopy, sx, aspect, slope, depth_in):
@@ -843,6 +924,7 @@ def run_location(name, loc, all_stations):
     surface, surf_cls = {}, None
     try:
         w = surface_weather(loc["lat"], loc["lon"], float(np.median(dem)))
+        w["measured"] = measured_new_snow(stations, loc["lat"], loc["lon"])
         surf_cls, band = surface_grid(w, elev_ft, canopy, sx, aspect, slope, depth_in)
 
         def summary(mask, z_ft):

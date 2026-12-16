@@ -1022,9 +1022,10 @@ function sdMethod(entry) {
       treeline. <i>Shark potential</i> (rocks and logs just under
       the surface) uses the thinnest tenth of all the routes' ride outs: under ${sharkHigh}" high, ${sharkHigh}–${sharkLow}"
       moderate, over ${sharkLow}" low. These are rules of thumb.</p>
-    <p><b>Snow surface</b> is a guess from the last week of modelled weather (Open-Meteo): new snow, how light it
-      was (snow-to-water ratio), strong ridge-top wind, strong sun, and any hours above freezing or rain since it
-      fell. The same things OpenSnow's Powder Quality looks at, as simple rules. Temperature is adjusted for
+    <p><b>Snow surface</b> is a guess. New snow over 3 days and how light it was (snow-to-water ratio) come from
+      the depth and water gained at nearby SNOTEL sites, adjusted for elevation; if too few report, new snow is
+      modelled and the line says so. Strong ridge-top wind, strong sun, and any hours above freezing or rain
+      since it fell are modelled (Open-Meteo). The same things OpenSnow's Powder Quality looks at, as simple rules. Temperature is adjusted for
       elevation every 250 ft, so rain and melt can stop partway up. On the map, terrain then decides the wind and
       sun effects: forest is sheltered, ridges and windward slopes are scoured, lee slopes loaded (the same
       shelter index as step 2), and south-facing slopes over 15° can get a sun crust. The lines above the
