@@ -194,7 +194,8 @@ const DANGER_COLORS = {
 // Small rose per avalanche problem — highlights specific aspect/elevation segments
 function drawProblemRose(aspectElevations) {
   const cx = 70, cy = 70, size = 140;
-  const rings   = { alp: [44, 60], tln: [28, 43], btl: [13, 27] };
+  // Same ring order as CAIC's rose: above treeline in the center, below treeline outside
+  const rings   = { alp: [13, 27], tln: [28, 43], btl: [44, 60] };
   const aspects = ['n','ne','e','se','s','sw','w','nw'];
 
   function seg(r1, r2, i) {
@@ -226,7 +227,7 @@ function drawProblemRose(aspectElevations) {
       font-size="7" font-family="system-ui" fill="#6b7a8d">${asp}</text>`;
   });
 
-  return `<svg viewBox="0 0 ${size} ${size}" style="width:100%;max-width:${size}px">
+  return `<svg viewBox="-6 -6 ${size + 12} ${size + 12}" style="width:100%;max-width:${size}px">
     ${paths}${labels}
     <circle cx="${cx}" cy="${cy}" r="12" fill="white" stroke="#ddd" stroke-width="0.5"/>
   </svg>`;
@@ -238,9 +239,9 @@ function drawDangerRose(forecast) {
 
   const cx = 120, cy = 120;
   const rings = [
-    { key: 'btl', label: 'BTL', r1: 28, r2: 55 },
+    { key: 'alp', label: 'ALP', r1: 28, r2: 55 },
     { key: 'tln', label: 'TLN', r1: 57, r2: 84 },
-    { key: 'alp', label: 'ALP', r1: 86, r2: 113 },
+    { key: 'btl', label: 'BTL', r1: 86, r2: 113 },
   ];
   const aspects = ['N','NE','E','SE','S','SW','W','NW'];
 
@@ -283,7 +284,7 @@ function drawDangerRose(forecast) {
       font-size="9" fill="${textColor}" font-family="system-ui">${label}</text>`;
   });
 
-  return `<svg viewBox="0 0 240 240" style="width:100%;max-width:240px;display:block;margin:0 auto">
+  return `<svg viewBox="-18 -18 276 276" style="width:100%;max-width:240px;display:block;margin:0 auto">
     ${paths}${labels}${elevLabels}
     <circle cx="${cx}" cy="${cy}" r="26" fill="white" stroke="#ddd" stroke-width="1"/>
   </svg>`;
