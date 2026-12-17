@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-17T09:02:55+00:00",
+ "generated": "2026-12-17T12:21:05+00:00",
  "legend": {
   "breaks_in": [
    0.5,
@@ -117,9 +117,9 @@
      "lon": -105.88747,
      "elev_ft": 10140.0,
      "depth_in": 20.0,
-     "as_of": "2026-12-17 00:00",
+     "as_of": "2026-12-17 03:00",
      "km": 1.4,
-     "trend_in": 18.7
+     "trend_in": 18.5
     },
     {
      "triplet": "1123:CO:SNTL",
@@ -128,9 +128,9 @@
      "lon": -105.7654,
      "elev_ft": 9980.0,
      "depth_in": 17.0,
-     "as_of": "2026-12-17 00:00",
+     "as_of": "2026-12-17 04:00",
      "km": 10.8,
-     "trend_in": 17.5
+     "trend_in": 17.4
     },
     {
      "triplet": "565:CO:SNTL",
@@ -138,10 +138,10 @@
      "lat": 40.41446,
      "lon": -105.81941,
      "elev_ft": 10680.0,
-     "depth_in": 26.0,
-     "as_of": "2026-12-17 00:00",
+     "depth_in": 25.0,
+     "as_of": "2026-12-17 03:00",
      "km": 13.3,
-     "trend_in": 22.4
+     "trend_in": 22.2
     },
     {
      "triplet": "1031:CO:SNTL",
@@ -150,9 +150,9 @@
      "lon": -105.95567,
      "elev_ft": 10300.0,
      "depth_in": 22.0,
-     "as_of": "2026-12-17 00:00",
+     "as_of": "2026-12-17 04:00",
      "km": 14.1,
-     "trend_in": 19.8
+     "trend_in": 19.6
     },
     {
      "triplet": "688:CO:SNTL",
@@ -160,10 +160,10 @@
      "lat": 40.39803,
      "lon": -105.84606,
      "elev_ft": 9030.0,
-     "depth_in": 15.0,
-     "as_of": "2026-12-17 00:00",
+     "depth_in": 14.0,
+     "as_of": "2026-12-17 04:00",
      "km": 14.2,
-     "trend_in": 10.9
+     "trend_in": 10.8
     },
     {
      "triplet": "870:CO:SNTL",
@@ -172,9 +172,9 @@
      "lon": -105.73588,
      "elev_ft": 10710.0,
      "depth_in": 17.0,
-     "as_of": "2026-12-17 00:00",
+     "as_of": "2026-12-17 03:00",
      "km": 16.4,
-     "trend_in": 22.6
+     "trend_in": 22.5
     },
     {
      "triplet": "1032:CO:SNTL",
@@ -183,9 +183,9 @@
      "lon": -106.00727,
      "elev_ft": 9100.0,
      "depth_in": 12.0,
-     "as_of": "2026-12-17 00:00",
+     "as_of": "2026-12-17 03:00",
      "km": 23.0,
-     "trend_in": 11.4
+     "trend_in": 11.3
     },
     {
      "triplet": "1122:CO:SNTL",
@@ -194,9 +194,9 @@
      "lon": -105.62584,
      "elev_ft": 9380.0,
      "depth_in": 11.0,
-     "as_of": "2026-12-17 00:00",
+     "as_of": "2026-12-17 03:00",
      "km": 23.4,
-     "trend_in": 13.4
+     "trend_in": 13.2
     },
     {
      "triplet": "869:CO:SNTL",
@@ -205,9 +205,9 @@
      "lon": -106.0952,
      "elev_ft": 9520.0,
      "depth_in": 13.0,
-     "as_of": "2026-12-17 00:00",
+     "as_of": "2026-12-17 03:00",
      "km": 25.8,
-     "trend_in": 14.3
+     "trend_in": 14.2
     },
     {
      "triplet": "322:CO:SNTL",
@@ -216,9 +216,9 @@
      "lon": -105.6467,
      "elev_ft": 9490.0,
      "depth_in": 11.0,
-     "as_of": "2026-12-17 00:00",
+     "as_of": "2026-12-17 03:00",
      "km": 31.2,
-     "trend_in": 14.1
+     "trend_in": 14.0
     },
     {
      "triplet": "793:CO:SNTL",
@@ -227,9 +227,9 @@
      "lon": -105.9198,
      "elev_ft": 8760.0,
      "depth_in": 10.0,
-     "as_of": "2026-12-17 00:00",
+     "as_of": "2026-12-17 03:00",
      "km": 32.9,
-     "trend_in": 9.0
+     "trend_in": 8.9
     },
     {
      "triplet": "438:CO:SNTL",
@@ -238,9 +238,9 @@
      "lon": -105.77018,
      "elev_ft": 10240.0,
      "depth_in": 20.0,
-     "as_of": "2026-12-17 00:00",
+     "as_of": "2026-12-17 03:00",
      "km": 33.3,
-     "trend_in": 19.4
+     "trend_in": 19.2
     },
     {
      "triplet": "718:CO:SNTL",
@@ -249,9 +249,9 @@
      "lon": -106.04675,
      "elev_ft": 9710.0,
      "depth_in": 16.0,
-     "as_of": "2026-12-17 00:00",
+     "as_of": "2026-12-17 03:00",
      "km": 41.5,
-     "trend_in": 15.7
+     "trend_in": 15.5
     },
     {
      "triplet": "1042:CO:SNTL",
@@ -260,9 +260,9 @@
      "lon": -105.6025,
      "elev_ft": 9410.0,
      "depth_in": 11.0,
-     "as_of": "2026-12-17 00:00",
+     "as_of": "2026-12-17 04:00",
      "km": 43.2,
-     "trend_in": 13.6
+     "trend_in": 13.4
     },
     {
      "triplet": "412:CO:SNTL",
@@ -271,9 +271,9 @@
      "lon": -105.5695,
      "elev_ft": 8570.0,
      "depth_in": 2.0,
-     "as_of": "2026-12-17 00:00",
+     "as_of": "2026-12-17 04:00",
      "km": 44.3,
-     "trend_in": 7.7
+     "trend_in": 7.6
     },
     {
      "triplet": "1161:CO:SNTL",
@@ -282,9 +282,9 @@
      "lon": -105.66404,
      "elev_ft": 8940.0,
      "depth_in": 13.0,
-     "as_of": "2026-12-17 00:00",
+     "as_of": "2026-12-17 03:00",
      "km": 45.1,
-     "trend_in": 10.3
+     "trend_in": 10.2
     },
     {
      "triplet": "1030:CO:SNTL",
@@ -293,13 +293,13 @@
      "lon": -106.38141,
      "elev_ft": 10960.0,
      "depth_in": 25.0,
-     "as_of": "2026-12-17 00:00",
+     "as_of": "2026-12-17 03:00",
      "km": 45.5,
-     "trend_in": 24.4
+     "trend_in": 24.2
     }
    ],
    "trend": {
-    "in_per_1000ft": 7.0,
+    "in_per_1000ft": 6.9,
     "capped_above_ft": 11780
    },
    "wind": {
@@ -309,27 +309,27 @@
      "90": 0.002,
      "135": 0.003,
      "180": 0.016,
-     "225": 0.322,
-     "270": 0.508,
+     "225": 0.321,
+     "270": 0.51,
      "315": 0.093
     },
-    "strong_fresh_hours": 497,
+    "strong_fresh_hours": 500,
     "season_snowfall_cm": 31
    },
    "loo": {
     "nearest": {
      "rmse_in": 8.0,
-     "bias_in": 0.8,
+     "bias_in": 0.7,
      "n": 17
     },
     "idw": {
      "rmse_in": 6.1,
-     "bias_in": 0.4,
+     "bias_in": 0.3,
      "n": 17
     },
     "model": {
-     "rmse_in": 2.7,
-     "bias_in": 0.1,
+     "rmse_in": 2.6,
+     "bias_in": 0.0,
      "n": 17
     }
    },
@@ -362,12 +362,12 @@
    "surface": {
     "alpine": {
      "type": "Wind-loaded",
-     "why": "154 h strong wind this week, 5\" in 3 days (nearby SNOTEL)",
+     "why": "157 h strong wind this week, 5\" in 3 days (nearby SNOTEL)",
      "elev_ft": 11461
     },
     "below": {
      "type": "Dense new snow",
-     "why": "4\" in 3 days (nearby SNOTEL), heavier (about 11:1 snow-to-water)",
+     "why": "4\" in 3 days (nearby SNOTEL), heavier (about 10:1 snow-to-water)",
      "elev_ft": 10615
     }
    },
@@ -518,9 +518,9 @@
      "lon": -105.73588,
      "elev_ft": 10710.0,
      "depth_in": 17.0,
-     "as_of": "2026-12-17 00:00",
+     "as_of": "2026-12-17 03:00",
      "km": 4.7,
-     "trend_in": 21.7
+     "trend_in": 21.4
     },
     {
      "triplet": "565:CO:SNTL",
@@ -528,10 +528,10 @@
      "lat": 40.41446,
      "lon": -105.81941,
      "elev_ft": 10680.0,
-     "depth_in": 26.0,
-     "as_of": "2026-12-17 00:00",
+     "depth_in": 25.0,
+     "as_of": "2026-12-17 03:00",
      "km": 9.8,
-     "trend_in": 21.5
+     "trend_in": 21.2
     },
     {
      "triplet": "322:CO:SNTL",
@@ -540,9 +540,9 @@
      "lon": -105.6467,
      "elev_ft": 9490.0,
      "depth_in": 11.0,
-     "as_of": "2026-12-17 00:00",
+     "as_of": "2026-12-17 03:00",
      "km": 10.8,
-     "trend_in": 13.3
+     "trend_in": 13.1
     },
     {
      "triplet": "688:CO:SNTL",
@@ -550,10 +550,10 @@
      "lat": 40.39803,
      "lon": -105.84606,
      "elev_ft": 9030.0,
-     "depth_in": 15.0,
-     "as_of": "2026-12-17 00:00",
+     "depth_in": 14.0,
+     "as_of": "2026-12-17 04:00",
      "km": 11.9,
-     "trend_in": 10.1
+     "trend_in": 10.0
     },
     {
      "triplet": "1123:CO:SNTL",
@@ -562,9 +562,9 @@
      "lon": -105.7654,
      "elev_ft": 9980.0,
      "depth_in": 17.0,
-     "as_of": "2026-12-17 00:00",
+     "as_of": "2026-12-17 04:00",
      "km": 13.6,
-     "trend_in": 16.7
+     "trend_in": 16.4
     },
     {
      "triplet": "1122:CO:SNTL",
@@ -573,9 +573,9 @@
      "lon": -105.62584,
      "elev_ft": 9380.0,
      "depth_in": 11.0,
-     "as_of": "2026-12-17 00:00",
+     "as_of": "2026-12-17 03:00",
      "km": 21.0,
-     "trend_in": 12.6
+     "trend_in": 12.4
     },
     {
      "triplet": "1031:CO:SNTL",
@@ -584,9 +584,9 @@
      "lon": -105.95567,
      "elev_ft": 10300.0,
      "depth_in": 22.0,
-     "as_of": "2026-12-17 00:00",
+     "as_of": "2026-12-17 04:00",
      "km": 21.2,
-     "trend_in": 18.9
+     "trend_in": 18.6
     },
     {
      "triplet": "551:CO:SNTL",
@@ -595,9 +595,9 @@
      "lon": -105.88747,
      "elev_ft": 10140.0,
      "depth_in": 20.0,
-     "as_of": "2026-12-17 00:00",
+     "as_of": "2026-12-17 03:00",
      "km": 21.5,
-     "trend_in": 17.8
+     "trend_in": 17.5
     },
     {
      "triplet": "1042:CO:SNTL",
@@ -606,9 +606,9 @@
      "lon": -105.6025,
      "elev_ft": 9410.0,
      "depth_in": 11.0,
-     "as_of": "2026-12-17 00:00",
+     "as_of": "2026-12-17 04:00",
      "km": 23.6,
-     "trend_in": 12.8
+     "trend_in": 12.6
     },
     {
      "triplet": "412:CO:SNTL",
@@ -617,9 +617,9 @@
      "lon": -105.5695,
      "elev_ft": 8570.0,
      "depth_in": 2.0,
-     "as_of": "2026-12-17 00:00",
+     "as_of": "2026-12-17 04:00",
      "km": 24.2,
-     "trend_in": 7.0
+     "trend_in": 6.8
     },
     {
      "triplet": "793:CO:SNTL",
@@ -628,9 +628,9 @@
      "lon": -105.9198,
      "elev_ft": 8760.0,
      "depth_in": 10.0,
-     "as_of": "2026-12-17 00:00",
+     "as_of": "2026-12-17 03:00",
      "km": 26.4,
-     "trend_in": 8.3
+     "trend_in": 8.1
     },
     {
      "triplet": "1251:CO:SNTL",
@@ -638,10 +638,10 @@
      "lat": 40.13632,
      "lon": -105.58486,
      "elev_ft": 9640.0,
-     "depth_in": 22.0,
-     "as_of": "2026-12-17 00:00",
+     "depth_in": 21.0,
+     "as_of": "2026-12-17 04:00",
      "km": 30.9,
-     "trend_in": 14.4
+     "trend_in": 14.1
     },
     {
      "triplet": "869:CO:SNTL",
@@ -650,9 +650,9 @@
      "lon": -106.0952,
      "elev_ft": 9520.0,
      "depth_in": 13.0,
-     "as_of": "2026-12-17 00:00",
+     "as_of": "2026-12-17 03:00",
      "km": 33.4,
-     "trend_in": 13.5
+     "trend_in": 13.3
     },
     {
      "triplet": "1187:CO:SNTL",
@@ -660,10 +660,10 @@
      "lat": 40.0359,
      "lon": -105.75472,
      "elev_ft": 10630.0,
-     "depth_in": 22.0,
-     "as_of": "2026-12-17 00:00",
+     "depth_in": 21.0,
+     "as_of": "2026-12-17 03:00",
      "km": 40.5,
-     "trend_in": 21.2
+     "trend_in": 20.9
     },
     {
      "triplet": "838:CO:SNTL",
@@ -672,9 +672,9 @@
      "lon": -105.57562,
      "elev_ft": 10330.0,
      "depth_in": 10.0,
-     "as_of": "2026-12-17 00:00",
+     "as_of": "2026-12-17 03:00",
      "km": 42.1,
-     "trend_in": 19.1
+     "trend_in": 18.8
     },
     {
      "triplet": "663:CO:SNTL",
@@ -683,9 +683,9 @@
      "lon": -105.5452,
      "elev_ft": 9940.0,
      "depth_in": 7.0,
-     "as_of": "2026-12-17 00:00",
+     "as_of": "2026-12-17 03:00",
      "km": 42.5,
-     "trend_in": 16.4
+     "trend_in": 16.2
     },
     {
      "triplet": "1032:CO:SNTL",
@@ -694,9 +694,9 @@
      "lon": -106.00727,
      "elev_ft": 9100.0,
      "depth_in": 12.0,
-     "as_of": "2026-12-17 00:00",
+     "as_of": "2026-12-17 03:00",
      "km": 42.8,
-     "trend_in": 10.6
+     "trend_in": 10.5
     },
     {
      "triplet": "438:CO:SNTL",
@@ -705,13 +705,13 @@
      "lon": -105.77018,
      "elev_ft": 10240.0,
      "depth_in": 20.0,
-     "as_of": "2026-12-17 00:00",
+     "as_of": "2026-12-17 03:00",
      "km": 45.7,
-     "trend_in": 18.5
+     "trend_in": 18.2
     }
    ],
    "trend": {
-    "in_per_1000ft": 6.9,
+    "in_per_1000ft": 6.8,
     "capped_above_ft": 11530
    },
    "wind": {
@@ -721,26 +721,26 @@
      "90": 0.001,
      "135": 0.006,
      "180": 0.01,
-     "225": 0.176,
-     "270": 0.611,
-     "315": 0.155
+     "225": 0.175,
+     "270": 0.609,
+     "315": 0.158
     },
-    "strong_fresh_hours": 585,
+    "strong_fresh_hours": 588,
     "season_snowfall_cm": 44
    },
    "loo": {
     "nearest": {
-     "rmse_in": 8.2,
+     "rmse_in": 8.1,
      "bias_in": 0.2,
      "n": 18
     },
     "idw": {
-     "rmse_in": 6.6,
-     "bias_in": -0.2,
+     "rmse_in": 6.4,
+     "bias_in": -0.3,
      "n": 18
     },
     "model": {
-     "rmse_in": 3.9,
+     "rmse_in": 3.7,
      "bias_in": -0.3,
      "n": 18
     }
@@ -754,14 +754,14 @@
     "used": true
    },
    "area": {
-    "median_in": 15,
-    "p90_in": 27,
+    "median_in": 14,
+    "p90_in": 26,
     "range_in": [
-     4,
-     54
+     3,
+     53
     ],
     "p2_in": 6,
-    "p98_in": 38,
+    "p98_in": 37,
     "elev_ft": [
      8546,
      12574
@@ -774,7 +774,7 @@
    "surface": {
     "alpine": {
      "type": "Wind-loaded",
-     "why": "174 h strong wind this week, 3\" in 3 days (nearby SNOTEL)",
+     "why": "177 h strong wind this week, 2\" in 3 days (nearby SNOTEL)",
      "elev_ft": 11619
     },
     "below": {
@@ -802,18 +802,18 @@
       11349
      ],
      "alpine": {
-      "median_in": 35,
+      "median_in": 34,
       "p10_in": 25,
       "p90_in": 38
      },
      "ride_out": {
       "median_in": 12,
       "p10_in": 10,
-      "p90_in": 32,
+      "p90_in": 31,
       "sharks": "High"
      },
      "median_in": 12,
-     "max_in": 40
+     "max_in": 39
     }
    ]
   },
@@ -840,10 +840,10 @@
      "lat": 40.13632,
      "lon": -105.58486,
      "elev_ft": 9640.0,
-     "depth_in": 22.0,
-     "as_of": "2026-12-17 00:00",
+     "depth_in": 21.0,
+     "as_of": "2026-12-17 04:00",
      "km": 4.0,
-     "trend_in": 12.8
+     "trend_in": 12.6
     },
     {
      "triplet": "412:CO:SNTL",
@@ -852,9 +852,9 @@
      "lon": -105.5695,
      "elev_ft": 8570.0,
      "depth_in": 2.0,
-     "as_of": "2026-12-17 00:00",
+     "as_of": "2026-12-17 04:00",
      "km": 4.8,
-     "trend_in": 6.5
+     "trend_in": 6.4
     },
     {
      "triplet": "1042:CO:SNTL",
@@ -863,9 +863,9 @@
      "lon": -105.6025,
      "elev_ft": 9410.0,
      "depth_in": 11.0,
-     "as_of": "2026-12-17 00:00",
+     "as_of": "2026-12-17 04:00",
      "km": 5.5,
-     "trend_in": 11.4
+     "trend_in": 11.2
     },
     {
      "triplet": "663:CO:SNTL",
@@ -874,9 +874,9 @@
      "lon": -105.5452,
      "elev_ft": 9940.0,
      "depth_in": 7.0,
-     "as_of": "2026-12-17 00:00",
+     "as_of": "2026-12-17 03:00",
      "km": 14.4,
-     "trend_in": 14.5
+     "trend_in": 14.3
     },
     {
      "triplet": "838:CO:SNTL",
@@ -885,9 +885,9 @@
      "lon": -105.57562,
      "elev_ft": 10330.0,
      "depth_in": 10.0,
-     "as_of": "2026-12-17 00:00",
+     "as_of": "2026-12-17 03:00",
      "km": 14.8,
-     "trend_in": 16.8
+     "trend_in": 16.6
     },
     {
      "triplet": "322:CO:SNTL",
@@ -896,9 +896,9 @@
      "lon": -105.6467,
      "elev_ft": 9490.0,
      "depth_in": 11.0,
-     "as_of": "2026-12-17 00:00",
+     "as_of": "2026-12-17 03:00",
      "km": 18.0,
-     "trend_in": 11.9
+     "trend_in": 11.7
     },
     {
      "triplet": "1187:CO:SNTL",
@@ -906,10 +906,10 @@
      "lat": 40.0359,
      "lon": -105.75472,
      "elev_ft": 10630.0,
-     "depth_in": 22.0,
-     "as_of": "2026-12-17 00:00",
+     "depth_in": 21.0,
+     "as_of": "2026-12-17 03:00",
      "km": 22.1,
-     "trend_in": 18.6
+     "trend_in": 18.3
     },
     {
      "triplet": "564:CO:SNTL",
@@ -918,9 +918,9 @@
      "lon": -105.59031,
      "elev_ft": 9700.0,
      "depth_in": 10.0,
-     "as_of": "2026-12-17 00:00",
+     "as_of": "2026-12-17 03:00",
      "km": 25.6,
-     "trend_in": 13.1
+     "trend_in": 12.9
     },
     {
      "triplet": "793:CO:SNTL",
@@ -929,9 +929,9 @@
      "lon": -105.9198,
      "elev_ft": 8760.0,
      "depth_in": 10.0,
-     "as_of": "2026-12-17 00:00",
+     "as_of": "2026-12-17 03:00",
      "km": 31.5,
-     "trend_in": 7.6
+     "trend_in": 7.5
     },
     {
      "triplet": "870:CO:SNTL",
@@ -940,9 +940,9 @@
      "lon": -105.73588,
      "elev_ft": 10710.0,
      "depth_in": 17.0,
-     "as_of": "2026-12-17 00:00",
+     "as_of": "2026-12-17 03:00",
      "km": 33.5,
-     "trend_in": 19.1
+     "trend_in": 18.8
     },
     {
      "triplet": "565:CO:SNTL",
@@ -950,10 +950,10 @@
      "lat": 40.41446,
      "lon": -105.81941,
      "elev_ft": 10680.0,
-     "depth_in": 26.0,
-     "as_of": "2026-12-17 00:00",
+     "depth_in": 25.0,
+     "as_of": "2026-12-17 03:00",
      "km": 35.5,
-     "trend_in": 18.9
+     "trend_in": 18.6
     },
     {
      "triplet": "688:CO:SNTL",
@@ -961,10 +961,10 @@
      "lat": 40.39803,
      "lon": -105.84606,
      "elev_ft": 9030.0,
-     "depth_in": 15.0,
-     "as_of": "2026-12-17 00:00",
+     "depth_in": 14.0,
+     "as_of": "2026-12-17 04:00",
      "km": 35.6,
-     "trend_in": 9.2
+     "trend_in": 9.0
     },
     {
      "triplet": "1186:CO:SNTL",
@@ -973,9 +973,9 @@
      "lon": -105.86765,
      "elev_ft": 11130.0,
      "depth_in": 18.0,
-     "as_of": "2026-12-17 00:00",
+     "as_of": "2026-12-17 03:00",
      "km": 42.3,
-     "trend_in": 21.5
+     "trend_in": 21.2
     },
     {
      "triplet": "1123:CO:SNTL",
@@ -984,9 +984,9 @@
      "lon": -105.7654,
      "elev_ft": 9980.0,
      "depth_in": 17.0,
-     "as_of": "2026-12-17 00:00",
+     "as_of": "2026-12-17 04:00",
      "km": 42.3,
-     "trend_in": 14.8
+     "trend_in": 14.5
     },
     {
      "triplet": "1031:CO:SNTL",
@@ -995,9 +995,9 @@
      "lon": -105.95567,
      "elev_ft": 10300.0,
      "depth_in": 22.0,
-     "as_of": "2026-12-17 00:00",
+     "as_of": "2026-12-17 04:00",
      "km": 43.0,
-     "trend_in": 16.7
+     "trend_in": 16.4
     },
     {
      "triplet": "335:CO:SNTL",
@@ -1006,9 +1006,9 @@
      "lon": -105.77786,
      "elev_ft": 11300.0,
      "depth_in": 21.0,
-     "as_of": "2026-12-17 00:00",
+     "as_of": "2026-12-17 03:00",
      "km": 44.4,
-     "trend_in": 22.5
+     "trend_in": 22.2
     },
     {
      "triplet": "1122:CO:SNTL",
@@ -1017,9 +1017,9 @@
      "lon": -105.62584,
      "elev_ft": 9380.0,
      "depth_in": 11.0,
-     "as_of": "2026-12-17 00:00",
+     "as_of": "2026-12-17 03:00",
      "km": 46.2,
-     "trend_in": 11.3
+     "trend_in": 11.0
     },
     {
      "triplet": "551:CO:SNTL",
@@ -1028,9 +1028,9 @@
      "lon": -105.88747,
      "elev_ft": 10140.0,
      "depth_in": 20.0,
-     "as_of": "2026-12-17 00:00",
+     "as_of": "2026-12-17 03:00",
      "km": 49.5,
-     "trend_in": 15.7
+     "trend_in": 15.5
     },
     {
      "triplet": "869:CO:SNTL",
@@ -1039,13 +1039,13 @@
      "lon": -106.0952,
      "elev_ft": 9520.0,
      "depth_in": 13.0,
-     "as_of": "2026-12-17 00:00",
+     "as_of": "2026-12-17 03:00",
      "km": 49.9,
-     "trend_in": 12.1
+     "trend_in": 11.9
     }
    ],
    "trend": {
-    "in_per_1000ft": 5.9,
+    "in_per_1000ft": 5.8,
     "capped_above_ft": 12120
    },
    "wind": {
@@ -1056,25 +1056,25 @@
      "135": 0.005,
      "180": 0.006,
      "225": 0.067,
-     "270": 0.676,
-     "315": 0.216
+     "270": 0.671,
+     "315": 0.221
     },
-    "strong_fresh_hours": 387,
+    "strong_fresh_hours": 390,
     "season_snowfall_cm": 29
    },
    "loo": {
     "nearest": {
-     "rmse_in": 7.6,
+     "rmse_in": 7.5,
      "bias_in": 0.2,
      "n": 19
     },
     "idw": {
-     "rmse_in": 6.3,
-     "bias_in": -0.3,
+     "rmse_in": 6.1,
+     "bias_in": -0.4,
      "n": 19
     },
     "model": {
-     "rmse_in": 4.0,
+     "rmse_in": 3.7,
      "bias_in": -0.2,
      "n": 19
     }
@@ -1092,10 +1092,10 @@
     "p90_in": 19,
     "range_in": [
      3,
-     48
+     47
     ],
     "p2_in": 4,
-    "p98_in": 32,
+    "p98_in": 31,
     "elev_ft": [
      8160,
      12167
@@ -1108,7 +1108,7 @@
    "surface": {
     "alpine": {
      "type": "Wind-loaded",
-     "why": "169 h strong wind this week, 2\" in 3 days (nearby SNOTEL)",
+     "why": "172 h strong wind this week, 2\" in 3 days (nearby SNOTEL)",
      "elev_ft": 11466
     },
     "below": {
@@ -1136,18 +1136,18 @@
       12163
      ],
      "alpine": {
-      "median_in": 35,
+      "median_in": 34,
       "p10_in": 25,
-      "p90_in": 41
+      "p90_in": 40
      },
      "ride_out": {
       "median_in": 11,
       "p10_in": 6,
-      "p90_in": 19,
+      "p90_in": 18,
       "sharks": "High"
      },
      "median_in": 12,
-     "max_in": 43
+     "max_in": 42
     }
    ]
   }
