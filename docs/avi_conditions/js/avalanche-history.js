@@ -71,7 +71,7 @@ window.AvalancheHistory = (() => {
   async function mount(root, { url, tiles = false, how = null }) {
     const turn = root.avhTurn = (root.avhTurn || 0) + 1;
     root.avhMap?.remove(); root.avhMap = null; root.textContent = 'Loading…';
-    const { name, places, slides, bounds, tiles: grid, routes } = await (await fetch(url)).json();
+    const { name, places, slides, bounds, tiles: grid, routes } = await (await fetch(url, { cache: 'no-cache' })).json();
     if (turn !== root.avhTurn) return null;   // another area was picked while this one loaded
     root.innerHTML = `
       <p class="avh-intro"><span class="avh-count"></span> from CAIC reports around ${esc(name)}. Pick one to see the report, any photos, and that day's forecast.</p>
@@ -123,7 +123,7 @@ window.AvalancheHistory = (() => {
     L.control.layers(layers, null, { position: 'topleft', collapsed: tiles && innerWidth < 900 }).addTo(map);
     routes.forEach(({ p }) => { L.polyline(p, { color: '#10181d', weight: 6, opacity: 0.7, interactive: false }).addTo(map); L.polyline(p, { color: '#fff', weight: 3, interactive: false }).addTo(map); });
     // Third value: 'spot' has a dot, 'r' sits right of its point. 'near' labels only show up close
-    [...places,
+    [...(places || []),
       ...routes.map(({ n, p, at }) => [n, ...(at || p[Math.floor(p.length / 2)]), 'r near'])]
       .forEach(([t, a, b, k]) => L.marker([a, b], { interactive: false, keyboard: false, icon: L.divIcon({ className: `avh-name${k.includes('near') ? ' near' : ''}`, iconSize: [0, 0], html: `<i class="${k.replace(/ ?(near|far)/, '')}">${t}</i>` }) }).addTo(map));
 
