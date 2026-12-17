@@ -1381,8 +1381,9 @@ function loadLocation(loc) {
   loadSentinel(locKey, loc);
   loadSnowDepth(locKey, loc);
 
-  // Past avalanches cover Montgomery Pass only
-  document.getElementById('avalanche-history').hidden = locKey !== 'cameron-pass';
+  // Past avalanches
+  avalancheArea = locKey;
+  if (document.getElementById('avh-box').open) showAvalanches();
 
   // Webcam
   setupWebcam(locKey, lat, lon, webcams);
@@ -1397,15 +1398,17 @@ function loadLocation(loc) {
 }
 
 ///////////////////////
-// CAIC avalanche history — built the first time the box is opened
+// CAIC avalanche history — built when the box is open, for the location that is showing
 
-document.getElementById('avh-box').addEventListener('toggle', function onOpen(e) {
-  if (!e.target.open) return;
-  e.target.removeEventListener('toggle', onOpen);
-  const box = document.getElementById('avh');
-  AvalancheHistory.mount(box, { url: 'data/avalanche-history/slides.json', tiles: true })
-    .catch(err => { box.textContent = `Couldn't load the avalanche history: ${err.message}`; });
-});
+let avalancheArea = null, avalancheShown = null;
+function showAvalanches() {
+  if (avalancheShown === avalancheArea) return;
+  const area = avalancheShown = avalancheArea, box = document.getElementById('avh');
+  const folder = area === 'cameron-pass' ? '' : `${area}/`;
+  AvalancheHistory.mount(box, { url: `data/avalanche-history/${folder}slides.json`, tiles: true, how: document.getElementById('avh-how') })
+    .catch(err => { if (avalancheShown === area) { box.textContent = `Couldn't load the avalanche history: ${err.message}`; avalancheShown = null; } });
+}
+document.getElementById('avh-box').addEventListener('toggle', e => { if (e.target.open) showAvalanches(); });
 
 ///////////////////////
 // Page title

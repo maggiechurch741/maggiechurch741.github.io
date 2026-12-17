@@ -1,5 +1,5 @@
-// CAIC avalanche history: past slides around Cameron Pass, drawn on a map.
-// Data: data/avalanche-history/slides.json. Nothing loads until the box is opened.
+// CAIC avalanche history: past slides in one area, drawn on a map.
+// Data: slides.json for each area, under data/avalanche-history. Nothing loads until the box is opened.
 window.AvalancheHistory = (() => {
   const COLOR = { n: '#2a78d6', p: '#eb6834', u: '#ffd84d' };   // natural, person, not known
   const DANGER = { l: ['Low', '#78c83f'], m: ['Moderate', '#f7b731'], c: ['Considerable', '#f4901d'], h: ['High', '#e63e1a'] };
@@ -39,7 +39,8 @@ window.AvalancheHistory = (() => {
     const photos = (r.ph || []).map((p, i) => `<button type="button" class="avh-photo" data-photo="${i}" aria-label="Enlarge photo: ${esc(p.c)}">${frame(p, q => `min(100%, ${Math.round(330 * q)}px)`)}</button><p class="avh-cap">${caption(p)} Tap to enlarge.</p>`);
     let h = `<button type="button" class="avh-x" aria-label="Close">×</button>${photos[0] || ''}<div class="avh-body"><h3>${esc(r.w)}</h3><p class="avh-mut">${esc(facts)}</p><p>${esc(r.x)}</p>`;
     if (r.n) h += `<p class="avh-mut">${esc(r.n)}</p>`;
-    if (!r.pin) h += '<p class="avh-mut"><b>Place:</b> An estimate. The report had no usable map point, so this was placed from its description.</p>';
+    if (r.src) h += `<p class="avh-mut"><b>Place:</b> ${esc(r.src)}</p>`;
+    else if (!r.pin) h += '<p class="avh-mut"><b>Place:</b> An estimate. The report had no usable map point, so this was placed from its description.</p>';
     h += `<p class="avh-mut"><b>Shape:</b> ${r.g ? esc(r.g.z) : r.ng ? esc(r.ng.replace(/^No shape: t/, 'Not drawn. T')) : r.pin ? 'Not drawn. The report doesn\'t give a size.' : 'Not drawn, because the exact place isn\'t known.'}</p>`;
     h += `<div>${r.ids.map((id, i) => `<a href="https://avalanche.state.co.us/report/${id}" target="_blank" rel="noopener">CAIC report${r.ids.length > 1 ? ` ${i + 1}` : ''}</a>`).join('')}</div><h4>Forecast that day</h4>`;
     if (f) {
@@ -51,28 +52,47 @@ window.AvalancheHistory = (() => {
     return `${h}</div>${photos.slice(1).join('')}`;
   }
 
-  async function mount(root, { url, tiles = false }) {
-    const { slides, bounds, tiles: grid, routes } = await (await fetch(url)).json();
+  // "How this was made", with the numbers counted from the slides so they stay right as new ones come in
+  function method(slides, name) {
+    const all = slides.length, few = all < 20, count = f => slides.filter(f).length;
+    const share = (f, one, many) => { const n = count(f); return few ? `${n} ${n === 1 ? one : many}` : `${Math.round(100 * n / all)}% ${many}`; };
+    const years = slides.map(r => +r.d.slice(0, 4)).sort(), old = years.filter(y => y < 2011), recent = years.filter(y => y >= 2011);
+    const list = old.length > 1 ? `${old.slice(0, -1).join(', ')} and ${old.at(-1)}` : old[0];
+    const drawn = [[r => r.g?.q === 't', 'is traced', 'are traced', 'from detailed report maps'], [r => r.g?.q === 'r', 'was drawn', 'were drawn', "from a report's measurements or photos"],
+      [r => r.g?.q === 'g', 'is a guess', 'are guesses', 'based on size (30 ft for D0.5, 330 ft for D2, about 1,000 ft for D2.5 and up)']].filter(([f]) => count(f)).map(([f, one, many, rest]) => `${share(f, one, many)} ${rest}.`);
+    const dots = [[r => r.pin && !r.g && !r.ng, 'more had no size'], [r => r.ng, "had a report location that isn't on the slope that slid"]].filter(([f]) => count(f)).map(([f, t]) => share(f, t, t));
+    const first = slides.filter(r => r.f).map(r => r.d).sort()[0];
+    return `<p><b>1. The slides.</b> These are ${all} avalanches around ${esc(name)}, from field reports that people sent to CAIC between ${recent[0]} and ${recent.at(-1)}${old.length ? `, plus ${['', 'one', 'two', 'three'][old.length] || old.length} older accident${old.length > 1 ? 's' : ''} (${list})` : ''}. Reports that clearly described the same slide were combined.</p>
+      <p><b>2. Where they are.</b> ${share(r => r.pin, 'uses', 'use')} a location from a report. The other ${share(r => !r.pin, 'was', 'were')} placed from the written description and show${count(r => !r.pin) === 1 && few ? 's' : ''} as dots with a dashed ring.</p>
+      <p><b>3. The shapes.</b> ${drawn.length ? `${drawn.join(' ')} ${dots.length ? `${dots.join(', and ')}, so they stay as dots.` : ''}` : "None of these could be drawn, because no report gives both a size and an exact spot on the slope. They stay as dots."}</p>
+      <p><b>4. Danger and problem roses.</b> These come from CAIC's archived forecast for the date shown, which is sometimes when a slide was seen and not when it ran. ${first ? `Forecasts were found for ${few ? `${count(r => r.f)} of the ${all}` : `${Math.round(100 * count(r => r.f) / all)}% of`} slides, from ${new Date(first + 'T12:00').toLocaleDateString('en-US', { month: 'long', year: 'numeric' })} on.` : 'None were found for these dates.'} CAIC's zone boundaries weren't available before late 2025, so for those dates the zone was worked out from places named in the forecasts.</p>`;
+  }
+
+  async function mount(root, { url, tiles = false, how = null }) {
+    const turn = root.avhTurn = (root.avhTurn || 0) + 1;
+    root.avhMap?.remove(); root.avhMap = null; root.textContent = 'Loading…';
+    const { name, places, slides, bounds, tiles: grid, routes } = await (await fetch(url)).json();
+    if (turn !== root.avhTurn) return null;   // another area was picked while this one loaded
     root.innerHTML = `
-      <p class="avh-intro"><span class="avh-count"></span> from CAIC reports around Cameron Pass. Pick one to see the report, any photos, and that day's forecast.</p>
+      <p class="avh-intro"><span class="avh-count"></span> from CAIC reports around ${esc(name)}. Pick one to see the report, any photos, and that day's forecast.</p>
+      <p class="avh-warn">⚠️ Don't get cocky! The record of mapped slides is sparse - there's plenty more than what's shown here.</p>
       <div class="avh-bar">
         <div class="avh-view" role="group" aria-label="Map view"><button type="button" data-view="shapes" aria-pressed="true">Slide shapes</button><button type="button" data-view="dots" aria-pressed="false">Dots</button></div>
-        <div class="avh-view" role="group" aria-label="Area"><button type="button" data-area="bowl" aria-pressed="true">Montgomery Bowl</button><button type="button" data-area="all" aria-pressed="false">Whole area</button></div>
         <label>Size<select data-f="s"><option value="0">Any</option><option value="2">D2 or bigger</option></select></label>
         <label>Set off by<select data-f="k"><option value="">Anything</option><option value="p">A person</option><option value="n">Nature</option><option value="u">Not known</option></select></label>
+        <label>Photos<select data-f="ph"><option value="">Any</option><option value="1">Has photos</option></select></label>
       </div>
       <div class="avh-stage"><div class="avh-map" role="region" aria-label="Map of past avalanches"></div><div class="avh-card" role="region" aria-label="Selected avalanche" tabindex="-1" hidden></div></div>
       <div class="avh-key">${[['n', 'Natural'], ['p', 'Person'], ['u', 'Not known']].map(([k, t]) => `<span><i class="avh-dot" style="background:${COLOR[k]};width:16px;height:16px"></i>${t}</span>`).join('')}
-        <span><i class="avh-dot est" style="background:#c3cbd1;width:16px;height:16px"></i>Any color: location estimated</span>
+        <span><i class="avh-dot est" style="background:#c3cbd1;width:16px;height:16px"></i>Location estimated</span>
         ${[['M2 7h30', '', 'Traced'], ['M2 7h30', '8 5', 'Drawn from the report'], ['M2 7h30', '2 5', 'Guess from its size']].map(([d, dash, t]) => `<span><svg width="34" height="14" aria-hidden="true"><path d="M0 7h34" stroke="#46525c" stroke-width="9"/><path d="${d}" stroke="#fff" stroke-width="2.5" stroke-dasharray="${dash}"/></svg>${t}</span>`).join('')}
-        <span><svg width="20" height="14" aria-hidden="true"><path d="M2 7h16" stroke="currentColor" stroke-width="6"/></svg>Where it broke</span></div>
+        <span><svg width="20" height="14" aria-hidden="true"><path d="M2 7h16" stroke="currentColor" stroke-width="6"/></svg>Crown</span></div>
       <dialog class="avh-big"></dialog>`;
-    // Keep the numbers in "How this was made" right as new slides come in
-    const share = { n: r => r, pin: r => r.pin, est: r => !r.pin, t: r => r.g?.q === 't', r: r => r.g?.q === 'r', g: r => r.g?.q === 'g', size: r => r.pin && !r.g && !r.ng, off: r => r.ng, f: r => r.f };
-    document.querySelectorAll('[data-avh]').forEach(el => { const n = slides.filter(share[el.dataset.avh]).length; el.textContent = el.dataset.avh === 'n' ? n : `${Math.round(100 * n / slides.length)}%`; });
+    if (how) how.innerHTML = method(slides, name);
     const $ = s => root.querySelector(s), stage = $('.avh-stage'), card = $('.avh-card'), big = $('.avh-big');
 
     const map = L.map($('.avh-map'), { zoomSnap: 0.25, zoomDelta: 0.5, minZoom: 12, maxZoom: tiles ? 18.5 : 17.5, scrollWheelZoom: false, maxBounds: bounds, maxBoundsViscosity: 1, zoomControl: false });
+    root.avhMap = map;
     L.control.zoom({ position: 'topleft' }).addTo(map);
     map.attributionControl.setPrefix(false);
     L.control.scale({ position: 'bottomleft' }).addTo(map);
@@ -97,20 +117,15 @@ window.AvalancheHistory = (() => {
     };
     if (tiles) {
       const tile = (u, o) => L.tileLayer(u, { maxZoom: 19, ...o });
-      const esri = 'Imagery: Esri, Vantor, Earthstar Geographics, and the GIS User Community';
-      // Release 10 is Esri's archived Feb 2014 edition: the only one with snow on this ridge
-      layers['Spring snow photo'] = tile('https://wayback.maptiles.arcgis.com/arcgis/rest/services/World_Imagery/WMTS/1.0.0/default028mm/MapServer/tile/10/{z}/{y}/{x}', { maxNativeZoom: 17, attribution: esri });
-      layers['Summer photo'] = tile('https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}', { maxNativeZoom: 19, attribution: esri });
       layers['Topo map'] = tile('https://{s}.tile.opentopomap.org/{z}/{x}/{y}.png', { maxNativeZoom: 17, attribution: 'Map: © OpenStreetMap contributors, SRTM | © OpenTopoMap (CC-BY-SA)' });
     }
+    else layers['Topo map'] = background('topo', 'Topo: USGS The National Map');
     L.control.layers(layers, null, { position: 'topleft', collapsed: tiles && innerWidth < 900 }).addTo(map);
     routes.forEach(({ p }) => { L.polyline(p, { color: '#10181d', weight: 6, opacity: 0.7, interactive: false }).addTo(map); L.polyline(p, { color: '#fff', weight: 3, interactive: false }).addTo(map); });
     // Third value: 'spot' has a dot, 'r' sits right of its point. 'near' labels only show up close
-    [['Montgomery Pass', 40.5427, -105.9066, 'spot near'], ['Mt Big', 40.5375, -105.9053, 'spot near'], ['Pt 11,588', 40.529, -105.9063, 'spot near'], ['Montgomery Bowl', 40.5361, -105.9078, ''],
-      ['Zimmerman Lake trailhead', 40.5392, -105.8842, 'near'], ['Cameron Pass', 40.5208, -105.8925, 'spot r'], ['North Diamond', 40.52173, -105.91108, 'spot'], ['South Diamond', 40.51422, -105.9039, 'spot'],
-      ['Nokhu Crags', 40.48417, -105.89367, 'spot'], ['Braddock Peak', 40.47993, -105.91288, 'spot r'], ['Mt Mahler', 40.47159, -105.90893, 'spot'], ['Seven Utes', 40.47884, -105.93425, 'spot r'],
+    [...places,
       ...routes.map(({ n, p, at }) => [n, ...(at || p[Math.floor(p.length / 2)]), 'r near'])]
-      .forEach(([t, a, b, k]) => L.marker([a, b], { interactive: false, keyboard: false, icon: L.divIcon({ className: `avh-name${k.includes('near') ? ' near' : ''}`, iconSize: [0, 0], html: `<i class="${k.replace(/ ?near/, '')}">${t}</i>` }) }).addTo(map));
+      .forEach(([t, a, b, k]) => L.marker([a, b], { interactive: false, keyboard: false, icon: L.divIcon({ className: `avh-name${k.includes('near') ? ' near' : ''}`, iconSize: [0, 0], html: `<i class="${k.replace(/ ?(near|far)/, '')}">${t}</i>` }) }).addTo(map));
 
     let shown = slides, drawn = [], picked = -1, view = 'shapes', back = null;
     slides.forEach((r, i) => {
@@ -162,9 +177,7 @@ window.AvalancheHistory = (() => {
       if (!one) bySize.forEach(r => map.hasLayer(r.dot) && r.dot.bringToFront());
       spread();
     }
-    // Top of Montgomery Bowl, close enough that the scale bar reads 500 ft
-    let area = 'bowl';
-    const home = animate => area === 'all' ? map.fitBounds(bounds, { animate: animate && !calm }) : map.setView([40.5372, -105.9037], 16.25, { animate: animate && !calm });
+    const home = animate => map.fitBounds(bounds, { animate: animate && !calm });
 
     function pick(i) {
       const r = slides[i], phone = innerWidth < 600;
@@ -188,7 +201,7 @@ window.AvalancheHistory = (() => {
     function filter() {
       close();
       const v = k => $(`[data-f=${k}]`).value;
-      shown = slides.filter(r => sizeNum(r) >= +v('s') && (!v('k') || r.k === v('k')));
+      shown = slides.filter(r => sizeNum(r) >= +v('s') && (!v('k') || r.k === v('k')) && (!v('ph') || (r.ph || []).length));
       $('.avh-count').textContent = shown.length === slides.length ? `${slides.length} slides` : `${shown.length} of ${slides.length} slides`;
       paint();
     }
@@ -202,10 +215,7 @@ window.AvalancheHistory = (() => {
       picked >= 0 && close(); view = b.dataset.view;
       root.querySelectorAll('[data-view]').forEach(x => x.setAttribute('aria-pressed', x === b)); paint();
     }));
-    root.querySelectorAll('[data-area]').forEach(b => b.addEventListener('click', () => {
-      close(); area = b.dataset.area;
-      root.querySelectorAll('[data-area]').forEach(x => x.setAttribute('aria-pressed', x === b)); home(true);
-    }));
+
     root.querySelectorAll('[data-f]').forEach(s => s.addEventListener('change', filter));
     home(false); map.on('zoomend', spread); filter();
     return { map, slides };

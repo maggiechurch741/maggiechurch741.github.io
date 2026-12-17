@@ -31,6 +31,9 @@ jobs:
       - name: Fetch data
         run: python .github/scripts/fetch_avi_data.py
 
+      - name: Add new avalanche reports to the history maps
+        run: python .github/scripts/avalanche_history.py
+
       - name: Commit and push
         run: |
           git config user.name "github-actions[bot]"
