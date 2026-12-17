@@ -10,6 +10,7 @@
     <script src="https://cdn.jsdelivr.net/npm/suncalc@1.9.0/suncalc.js"></script>
     <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
     <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+    <script src="js/avalanche-history.js"></script>
     <script src="js/index.js"></script>
 </head>
 <body>
@@ -157,8 +158,8 @@
     <!-- Modelled snow depth over the route area (.github/scripts/estimate_snow_depth.py) -->
     <section id="snowdepth">
       <h2>Estimated Snow Depth</h2>
-      <p class="sd-own-model">This is the only part of this site where I've modelled anything new. Everything
-        else is shown as published by its source.</p>
+      <p class="sd-own-model">This is the only part of this site where I've modelled anything new, apart from
+        the slide sketches in the avalanche history below. Everything else is shown as published by its source.</p>
       <p id="snowdepth-meta">Loading estimate…</p>
       <div id="snowdepth-layers" role="group" aria-label="Map layer">
         <button type="button" data-layer="depth" class="active">Depth</button>
@@ -182,3 +183,34 @@
   </div>
 
 </main>
+
+<!-- Past avalanches around Montgomery Pass (js/avalanche-history.js). Cameron Pass tab only. -->
+<section id="avalanche-history" hidden>
+  <details id="avh-box">
+    <summary>CAIC avalanche history</summary>
+    <div id="avh" class="avh"></div>
+    <details id="avh-method">
+      <summary>How this was made</summary>
+      <div>
+        <p><b>1. The slides.</b> These are <span data-avh="n">294</span> avalanches around Cameron Pass, from field reports
+          that people sent to CAIC between 2011 and 2026, plus three older accidents (1980, 1993 and 2007).
+          Reports that clearly described the same slide were combined.</p>
+        <p><b>2. Where they are.</b> <span data-avh="pin">54%</span> use a location from a report. The other
+          <span data-avh="est">46%</span> were placed from the written description and show as dots with a dashed
+          ring.</p>
+        <p><b>3. The shapes.</b> <span data-avh="t">1%</span> are traced from detailed report maps.
+          <span data-avh="r">10%</span> were drawn from a report's measurements or photos.
+          <span data-avh="g">28%</span> are guesses based on size (30 ft for D0.5, 330 ft for D2, about 1,000 ft for
+          D2.5 and up). <span data-avh="size">4%</span> more had no size, and <span data-avh="off">11%</span> had a
+          report location that isn't on the slope that slid, so they stay as dots.</p>
+        <p><b>4. Danger and problem roses.</b> These come from CAIC's archived forecast for the date shown, which is
+          sometimes when a slide was seen and not when it ran. Forecasts were found for <span data-avh="f">41%</span>
+          of slides, from December 2022 on. CAIC's zone boundaries weren't available before late 2025, so for those
+          dates the zone was worked out from places named in the forecasts.</p>
+        <p class="sd-warn"><b>Limits.</b> This shows only what people reported, so an empty slope isn't a safe
+          one. The shapes are sketches of past slides, not a limit on how far the next one could run. Don't use
+          them to pick a safe spot. Read the <a href="https://avalanche.state.co.us" target="_blank" rel="noopener">CAIC forecast</a>.</p>
+      </div>
+    </details>
+  </details>
+</section>

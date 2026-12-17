@@ -515,3 +515,75 @@ td img { width: 36px; border-radius: 4px; }
 .sd-ramp-ticks span { position: absolute; top: 1px; transform: translateX(-50%); white-space: nowrap; }
 .sd-ramp-ticks span:first-child { transform: none; }
 .sd-ramp-ticks span:last-child { transform: translateX(-100%); }
+
+/* ── CAIC avalanche history (js/avalanche-history.js) ─────── */
+#avalanche-history { margin: 0 1rem 1rem; }
+#avalanche-history[hidden] { display: none; }
+#avh-box > summary { cursor: pointer; font-size: 1rem; font-weight: 600; color: #1f3a5f; padding: 0.25rem 0; }
+#avh-box[open] > summary { margin-bottom: 0.6rem; }
+.avh { --avh-bg: #fff; --avh-ink: #1f2933; --avh-mut: #5c6878; --avh-line: #dde3ea; --avh-sel: #e8eef5; --avh-cell: #e4e9ec; --avh-accent: #1f3a5f; color: var(--avh-ink); font-size: 0.9rem; line-height: 1.45; }
+.avh p { margin-bottom: 0.5rem; }
+.avh-intro { color: var(--avh-mut); font-size: 0.85rem; }
+.avh-bar { display: flex; flex-wrap: wrap; gap: 0.5rem 0.75rem; align-items: flex-end; margin-bottom: 0.6rem; }
+.avh-bar label { font-size: 0.78rem; color: var(--avh-mut); }
+.avh-bar select { display: block; margin-top: 0.15rem; min-height: 40px; padding: 0 0.5rem; font: inherit; font-size: 1rem; color: var(--avh-ink); background: var(--avh-bg); border: 1px solid #c9d2dc; border-radius: 5px; }
+.avh-view { display: flex; }
+.avh-view button { min-height: 40px; padding: 0 0.8rem; font: inherit; font-size: 0.85rem; color: var(--avh-ink); background: var(--avh-bg); border: 1px solid #c9d2dc; cursor: pointer; }
+.avh-view button:first-child { border-radius: 5px 0 0 5px; border-right: 0; }
+.avh-view button:last-child { border-radius: 0 5px 5px 0; }
+.avh-view button[aria-pressed=true] { color: #fff; background: var(--avh-accent); border-color: var(--avh-accent); }
+.avh :focus-visible { outline: 3px solid #2a78d6; outline-offset: 2px; }
+.avh-stage { position: relative; height: 520px; border-radius: 6px; overflow: hidden; background: #2b3336; }
+.avh-map { position: absolute; inset: 0; z-index: 0; font: inherit; }
+@media (min-width: 900px) {
+    .avh-stage { height: 660px; }
+  }
+.avh-dot { flex: none; display: inline-block; justify-self: center; border-radius: 50%; border: 2px solid #fff; box-shadow: 0 0 0 1px #25323a; }
+.avh-dot.est { border-style: dashed; border-color: #25323a; box-shadow: none; }
+.avh-key { display: flex; flex-wrap: wrap; gap: 0.3rem 1rem; margin-top: 0.6rem; font-size: 0.8rem; }
+.avh-key span { display: inline-flex; align-items: center; gap: 0.35rem; }
+/* Leaflet wraps its layer list in a <section>, which picks up this page's card style */
+.avh .leaflet-control-layers { color-scheme: light; }
+.avh .leaflet-control-layers-list { display: block; padding: 0; border-radius: 0; background: none; box-shadow: none; }
+.avh .leaflet-control-layers label { font-size: 0.82rem; line-height: 1.6; color: #1f2933; }
+.avh-name { color: #10181d; font-weight: 700; font-size: 14px; white-space: nowrap; text-shadow: -1px -1px 0 #fff, 1px -1px 0 #fff, -1px 1px 0 #fff, 1px 1px 0 #fff, 0 0 4px #fff, 0 0 4px #fff; pointer-events: none; }
+.avh-name i { position: absolute; right: 0; transform: translateY(-50%); font-style: normal; }
+.avh-name i.r { right: auto; left: 0; }
+.avh-name i.up { transform: translateY(-160%); }
+.avh-name i.spot { padding-right: 9px; }
+.avh-name i.spot::after { content: ''; position: absolute; right: -4px; top: calc(50% - 4px); width: 8px; height: 8px; border-radius: 50%; background: #fff; border: 1.5px solid #10181d; box-sizing: border-box; }
+/* Zoomed out: only the big names */
+.avh-wide .avh-name.near { display: none; }
+.avh-name i.spot.r { padding: 0 0 0 9px; }
+.avh-name i.spot.r::after { right: auto; left: -4px; }
+.avh .leaflet-container { background: #2b3336; }
+.avh-card { position: absolute; z-index: 2; top: 10px; right: 10px; width: 390px; max-height: calc(100% - 20px); overflow-y: auto; background: var(--avh-bg); border-radius: 8px; box-shadow: 0 2px 14px #0007; }
+.avh-card[hidden] { display: none; }
+.avh-body { padding: 0.7rem 1rem 0.9rem; }
+.avh-body h3 { font-size: 1.1rem; line-height: 1.25; margin-bottom: 0.1rem; }
+.avh-body h4 { font-size: 0.9rem; margin: 0.5rem 0 0.1rem; }
+.avh-mut { color: var(--avh-mut); font-size: 0.82rem; }
+.avh-body a { display: inline-block; padding: 0.3rem 0.8rem 0.3rem 0; color: light-dark(#1b5fb0, #86b9f2); }
+.avh-x { position: sticky; top: 8px; float: right; z-index: 3; width: 40px; height: 40px; margin: 8px 8px -48px 0; border: 0; border-radius: 50%; color: #fff; background: #16222ae0; font-size: 22px; line-height: 1; cursor: pointer; }
+.avh-x + .avh-body h3 { padding-right: 46px; }
+.avh-photo { display: block; width: 100%; padding: 0; border: 0; background: #10181d; cursor: zoom-in; }
+.avh-frame { position: relative; display: block; margin: 0 auto; }
+.avh-frame img { position: absolute; inset: 0; width: 100%; height: 100%; }
+.avh-cap { padding: 0.4rem 1rem 0; font-size: 0.8rem; color: var(--avh-mut); }
+.avh-roses { display: flex; flex-wrap: wrap; gap: 0.4rem 0.7rem; margin: 0.3rem 0; }
+.avh-roses > div { width: 92px; font-size: 0.78rem; line-height: 1.2; }
+.avh-roses svg { display: block; width: 92px; height: 92px; }
+#avh-method { margin-top: 0.75rem; font-size: 0.8rem; color: var(--avh-mut); }
+#avh-method summary { cursor: pointer; color: light-dark(#1f3a5f, #86b9f2); }
+#avh-method p { margin: 0.5rem 0 0; line-height: 1.45; }
+#avh-method .sd-warn { color: light-dark(#8a4b00, #f0b35c); }
+.avh-big { margin: auto; padding: 0; border: 0; max-width: 100vw; max-height: 100vh; background: none; color: #fff; overflow: visible; }
+.avh-big::backdrop { background: #0a0f12ee; }
+.avh-big p { max-width: 70ch; margin: 0.5rem auto 0; padding: 0 1rem; text-align: center; font-size: 0.95rem; }
+.avh-big nav { display: flex; justify-content: center; gap: 0.6rem; margin-top: 0.6rem; }
+.avh-big nav button { min-width: 44px; min-height: 44px; padding: 0 1rem; border: 1px solid #fff8; border-radius: 6px; color: #fff; background: #16222a; font: inherit; cursor: pointer; }
+@media (max-width: 599px) {
+  .avh-map .leaflet-bottom.leaflet-left { bottom: 34px; }
+  .avh-stage.open { height: 86svh; }
+  .avh-card { top: auto; left: 0; right: 0; bottom: 0; width: auto; height: 62%; max-height: none; border-radius: 12px 12px 0 0; }
+}

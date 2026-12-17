@@ -1381,6 +1381,9 @@ function loadLocation(loc) {
   loadSentinel(locKey, loc);
   loadSnowDepth(locKey, loc);
 
+  // Past avalanches cover Montgomery Pass only
+  document.getElementById('avalanche-history').hidden = locKey !== 'cameron-pass';
+
   // Webcam
   setupWebcam(locKey, lat, lon, webcams);
   setupRoadConditions(loc.roadSegments);
@@ -1392,6 +1395,17 @@ function loadLocation(loc) {
   loadSnotel(snotelStation)
     .catch(err => { document.getElementById('snotel').textContent = `Error: ${err.message}`; });
 }
+
+///////////////////////
+// CAIC avalanche history — built the first time the box is opened
+
+document.getElementById('avh-box').addEventListener('toggle', function onOpen(e) {
+  if (!e.target.open) return;
+  e.target.removeEventListener('toggle', onOpen);
+  const box = document.getElementById('avh');
+  AvalancheHistory.mount(box, { url: 'data/avalanche-history/slides.json', tiles: true })
+    .catch(err => { box.textContent = `Couldn't load the avalanche history: ${err.message}`; });
+});
 
 ///////////////////////
 // Page title
