@@ -1,6 +1,34 @@
 [
  {
   "date": "2026-12-17",
+  "observer": "Rodney",
+  "where": "Skied on the north side of Seven Utes Mountain, Cameron Pass.",
+  "hs": [],
+  "notes": "The snowpack on the north facing slopes was 40-55cm deep with at least 20cm of newish snow on top. Trail breaking was moderately difficult as the snow was firm. Although no avalanches were seen, the day was notable for frequent fracturing and collapsing along the steep side of the ungroomed snowmobile road. At one location the fracture was over 30 meters long in one continuous collapse.\nWe dug a quick pit next to the trail revealing 45cm of snow with a prominent 20cm of basal facets. A quick CT failed at 11 along the facet boundary. There was no movement or sliding of the snow even on steep angles.",
+  "signs": [
+   "Cracking (moderate)",
+   "Collapsing (moderate)"
+  ],
+  "lat": 40.4934,
+  "lon": -105.9414,
+  "url": "https://avalanche.state.co.us/report/2873fde9-9b84-4d15-9397-dffcdcca71ca"
+ },
+ {
+  "date": "2026-12-17",
+  "observer": "Anonymous",
+  "where": "South diamond trees.",
+  "hs": [],
+  "notes": "This was the most verbal snowpack I have heard in a while. Tons of settling, especially in the sparse trees. We saw no signs of natural avalanches, but experienced a myriad of settling and shooting cracks on low angle slopes.",
+  "signs": [
+   "Cracking (shooting)",
+   "Collapsing (rumbling)"
+  ],
+  "lat": 40.5208,
+  "lon": -105.8925,
+  "url": "https://avalanche.state.co.us/report/c0a975ec-d99f-4592-b13d-134d13f1f4c7"
+ },
+ {
+  "date": "2026-12-17",
   "observer": "Andrew",
   "where": "I parked at the Zimmerman Lakes trailhead and skinned up the trail towards Montgomery Pass.",
   "hs": [],
@@ -115,6 +143,19 @@
  },
  {
   "date": "2026-11-30",
+  "observer": "Anonymous",
+  "where": "Ascended Montgomery pass and then followed the ridge up to Mr Big.",
+  "hs": [],
+  "notes": "Lots of variable snow conditions. High winds have moved all of the snow to other areas and deposited them in deeper pockets",
+  "signs": [
+   "Cracking (minor)"
+  ],
+  "lat": 40.5428,
+  "lon": -105.907,
+  "url": "https://avalanche.state.co.us/report/ba6136cc-a407-485f-b30a-7143faa98367"
+ },
+ {
+  "date": "2026-11-30",
   "observer": "Ian",
   "where": "I went up the southeast ridge of South Diamond peak to the summit then descended towards the saddle and back\u2026",
   "hs": [],
@@ -127,19 +168,6 @@
   "lat": 40.5208,
   "lon": -105.8925,
   "url": "https://avalanche.state.co.us/report/4002379d-0341-4f7b-a87c-c03f7ad20206"
- },
- {
-  "date": "2026-11-30",
-  "observer": "Anonymous",
-  "where": "Ascended Montgomery pass and then followed the ridge up to Mr Big.",
-  "hs": [],
-  "notes": "Lots of variable snow conditions. High winds have moved all of the snow to other areas and deposited them in deeper pockets",
-  "signs": [
-   "Cracking (minor)"
-  ],
-  "lat": 40.5428,
-  "lon": -105.907,
-  "url": "https://avalanche.state.co.us/report/ba6136cc-a407-485f-b30a-7143faa98367"
  },
  {
   "date": "2026-11-29",
@@ -194,17 +222,6 @@
  {
   "date": "2026-11-05",
   "observer": "Ian",
-  "where": "I hiked from Cameron Pass to the top of South Diamond Peak.",
-  "hs": [],
-  "notes": "Below treeline, the snowpack is less than 5 cm deep and generally melt-forms, and it is melting quickly.\nNear and Above treeline, there is consistent coverage with around 5 to 10 cm on all southeast, east, northeast and north facing slopes with deeper drifts on east and southeast aspects. In a narrow band from 11,000 feet to 11,400 feet, there are facets at the ground with a rain crust on top, more facets, and then a surface melt-freeze crust with surface hoar on top. Above 11,400 feet, the crusts are absent, with frozen facets at the ground and 1-finger-hard, defragmenting particles that are faceting.",
-  "signs": [],
-  "lat": 40.5208,
-  "lon": -105.8925,
-  "url": "https://avalanche.state.co.us/report/7dcd55e2-e7c8-4ac7-86c1-60c834e6913f"
- },
- {
-  "date": "2026-11-05",
-  "observer": "Ian",
   "where": "I drove down Long Draw reservoir road and was able to observe areas in the Neota Wilderness, Comanche Wildern\u2026",
   "hs": [],
   "notes": "",
@@ -212,5 +229,16 @@
   "lat": 40.4805,
   "lon": -105.8222,
   "url": "https://avalanche.state.co.us/report/08fedb6f-f524-4ad5-800e-b4466d06c16c"
+ },
+ {
+  "date": "2026-11-05",
+  "observer": "Ian",
+  "where": "I hiked from Cameron Pass to the top of South Diamond Peak.",
+  "hs": [],
+  "notes": "Below treeline, the snowpack is less than 5 cm deep and generally melt-forms, and it is melting quickly.\nNear and Above treeline, there is consistent coverage with around 5 to 10 cm on all southeast, east, northeast and north facing slopes with deeper drifts on east and southeast aspects. In a narrow band from 11,000 feet to 11,400 feet, there are facets at the ground with a rain crust on top, more facets, and then a surface melt-freeze crust with surface hoar on top. Above 11,400 feet, the crusts are absent, with frozen facets at the ground and 1-finger-hard, defragmenting particles that are faceting.",
+  "signs": [],
+  "lat": 40.5208,
+  "lon": -105.8925,
+  "url": "https://avalanche.state.co.us/report/7dcd55e2-e7c8-4ac7-86c1-60c834e6913f"
  }
 ]
