@@ -1,5 +1,16 @@
 [
  {
+  "date": "2026-12-18",
+  "observer": "Ryan",
+  "where": "Windshield tour of Cameron and Willow Creek Passes for highway observations, plus a quick skin up to NTL on S\u2026",
+  "hs": [],
+  "notes": "I found a pretty straightforward snowpack where I traveled. I found a 1F slab sitting over basal facets and depth hoar. ECTP results at the slab facet interface and the facet/depth hoar interface. Hs ranged from 40-80cm where I traveled.\nWinds have hammered the alpine, and though they were strong enough to transport snow today, fetches are mostly blown clear of snow.",
+  "signs": [],
+  "lat": 40.5129,
+  "lon": -105.8864,
+  "url": "https://avalanche.state.co.us/report/50e9adca-35d4-4711-a7c2-f3248caf2499"
+ },
+ {
   "date": "2026-12-17",
   "observer": "Rodney",
   "where": "Skied on the north side of Seven Utes Mountain, Cameron Pass.",
@@ -12,6 +23,17 @@
   "lat": 40.4934,
   "lon": -105.9414,
   "url": "https://avalanche.state.co.us/report/2873fde9-9b84-4d15-9397-dffcdcca71ca"
+ },
+ {
+  "date": "2026-12-17",
+  "observer": "Andrew",
+  "where": "I parked at the Zimmerman Lakes trailhead and skinned up the trail towards Montgomery Pass.",
+  "hs": [],
+  "notes": "With limited time, I wanted to dig a couple of pits near treeline on an east- and a northeast-facing slope. In both snowpits, I found weak snow near the ground and a weak layer in the middle of the snowpack, likely buried around December 9 or 10. The pit on a northeast-facing slope was just below the ridge, and the drifted snow was deeper and denser here. The upper weak layer was less pronounced, but it failed at the same time as the weak layer near the ground - after 1 blow from the shoulder in my Extended Column Test. In a less drifted area, where the snowpack was 80 cm deep, the upper layer failed on its own after taps from the elbow. The weak layer near the ground did the same.",
+  "signs": [],
+  "lat": 40.5382,
+  "lon": -105.9039,
+  "url": "https://avalanche.state.co.us/report/63294d64-7047-4b92-b1b4-d6cd626d6963"
  },
  {
   "date": "2026-12-17",
@@ -28,15 +50,19 @@
   "url": "https://avalanche.state.co.us/report/c0a975ec-d99f-4592-b13d-134d13f1f4c7"
  },
  {
-  "date": "2026-12-17",
-  "observer": "Andrew",
-  "where": "I parked at the Zimmerman Lakes trailhead and skinned up the trail towards Montgomery Pass.",
+  "date": "2026-12-12",
+  "observer": "Hudson",
+  "where": "",
   "hs": [],
-  "notes": "With limited time, I wanted to dig a couple of pits near treeline on an east- and a northeast-facing slope. In both snowpits, I found weak snow near the ground and a weak layer in the middle of the snowpack, likely buried around December 9 or 10. The pit on a northeast-facing slope was just below the ridge, and the drifted snow was deeper and denser here. The upper weak layer was less pronounced, but it failed at the same time as the weak layer near the ground - after 1 blow from the shoulder in my Extended Column Test. In a less drifted area, where the snowpack was 80 cm deep, the upper layer failed on its own after taps from the elbow. The weak layer near the ground did the same.",
-  "signs": [],
-  "lat": 40.5382,
-  "lon": -105.9039,
-  "url": "https://avalanche.state.co.us/report/63294d64-7047-4b92-b1b4-d6cd626d6963"
+  "notes": "Location: Hotdogog Bowl\nElevation: 11,160 ft\nAspect: Northeast\nSlope Angle: 30\u201335\u00b0\nAvalanche Type: Suspected Persistent Slab\nDestructive Size: D1\nTrigger: Remote human trigger\nWhile traveling through the Hotdogog Bowl area, we approached from within the bowl and began ascending toward the ridge above. During the ascent, we experienced widespread whumpfing and observed shooting cracks throughout open areas along our skin track. Cracks propagated up to approximately 50 feet in diameter, including across relatively flat terrain.\nAs we progressed into more exposed sections of the bowl, we intentionally avoided avalanche terrain and selected a route that minimized exposure to steeper slopes while continuing toward the ridge.\nFor our descent, we selected a line that primarily avoided steeper terrain. However, a steeper adjacent slope remained immediately to skier\u2019s right of our intended route. The first two skiers descended without incident. On the third descent, the skier remotely triggered a small D1 persistent slab avalanche on the adjacent steeper slope. The skier was approximately 15 feet from the release point.\nThe avalanche had an estimated crown depth of up to 18 inches, a width of approximately 40 feet, and a vertical fall of approximately 10 feet. The avalanche propagated across the slope.\nWe did not perform snowpack tests to identify the specific weak layer responsible for the failure. Therefore, the avalanche is classified as a suspected persistent slab based on the\u2026",
+  "signs": [
+   "Triggered avalanche",
+   "Cracking (shooting)",
+   "Collapsing (rumbling)"
+  ],
+  "lat": 40.5237509,
+  "lon": -105.8738336,
+  "url": "https://avalanche.state.co.us/report/08e91651-9254-402a-9b3b-909020b501e2"
  },
  {
   "date": "2026-12-12",
@@ -52,21 +78,6 @@
   "lat": 40.5235,
   "lon": -105.8767,
   "url": "https://avalanche.state.co.us/report/06e444da-7b50-43b7-91c2-c3e308f57e89"
- },
- {
-  "date": "2026-12-12",
-  "observer": "Hudson",
-  "where": "",
-  "hs": [],
-  "notes": "Location: Hotdogog Bowl\nElevation: 11,160 ft\nAspect: Northeast\nSlope Angle: 30\u201335\u00b0\nAvalanche Type: Suspected Persistent Slab\nDestructive Size: D1\nTrigger: Remote human trigger\nWhile traveling through the Hotdogog Bowl area, we approached from within the bowl and began ascending toward the ridge above. During the ascent, we experienced widespread whumpfing and observed shooting cracks throughout open areas along our skin track. Cracks propagated up to approximately 50 feet in diameter, including across relatively flat terrain.\nAs we progressed into more exposed sections of the bowl, we intentionally avoided avalanche terrain and selected a route that minimized exposure to steeper slopes while continuing toward the ridge.\nFor our descent, we selected a line that primarily avoided steeper terrain. However, a steeper adjacent slope remained immediately to skier\u2019s right of our intended route. The first two skiers descended without incident. On the third descent, the skier remotely triggered a small D1 persistent slab avalanche on the adjacent steeper slope. The skier was approximately 15 feet from the release point.\nThe avalanche had an estimated crown depth of up to 18 inches, a width of approximately 40 feet, and a vertical fall of approximately 10 feet. The avalanche propagated across the slope.\nWe did not perform snowpack tests to identify the specific weak layer responsible for the failure. Therefore, the avalanche is classified as a suspected persistent slab based on the\u2026",
-  "signs": [
-   "Triggered avalanche",
-   "Cracking (shooting)",
-   "Collapsing (rumbling)"
-  ],
-  "lat": 40.5237509,
-  "lon": -105.8738336,
-  "url": "https://avalanche.state.co.us/report/08e91651-9254-402a-9b3b-909020b501e2"
  },
  {
   "date": "2026-12-09",
