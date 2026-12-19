@@ -11,6 +11,31 @@
   "url": "https://avalanche.state.co.us/report/50e9adca-35d4-4711-a7c2-f3248caf2499"
  },
  {
+  "date": "2026-12-18",
+  "observer": "Vijay",
+  "where": "",
+  "hs": [],
+  "notes": "Heard and felt multiple collapses at and above about 10,900 ft in Hamburger Trees. Below treeline, I could feel a soft slab with my pole pretty much throughout. In some clearings and near and above treeline the snow was much punchier/hollower with more developed wind slabs. The wind was ripping out of the West all day.",
+  "signs": [
+   "Cracking (minor)",
+   "Collapsing (moderate)"
+  ],
+  "lat": 40.525733,
+  "lon": -105.8799431,
+  "url": "https://avalanche.state.co.us/report/f4bfd2d6-4853-43ae-90ad-c83113ee7d3f"
+ },
+ {
+  "date": "2026-12-17",
+  "observer": "Andrew",
+  "where": "I parked at the Zimmerman Lakes trailhead and skinned up the trail towards Montgomery Pass.",
+  "hs": [],
+  "notes": "With limited time, I wanted to dig a couple of pits near treeline on an east- and a northeast-facing slope. In both snowpits, I found weak snow near the ground and a weak layer in the middle of the snowpack, likely buried around December 9 or 10. The pit on a northeast-facing slope was just below the ridge, and the drifted snow was deeper and denser here. The upper weak layer was less pronounced, but it failed at the same time as the weak layer near the ground - after 1 blow from the shoulder in my Extended Column Test. In a less drifted area, where the snowpack was 80 cm deep, the upper layer failed on its own after taps from the elbow. The weak layer near the ground did the same.",
+  "signs": [],
+  "lat": 40.5382,
+  "lon": -105.9039,
+  "url": "https://avalanche.state.co.us/report/63294d64-7047-4b92-b1b4-d6cd626d6963"
+ },
+ {
   "date": "2026-12-17",
   "observer": "Rodney",
   "where": "Skied on the north side of Seven Utes Mountain, Cameron Pass.",
@@ -23,17 +48,6 @@
   "lat": 40.4934,
   "lon": -105.9414,
   "url": "https://avalanche.state.co.us/report/2873fde9-9b84-4d15-9397-dffcdcca71ca"
- },
- {
-  "date": "2026-12-17",
-  "observer": "Andrew",
-  "where": "I parked at the Zimmerman Lakes trailhead and skinned up the trail towards Montgomery Pass.",
-  "hs": [],
-  "notes": "With limited time, I wanted to dig a couple of pits near treeline on an east- and a northeast-facing slope. In both snowpits, I found weak snow near the ground and a weak layer in the middle of the snowpack, likely buried around December 9 or 10. The pit on a northeast-facing slope was just below the ridge, and the drifted snow was deeper and denser here. The upper weak layer was less pronounced, but it failed at the same time as the weak layer near the ground - after 1 blow from the shoulder in my Extended Column Test. In a less drifted area, where the snowpack was 80 cm deep, the upper layer failed on its own after taps from the elbow. The weak layer near the ground did the same.",
-  "signs": [],
-  "lat": 40.5382,
-  "lon": -105.9039,
-  "url": "https://avalanche.state.co.us/report/63294d64-7047-4b92-b1b4-d6cd626d6963"
  },
  {
   "date": "2026-12-17",
@@ -233,17 +247,6 @@
  {
   "date": "2026-11-05",
   "observer": "Ian",
-  "where": "I drove down Long Draw reservoir road and was able to observe areas in the Neota Wilderness, Comanche Wildern\u2026",
-  "hs": [],
-  "notes": "",
-  "signs": [],
-  "lat": 40.4805,
-  "lon": -105.8222,
-  "url": "https://avalanche.state.co.us/report/08fedb6f-f524-4ad5-800e-b4466d06c16c"
- },
- {
-  "date": "2026-11-05",
-  "observer": "Ian",
   "where": "I hiked from Cameron Pass to the top of South Diamond Peak.",
   "hs": [],
   "notes": "Below treeline, the snowpack is less than 5 cm deep and generally melt-forms, and it is melting quickly.\nNear and Above treeline, there is consistent coverage with around 5 to 10 cm on all southeast, east, northeast and north facing slopes with deeper drifts on east and southeast aspects. In a narrow band from 11,000 feet to 11,400 feet, there are facets at the ground with a rain crust on top, more facets, and then a surface melt-freeze crust with surface hoar on top. Above 11,400 feet, the crusts are absent, with frozen facets at the ground and 1-finger-hard, defragmenting particles that are faceting.",
@@ -251,5 +254,16 @@
   "lat": 40.5208,
   "lon": -105.8925,
   "url": "https://avalanche.state.co.us/report/7dcd55e2-e7c8-4ac7-86c1-60c834e6913f"
+ },
+ {
+  "date": "2026-11-05",
+  "observer": "Ian",
+  "where": "I drove down Long Draw reservoir road and was able to observe areas in the Neota Wilderness, Comanche Wildern\u2026",
+  "hs": [],
+  "notes": "",
+  "signs": [],
+  "lat": 40.4805,
+  "lon": -105.8222,
+  "url": "https://avalanche.state.co.us/report/08fedb6f-f524-4ad5-800e-b4466d06c16c"
  }
 ]
