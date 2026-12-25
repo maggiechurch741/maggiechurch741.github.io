@@ -1,5 +1,19 @@
 [
  {
+  "date": "2026-12-24",
+  "observer": "Anonymous",
+  "where": "South diamond trees",
+  "hs": [],
+  "notes": "Relatively small slide, likely in the wind slab. The wind felt predominantly out of the north today. Wind has been depositing a ton of snow and the slopes all look loaded.",
+  "signs": [
+   "Saw avalanche",
+   "Cracking (minor)"
+  ],
+  "lat": 40.5174,
+  "lon": -105.9062,
+  "url": "https://avalanche.state.co.us/report/75aff355-3bf2-454e-978d-41e7463e2ff1"
+ },
+ {
   "date": "2026-12-18",
   "observer": "Ryan",
   "where": "Windshield tour of Cameron and Willow Creek Passes for highway observations, plus a quick skin up to NTL on S\u2026",
@@ -168,19 +182,6 @@
  },
  {
   "date": "2026-11-30",
-  "observer": "Anonymous",
-  "where": "Ascended Montgomery pass and then followed the ridge up to Mr Big.",
-  "hs": [],
-  "notes": "Lots of variable snow conditions. High winds have moved all of the snow to other areas and deposited them in deeper pockets",
-  "signs": [
-   "Cracking (minor)"
-  ],
-  "lat": 40.5428,
-  "lon": -105.907,
-  "url": "https://avalanche.state.co.us/report/ba6136cc-a407-485f-b30a-7143faa98367"
- },
- {
-  "date": "2026-11-30",
   "observer": "Ian",
   "where": "I went up the southeast ridge of South Diamond peak to the summit then descended towards the saddle and back\u2026",
   "hs": [],
@@ -193,6 +194,19 @@
   "lat": 40.5208,
   "lon": -105.8925,
   "url": "https://avalanche.state.co.us/report/4002379d-0341-4f7b-a87c-c03f7ad20206"
+ },
+ {
+  "date": "2026-11-30",
+  "observer": "Anonymous",
+  "where": "Ascended Montgomery pass and then followed the ridge up to Mr Big.",
+  "hs": [],
+  "notes": "Lots of variable snow conditions. High winds have moved all of the snow to other areas and deposited them in deeper pockets",
+  "signs": [
+   "Cracking (minor)"
+  ],
+  "lat": 40.5428,
+  "lon": -105.907,
+  "url": "https://avalanche.state.co.us/report/ba6136cc-a407-485f-b30a-7143faa98367"
  },
  {
   "date": "2026-11-29",
