@@ -14,6 +14,30 @@
   "url": "https://avalanche.state.co.us/report/75aff355-3bf2-454e-978d-41e7463e2ff1"
  },
  {
+  "date": "2026-12-24",
+  "observer": "JP",
+  "where": "I left the Zimmerman Lake trailhead and ascended the standard route up to Montgomery Bowl to make observation\u2026",
+  "hs": [
+   {
+    "text": "HS of 35-40cm",
+    "lo_in": 13.8,
+    "hi_in": 15.7
+   },
+   {
+    "text": "HS of 65cm",
+    "lo_in": 25.6,
+    "hi_in": 25.6
+   }
+  ],
+  "notes": "Below treeline on easterly aspects, I found an average HS of 35-40cm. I didn\u2019t dig below treeline or perform any snowpack tests. The general structure was a soft slab, likely four fingers in hardness, over weak snow comprising the lower 10cm of the snowpack. I mostly ascended on an established skin track, but did not experience any cracking or collapsing when I ventured into untracked snow.\nNear treeline on an east aspects, I immediately noticed wind had transported snow over the past 72 hours and created harder snow on the surface than I experienced below treeline. This layer was occasionally cracking beneath my skis but I did not experience any collapsing.\nThe snowpack was also noticeably deeper with average HS of 65cm and areas of up to 90-95cm in total depth. There was a four finger slab near the surface on top of fist hard decomposing fragments. Beneath that was a 45-60cm one finger to pencil hard slab resting on depth hoar at the base of the snowpack. I performed multiple Extended Column Tests (ECT). I initiated a fracture that did not propagate across the column on the 12th and 13th taps, just below the wind packed layer in the top 7cm of the snowpack. I also initiated a fracture that propagated all the way across the column on the 17th and 19th taps in the layer of depth hoar 15cm from the ground. I also performed a Propagation Saw Test (PST) which propagated all the way to the end of the 100cm column when the saw reached 40cm.\nNear treeline on a northeast aspect, I\u2026",
+  "signs": [
+   "Cracking (minor)"
+  ],
+  "lat": 40.5208,
+  "lon": -105.8925,
+  "url": "https://avalanche.state.co.us/report/5843f556-ecb7-4c64-afce-70a1e5fd9a06"
+ },
+ {
   "date": "2026-12-18",
   "observer": "Ryan",
   "where": "Windshield tour of Cameron and Willow Creek Passes for highway observations, plus a quick skin up to NTL on S\u2026",
