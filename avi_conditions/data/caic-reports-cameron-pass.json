@@ -1,5 +1,20 @@
 [
  {
+  "date": "2026-12-25",
+  "observer": "Dylan",
+  "where": "",
+  "hs": [],
+  "notes": "Saw one avalanche just below the ridge between North Diamond Peak and Mr Big that occurred sometime before arriving at the Cameron Pass Summit lot. Photos were taken from the lot and where the Michigan Ditch meets highway 14. Went for a tour down the ditch and observed minimal signs of instability and saw no other avalanches in the area.",
+  "signs": [
+   "Saw avalanche",
+   "Cracking (moderate)",
+   "Collapsing (minor)"
+  ],
+  "lat": 40.5206645,
+  "lon": -105.8943094,
+  "url": "https://avalanche.state.co.us/report/a8c6b8e9-6540-48e7-a6f4-a9c1097ff361"
+ },
+ {
   "date": "2026-12-24",
   "observer": "Anonymous",
   "where": "South diamond trees",
