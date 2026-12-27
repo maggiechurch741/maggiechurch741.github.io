@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-26T18:15:06+00:00",
+  "generated": "2026-12-27T18:32:11+00:00",
   "locations": {
     "cameron-pass": {
       "bounds": [
@@ -58,6 +58,16 @@
       ],
       "scenes": [
         {
+          "date": "2026-12-26",
+          "file": "hidden-valley_2026-12-26_s2.jpg",
+          "sensor": "s2",
+          "platform": "Sentinel-2B",
+          "resolution_m": 10,
+          "local_cloud": 0.213,
+          "scene_cloud": 15.749271,
+          "id": "S2B_13TDE_20261226_0_L2A"
+        },
+        {
           "date": "2026-12-16",
           "file": "hidden-valley_2026-12-16_s2.jpg",
           "sensor": "s2",
@@ -76,16 +86,6 @@
           "local_cloud": 0.14,
           "scene_cloud": 12.502953,
           "id": "S2A_13TDE_20261213_1_L2A"
-        },
-        {
-          "date": "2026-12-11",
-          "file": "hidden-valley_2026-12-11_s2.jpg",
-          "sensor": "s2",
-          "platform": "Sentinel-2C",
-          "resolution_m": 10,
-          "local_cloud": 0.0,
-          "scene_cloud": 6.472336,
-          "id": "S2C_13TDE_20261211_0_L2A"
         }
       ]
     },
