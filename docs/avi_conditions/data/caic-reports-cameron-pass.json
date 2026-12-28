@@ -1,5 +1,31 @@
 [
  {
+  "date": "2026-12-27",
+  "observer": "Anonymous",
+  "where": "Seen from car, highway 14, Cameron/Montgomery pass",
+  "hs": [],
+  "notes": "Large crown seen from road, driving eastbound",
+  "signs": [
+   "Saw avalanche"
+  ],
+  "lat": 40.5276,
+  "lon": -105.907,
+  "url": "https://avalanche.state.co.us/report/309bd28e-8f86-419f-80ef-e65639953aca"
+ },
+ {
+  "date": "2026-12-27",
+  "observer": "Logan",
+  "where": "",
+  "hs": [],
+  "notes": "Started tour up to the South Shoulder of South Diamond Peak in Cameron Pass at around 9:30am. Dug a pit on a northeast facing slope at 24 degrees at about 10,900ft at about 11:45am. Conditions were OVC with little to no wind in sheltered terrain. Occasional S1 snow. Moderate winds in exposed terrain with some wind transport. Conducted two tests in snow pit.\nCT28\nECTX\nDuring tour we noticed some whoomfing BTL as we approached the south shoulder. Did not experience any other red flags for the day.\nToured up to the south shoulder and transitioned near the top of tree line. Rode the south shoulder and rode new logging lines down to the road. Finished and made it back to the parking lot at about 1pm.",
+  "signs": [
+   "Collapsing (minor)"
+  ],
+  "lat": 40.5131039,
+  "lon": -105.8959804,
+  "url": "https://avalanche.state.co.us/report/01f92393-c092-437c-b5a0-46e16bc9b07c"
+ },
+ {
   "date": "2026-12-26",
   "observer": "Logan",
   "where": "",
@@ -92,17 +118,14 @@
  },
  {
   "date": "2026-12-17",
-  "observer": "Anonymous",
-  "where": "South diamond trees.",
+  "observer": "Andrew",
+  "where": "I parked at the Zimmerman Lakes trailhead and skinned up the trail towards Montgomery Pass.",
   "hs": [],
-  "notes": "This was the most verbal snowpack I have heard in a while. Tons of settling, especially in the sparse trees. We saw no signs of natural avalanches, but experienced a myriad of settling and shooting cracks on low angle slopes.",
-  "signs": [
-   "Cracking (shooting)",
-   "Collapsing (rumbling)"
-  ],
-  "lat": 40.5208,
-  "lon": -105.8925,
-  "url": "https://avalanche.state.co.us/report/c0a975ec-d99f-4592-b13d-134d13f1f4c7"
+  "notes": "With limited time, I wanted to dig a couple of pits near treeline on an east- and a northeast-facing slope. In both snowpits, I found weak snow near the ground and a weak layer in the middle of the snowpack, likely buried around December 9 or 10. The pit on a northeast-facing slope was just below the ridge, and the drifted snow was deeper and denser here. The upper weak layer was less pronounced, but it failed at the same time as the weak layer near the ground - after 1 blow from the shoulder in my Extended Column Test. In a less drifted area, where the snowpack was 80 cm deep, the upper layer failed on its own after taps from the elbow. The weak layer near the ground did the same.",
+  "signs": [],
+  "lat": 40.5382,
+  "lon": -105.9039,
+  "url": "https://avalanche.state.co.us/report/63294d64-7047-4b92-b1b4-d6cd626d6963"
  },
  {
   "date": "2026-12-17",
@@ -120,29 +143,17 @@
  },
  {
   "date": "2026-12-17",
-  "observer": "Andrew",
-  "where": "I parked at the Zimmerman Lakes trailhead and skinned up the trail towards Montgomery Pass.",
+  "observer": "Anonymous",
+  "where": "South diamond trees.",
   "hs": [],
-  "notes": "With limited time, I wanted to dig a couple of pits near treeline on an east- and a northeast-facing slope. In both snowpits, I found weak snow near the ground and a weak layer in the middle of the snowpack, likely buried around December 9 or 10. The pit on a northeast-facing slope was just below the ridge, and the drifted snow was deeper and denser here. The upper weak layer was less pronounced, but it failed at the same time as the weak layer near the ground - after 1 blow from the shoulder in my Extended Column Test. In a less drifted area, where the snowpack was 80 cm deep, the upper layer failed on its own after taps from the elbow. The weak layer near the ground did the same.",
-  "signs": [],
-  "lat": 40.5382,
-  "lon": -105.9039,
-  "url": "https://avalanche.state.co.us/report/63294d64-7047-4b92-b1b4-d6cd626d6963"
- },
- {
-  "date": "2026-12-12",
-  "observer": "Hudson",
-  "where": "",
-  "hs": [],
-  "notes": "Location: Hotdogog Bowl\nElevation: 11,160 ft\nAspect: Northeast\nSlope Angle: 30\u201335\u00b0\nAvalanche Type: Suspected Persistent Slab\nDestructive Size: D1\nTrigger: Remote human trigger\nWhile traveling through the Hotdogog Bowl area, we approached from within the bowl and began ascending toward the ridge above. During the ascent, we experienced widespread whumpfing and observed shooting cracks throughout open areas along our skin track. Cracks propagated up to approximately 50 feet in diameter, including across relatively flat terrain.\nAs we progressed into more exposed sections of the bowl, we intentionally avoided avalanche terrain and selected a route that minimized exposure to steeper slopes while continuing toward the ridge.\nFor our descent, we selected a line that primarily avoided steeper terrain. However, a steeper adjacent slope remained immediately to skier\u2019s right of our intended route. The first two skiers descended without incident. On the third descent, the skier remotely triggered a small D1 persistent slab avalanche on the adjacent steeper slope. The skier was approximately 15 feet from the release point.\nThe avalanche had an estimated crown depth of up to 18 inches, a width of approximately 40 feet, and a vertical fall of approximately 10 feet. The avalanche propagated across the slope.\nWe did not perform snowpack tests to identify the specific weak layer responsible for the failure. Therefore, the avalanche is classified as a suspected persistent slab based on the\u2026",
+  "notes": "This was the most verbal snowpack I have heard in a while. Tons of settling, especially in the sparse trees. We saw no signs of natural avalanches, but experienced a myriad of settling and shooting cracks on low angle slopes.",
   "signs": [
-   "Triggered avalanche",
    "Cracking (shooting)",
    "Collapsing (rumbling)"
   ],
-  "lat": 40.5237509,
-  "lon": -105.8738336,
-  "url": "https://avalanche.state.co.us/report/08e91651-9254-402a-9b3b-909020b501e2"
+  "lat": 40.5208,
+  "lon": -105.8925,
+  "url": "https://avalanche.state.co.us/report/c0a975ec-d99f-4592-b13d-134d13f1f4c7"
  },
  {
   "date": "2026-12-12",
@@ -158,6 +169,21 @@
   "lat": 40.5235,
   "lon": -105.8767,
   "url": "https://avalanche.state.co.us/report/06e444da-7b50-43b7-91c2-c3e308f57e89"
+ },
+ {
+  "date": "2026-12-12",
+  "observer": "Hudson",
+  "where": "",
+  "hs": [],
+  "notes": "Location: Hotdogog Bowl\nElevation: 11,160 ft\nAspect: Northeast\nSlope Angle: 30\u201335\u00b0\nAvalanche Type: Suspected Persistent Slab\nDestructive Size: D1\nTrigger: Remote human trigger\nWhile traveling through the Hotdogog Bowl area, we approached from within the bowl and began ascending toward the ridge above. During the ascent, we experienced widespread whumpfing and observed shooting cracks throughout open areas along our skin track. Cracks propagated up to approximately 50 feet in diameter, including across relatively flat terrain.\nAs we progressed into more exposed sections of the bowl, we intentionally avoided avalanche terrain and selected a route that minimized exposure to steeper slopes while continuing toward the ridge.\nFor our descent, we selected a line that primarily avoided steeper terrain. However, a steeper adjacent slope remained immediately to skier\u2019s right of our intended route. The first two skiers descended without incident. On the third descent, the skier remotely triggered a small D1 persistent slab avalanche on the adjacent steeper slope. The skier was approximately 15 feet from the release point.\nThe avalanche had an estimated crown depth of up to 18 inches, a width of approximately 40 feet, and a vertical fall of approximately 10 feet. The avalanche propagated across the slope.\nWe did not perform snowpack tests to identify the specific weak layer responsible for the failure. Therefore, the avalanche is classified as a suspected persistent slab based on the\u2026",
+  "signs": [
+   "Triggered avalanche",
+   "Cracking (shooting)",
+   "Collapsing (rumbling)"
+  ],
+  "lat": 40.5237509,
+  "lon": -105.8738336,
+  "url": "https://avalanche.state.co.us/report/08e91651-9254-402a-9b3b-909020b501e2"
  },
  {
   "date": "2026-12-09",
@@ -234,6 +260,19 @@
  },
  {
   "date": "2026-11-30",
+  "observer": "Anonymous",
+  "where": "Ascended Montgomery pass and then followed the ridge up to Mr Big.",
+  "hs": [],
+  "notes": "Lots of variable snow conditions. High winds have moved all of the snow to other areas and deposited them in deeper pockets",
+  "signs": [
+   "Cracking (minor)"
+  ],
+  "lat": 40.5428,
+  "lon": -105.907,
+  "url": "https://avalanche.state.co.us/report/ba6136cc-a407-485f-b30a-7143faa98367"
+ },
+ {
+  "date": "2026-11-30",
   "observer": "Ian",
   "where": "I went up the southeast ridge of South Diamond peak to the summit then descended towards the saddle and back\u2026",
   "hs": [],
@@ -246,19 +285,6 @@
   "lat": 40.5208,
   "lon": -105.8925,
   "url": "https://avalanche.state.co.us/report/4002379d-0341-4f7b-a87c-c03f7ad20206"
- },
- {
-  "date": "2026-11-30",
-  "observer": "Anonymous",
-  "where": "Ascended Montgomery pass and then followed the ridge up to Mr Big.",
-  "hs": [],
-  "notes": "Lots of variable snow conditions. High winds have moved all of the snow to other areas and deposited them in deeper pockets",
-  "signs": [
-   "Cracking (minor)"
-  ],
-  "lat": 40.5428,
-  "lon": -105.907,
-  "url": "https://avalanche.state.co.us/report/ba6136cc-a407-485f-b30a-7143faa98367"
  },
  {
   "date": "2026-11-29",
@@ -313,17 +339,6 @@
  {
   "date": "2026-11-05",
   "observer": "Ian",
-  "where": "I drove down Long Draw reservoir road and was able to observe areas in the Neota Wilderness, Comanche Wildern\u2026",
-  "hs": [],
-  "notes": "",
-  "signs": [],
-  "lat": 40.4805,
-  "lon": -105.8222,
-  "url": "https://avalanche.state.co.us/report/08fedb6f-f524-4ad5-800e-b4466d06c16c"
- },
- {
-  "date": "2026-11-05",
-  "observer": "Ian",
   "where": "I hiked from Cameron Pass to the top of South Diamond Peak.",
   "hs": [],
   "notes": "Below treeline, the snowpack is less than 5 cm deep and generally melt-forms, and it is melting quickly.\nNear and Above treeline, there is consistent coverage with around 5 to 10 cm on all southeast, east, northeast and north facing slopes with deeper drifts on east and southeast aspects. In a narrow band from 11,000 feet to 11,400 feet, there are facets at the ground with a rain crust on top, more facets, and then a surface melt-freeze crust with surface hoar on top. Above 11,400 feet, the crusts are absent, with frozen facets at the ground and 1-finger-hard, defragmenting particles that are faceting.",
@@ -331,5 +346,16 @@
   "lat": 40.5208,
   "lon": -105.8925,
   "url": "https://avalanche.state.co.us/report/7dcd55e2-e7c8-4ac7-86c1-60c834e6913f"
+ },
+ {
+  "date": "2026-11-05",
+  "observer": "Ian",
+  "where": "I drove down Long Draw reservoir road and was able to observe areas in the Neota Wilderness, Comanche Wildern\u2026",
+  "hs": [],
+  "notes": "",
+  "signs": [],
+  "lat": 40.4805,
+  "lon": -105.8222,
+  "url": "https://avalanche.state.co.us/report/08fedb6f-f524-4ad5-800e-b4466d06c16c"
  }
 ]
