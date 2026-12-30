@@ -1,5 +1,32 @@
 [
  {
+  "date": "2026-12-29",
+  "observer": "JP",
+  "where": "I left the Holzwarth Historic Site trailhead and ascended easterly facing terrain towards Green Knoll to make\u2026",
+  "hs": [
+   {
+    "text": "HS of 75-85cm",
+    "lo_in": 29.5,
+    "hi_in": 33.5
+   },
+   {
+    "text": "HS of 65-70cm",
+    "lo_in": 25.6,
+    "hi_in": 27.6
+   },
+   {
+    "text": "HS of 75cm",
+    "lo_in": 29.5,
+    "hi_in": 29.5
+   }
+  ],
+  "notes": "Below treeline on easterly aspects, I found a generally weak snowpack structure. Closer to the valley below 9,750 feet, the average HS was 25cm. The snowpack was weak and faceted from top to bottom.\nStill below treeline but above 9,750 feet, I found a deeper snowpack but the structure was generally the same. The average HS was 40cm with deeper pockets of 45-55cm. I found a mostly faceted snowpack with a very soft slab (4 finger minus in hardness) in isolated areas. On southeast aspects, I found a crust mid-pack in more open/exposed areas. I briefly pole probed on northerly terrain in the upper portion of the near treeline zone and found HS of 75-85cm. I did not experience any cracking or collapsing in the below treeline zone.\nI found very small pockets of 6-8mm surface hoar that had fallen down. They were very isolated and mostly on northeast aspects in the upper portion of the below treeline zone.\nNear treeline, I primarily traveled on southeast aspects. I immediately noticed a hard layer just below the snow surface. This layer became harder as I ascended higher in the near treeline zone. My ski pen went from about 20cm below treeline to 5cm near treeline. There was quite a bit of spatial variability in snowpack depth from 35cm to 85cm, but I found an average HS of 65-70cm. Similar to below treeline, I did not experience any feedback (collapsing/cracking) in the near treeline zone. This lack of feedback was consistent with the stubborn results I received from my snowpit\u2026",
+  "signs": [],
+  "lat": 40.4242,
+  "lon": -105.8989,
+  "url": "https://avalanche.state.co.us/report/f5d00bfa-2f0c-480d-8e17-aa9d29de15a7"
+ },
+ {
   "date": "2026-12-27",
   "observer": "Anonymous",
   "where": "Seen from car, highway 14, Cameron/Montgomery pass",
@@ -55,20 +82,6 @@
  },
  {
   "date": "2026-12-24",
-  "observer": "Anonymous",
-  "where": "South diamond trees",
-  "hs": [],
-  "notes": "Relatively small slide, likely in the wind slab. The wind felt predominantly out of the north today. Wind has been depositing a ton of snow and the slopes all look loaded.",
-  "signs": [
-   "Saw avalanche",
-   "Cracking (minor)"
-  ],
-  "lat": 40.5174,
-  "lon": -105.9062,
-  "url": "https://avalanche.state.co.us/report/75aff355-3bf2-454e-978d-41e7463e2ff1"
- },
- {
-  "date": "2026-12-24",
   "observer": "JP",
   "where": "I left the Zimmerman Lake trailhead and ascended the standard route up to Montgomery Bowl to make observation\u2026",
   "hs": [
@@ -90,6 +103,20 @@
   "lat": 40.5208,
   "lon": -105.8925,
   "url": "https://avalanche.state.co.us/report/5843f556-ecb7-4c64-afce-70a1e5fd9a06"
+ },
+ {
+  "date": "2026-12-24",
+  "observer": "Anonymous",
+  "where": "South diamond trees",
+  "hs": [],
+  "notes": "Relatively small slide, likely in the wind slab. The wind felt predominantly out of the north today. Wind has been depositing a ton of snow and the slopes all look loaded.",
+  "signs": [
+   "Saw avalanche",
+   "Cracking (minor)"
+  ],
+  "lat": 40.5174,
+  "lon": -105.9062,
+  "url": "https://avalanche.state.co.us/report/75aff355-3bf2-454e-978d-41e7463e2ff1"
  },
  {
   "date": "2026-12-18",
@@ -157,21 +184,6 @@
  },
  {
   "date": "2026-12-12",
-  "observer": "Austin",
-  "where": "Skinned up to West Hotdog from Zimmerman Lake Trailhead.",
-  "hs": [],
-  "notes": "We observed a party of three skiing the West Hotdog Bowl from the skin track\nslightly higher on the ridge. The party gather on a ridge feature running down the east facing bowl. This first two skiers continued down the ridge dropping onto the roughly southeast aspect near the treed gulley. The third skier dropped into the southeast face much higher in the ridge and some seconds later a collapse was heard and a slide formed above the group. It broke down or near to ground with about a 12-18 inch crown. Luckily, the slide didn\u2019t continue travelling downslope to where the group had gathered.",
-  "signs": [
-   "Triggered avalanche",
-   "Cracking (shooting)",
-   "Collapsing (rumbling)"
-  ],
-  "lat": 40.5235,
-  "lon": -105.8767,
-  "url": "https://avalanche.state.co.us/report/06e444da-7b50-43b7-91c2-c3e308f57e89"
- },
- {
-  "date": "2026-12-12",
   "observer": "Hudson",
   "where": "",
   "hs": [],
@@ -184,6 +196,21 @@
   "lat": 40.5237509,
   "lon": -105.8738336,
   "url": "https://avalanche.state.co.us/report/08e91651-9254-402a-9b3b-909020b501e2"
+ },
+ {
+  "date": "2026-12-12",
+  "observer": "Austin",
+  "where": "Skinned up to West Hotdog from Zimmerman Lake Trailhead.",
+  "hs": [],
+  "notes": "We observed a party of three skiing the West Hotdog Bowl from the skin track\nslightly higher on the ridge. The party gather on a ridge feature running down the east facing bowl. This first two skiers continued down the ridge dropping onto the roughly southeast aspect near the treed gulley. The third skier dropped into the southeast face much higher in the ridge and some seconds later a collapse was heard and a slide formed above the group. It broke down or near to ground with about a 12-18 inch crown. Luckily, the slide didn\u2019t continue travelling downslope to where the group had gathered.",
+  "signs": [
+   "Triggered avalanche",
+   "Cracking (shooting)",
+   "Collapsing (rumbling)"
+  ],
+  "lat": 40.5235,
+  "lon": -105.8767,
+  "url": "https://avalanche.state.co.us/report/06e444da-7b50-43b7-91c2-c3e308f57e89"
  },
  {
   "date": "2026-12-09",
@@ -260,19 +287,6 @@
  },
  {
   "date": "2026-11-30",
-  "observer": "Anonymous",
-  "where": "Ascended Montgomery pass and then followed the ridge up to Mr Big.",
-  "hs": [],
-  "notes": "Lots of variable snow conditions. High winds have moved all of the snow to other areas and deposited them in deeper pockets",
-  "signs": [
-   "Cracking (minor)"
-  ],
-  "lat": 40.5428,
-  "lon": -105.907,
-  "url": "https://avalanche.state.co.us/report/ba6136cc-a407-485f-b30a-7143faa98367"
- },
- {
-  "date": "2026-11-30",
   "observer": "Ian",
   "where": "I went up the southeast ridge of South Diamond peak to the summit then descended towards the saddle and back\u2026",
   "hs": [],
@@ -285,6 +299,19 @@
   "lat": 40.5208,
   "lon": -105.8925,
   "url": "https://avalanche.state.co.us/report/4002379d-0341-4f7b-a87c-c03f7ad20206"
+ },
+ {
+  "date": "2026-11-30",
+  "observer": "Anonymous",
+  "where": "Ascended Montgomery pass and then followed the ridge up to Mr Big.",
+  "hs": [],
+  "notes": "Lots of variable snow conditions. High winds have moved all of the snow to other areas and deposited them in deeper pockets",
+  "signs": [
+   "Cracking (minor)"
+  ],
+  "lat": 40.5428,
+  "lon": -105.907,
+  "url": "https://avalanche.state.co.us/report/ba6136cc-a407-485f-b30a-7143faa98367"
  },
  {
   "date": "2026-11-29",
@@ -339,17 +366,6 @@
  {
   "date": "2026-11-05",
   "observer": "Ian",
-  "where": "I hiked from Cameron Pass to the top of South Diamond Peak.",
-  "hs": [],
-  "notes": "Below treeline, the snowpack is less than 5 cm deep and generally melt-forms, and it is melting quickly.\nNear and Above treeline, there is consistent coverage with around 5 to 10 cm on all southeast, east, northeast and north facing slopes with deeper drifts on east and southeast aspects. In a narrow band from 11,000 feet to 11,400 feet, there are facets at the ground with a rain crust on top, more facets, and then a surface melt-freeze crust with surface hoar on top. Above 11,400 feet, the crusts are absent, with frozen facets at the ground and 1-finger-hard, defragmenting particles that are faceting.",
-  "signs": [],
-  "lat": 40.5208,
-  "lon": -105.8925,
-  "url": "https://avalanche.state.co.us/report/7dcd55e2-e7c8-4ac7-86c1-60c834e6913f"
- },
- {
-  "date": "2026-11-05",
-  "observer": "Ian",
   "where": "I drove down Long Draw reservoir road and was able to observe areas in the Neota Wilderness, Comanche Wildern\u2026",
   "hs": [],
   "notes": "",
@@ -357,5 +373,16 @@
   "lat": 40.4805,
   "lon": -105.8222,
   "url": "https://avalanche.state.co.us/report/08fedb6f-f524-4ad5-800e-b4466d06c16c"
+ },
+ {
+  "date": "2026-11-05",
+  "observer": "Ian",
+  "where": "I hiked from Cameron Pass to the top of South Diamond Peak.",
+  "hs": [],
+  "notes": "Below treeline, the snowpack is less than 5 cm deep and generally melt-forms, and it is melting quickly.\nNear and Above treeline, there is consistent coverage with around 5 to 10 cm on all southeast, east, northeast and north facing slopes with deeper drifts on east and southeast aspects. In a narrow band from 11,000 feet to 11,400 feet, there are facets at the ground with a rain crust on top, more facets, and then a surface melt-freeze crust with surface hoar on top. Above 11,400 feet, the crusts are absent, with frozen facets at the ground and 1-finger-hard, defragmenting particles that are faceting.",
+  "signs": [],
+  "lat": 40.5208,
+  "lon": -105.8925,
+  "url": "https://avalanche.state.co.us/report/7dcd55e2-e7c8-4ac7-86c1-60c834e6913f"
  }
 ]
