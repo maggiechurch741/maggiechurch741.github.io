@@ -1,5 +1,16 @@
 [
  {
+  "date": "2026-12-31",
+  "observer": "Anonymous",
+  "where": "",
+  "hs": [],
+  "notes": "Toured into paradise bowl. Below tree line was consistently ground to surface faceted snow which made touring difficult (average 60-70cm). Low snow amount made exit interesting. Dug a quick pit on a NE aspect NTL,10921. Snow depth 90 cm, was very wind loaded. three distinct wind slabs with one finger to fist hardness in between. Picture shows ECTP10 at 82cm. 89-82cm wind slab broke on column isolation for CT test. All wind slabs were about 8-10cm thick. Tried talk to text pit app, looks like I have a learning curve to tackle, snow profile not worth sharing. Other photos are of nokhu crags, and looking north from paradise ridge you can see current snow coverage for most common Cameron pass areas including 12/27 avalanche crow on Mr Big.",
+  "signs": [],
+  "lat": 40.4957133,
+  "lon": -105.8855592,
+  "url": "https://avalanche.state.co.us/report/93cb3e7f-10f8-47da-aef9-25a2b623918e"
+ },
+ {
   "date": "2026-12-29",
   "observer": "JP",
   "where": "I left the Holzwarth Historic Site trailhead and ascended easterly facing terrain towards Green Knoll to make\u2026",
@@ -82,6 +93,20 @@
  },
  {
   "date": "2026-12-24",
+  "observer": "Anonymous",
+  "where": "South diamond trees",
+  "hs": [],
+  "notes": "Relatively small slide, likely in the wind slab. The wind felt predominantly out of the north today. Wind has been depositing a ton of snow and the slopes all look loaded.",
+  "signs": [
+   "Saw avalanche",
+   "Cracking (minor)"
+  ],
+  "lat": 40.5174,
+  "lon": -105.9062,
+  "url": "https://avalanche.state.co.us/report/75aff355-3bf2-454e-978d-41e7463e2ff1"
+ },
+ {
+  "date": "2026-12-24",
   "observer": "JP",
   "where": "I left the Zimmerman Lake trailhead and ascended the standard route up to Montgomery Bowl to make observation\u2026",
   "hs": [
@@ -103,20 +128,6 @@
   "lat": 40.5208,
   "lon": -105.8925,
   "url": "https://avalanche.state.co.us/report/5843f556-ecb7-4c64-afce-70a1e5fd9a06"
- },
- {
-  "date": "2026-12-24",
-  "observer": "Anonymous",
-  "where": "South diamond trees",
-  "hs": [],
-  "notes": "Relatively small slide, likely in the wind slab. The wind felt predominantly out of the north today. Wind has been depositing a ton of snow and the slopes all look loaded.",
-  "signs": [
-   "Saw avalanche",
-   "Cracking (minor)"
-  ],
-  "lat": 40.5174,
-  "lon": -105.9062,
-  "url": "https://avalanche.state.co.us/report/75aff355-3bf2-454e-978d-41e7463e2ff1"
  },
  {
   "date": "2026-12-18",
@@ -145,6 +156,20 @@
  },
  {
   "date": "2026-12-17",
+  "observer": "Anonymous",
+  "where": "South diamond trees.",
+  "hs": [],
+  "notes": "This was the most verbal snowpack I have heard in a while. Tons of settling, especially in the sparse trees. We saw no signs of natural avalanches, but experienced a myriad of settling and shooting cracks on low angle slopes.",
+  "signs": [
+   "Cracking (shooting)",
+   "Collapsing (rumbling)"
+  ],
+  "lat": 40.5208,
+  "lon": -105.8925,
+  "url": "https://avalanche.state.co.us/report/c0a975ec-d99f-4592-b13d-134d13f1f4c7"
+ },
+ {
+  "date": "2026-12-17",
   "observer": "Andrew",
   "where": "I parked at the Zimmerman Lakes trailhead and skinned up the trail towards Montgomery Pass.",
   "hs": [],
@@ -167,20 +192,6 @@
   "lat": 40.4934,
   "lon": -105.9414,
   "url": "https://avalanche.state.co.us/report/2873fde9-9b84-4d15-9397-dffcdcca71ca"
- },
- {
-  "date": "2026-12-17",
-  "observer": "Anonymous",
-  "where": "South diamond trees.",
-  "hs": [],
-  "notes": "This was the most verbal snowpack I have heard in a while. Tons of settling, especially in the sparse trees. We saw no signs of natural avalanches, but experienced a myriad of settling and shooting cracks on low angle slopes.",
-  "signs": [
-   "Cracking (shooting)",
-   "Collapsing (rumbling)"
-  ],
-  "lat": 40.5208,
-  "lon": -105.8925,
-  "url": "https://avalanche.state.co.us/report/c0a975ec-d99f-4592-b13d-134d13f1f4c7"
  },
  {
   "date": "2026-12-12",
@@ -287,6 +298,19 @@
  },
  {
   "date": "2026-11-30",
+  "observer": "Anonymous",
+  "where": "Ascended Montgomery pass and then followed the ridge up to Mr Big.",
+  "hs": [],
+  "notes": "Lots of variable snow conditions. High winds have moved all of the snow to other areas and deposited them in deeper pockets",
+  "signs": [
+   "Cracking (minor)"
+  ],
+  "lat": 40.5428,
+  "lon": -105.907,
+  "url": "https://avalanche.state.co.us/report/ba6136cc-a407-485f-b30a-7143faa98367"
+ },
+ {
+  "date": "2026-11-30",
   "observer": "Ian",
   "where": "I went up the southeast ridge of South Diamond peak to the summit then descended towards the saddle and back\u2026",
   "hs": [],
@@ -299,19 +323,6 @@
   "lat": 40.5208,
   "lon": -105.8925,
   "url": "https://avalanche.state.co.us/report/4002379d-0341-4f7b-a87c-c03f7ad20206"
- },
- {
-  "date": "2026-11-30",
-  "observer": "Anonymous",
-  "where": "Ascended Montgomery pass and then followed the ridge up to Mr Big.",
-  "hs": [],
-  "notes": "Lots of variable snow conditions. High winds have moved all of the snow to other areas and deposited them in deeper pockets",
-  "signs": [
-   "Cracking (minor)"
-  ],
-  "lat": 40.5428,
-  "lon": -105.907,
-  "url": "https://avalanche.state.co.us/report/ba6136cc-a407-485f-b30a-7143faa98367"
  },
  {
   "date": "2026-11-29",
