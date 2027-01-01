@@ -4,6 +4,21 @@
   "observer": "Anonymous",
   "where": "",
   "hs": [],
+  "notes": "I toured to Zimmerman lake, observed via the parking lot. Noticed smaller releases to the skiers left of the main avalanche pictured.",
+  "signs": [
+   "Saw avalanche",
+   "Cracking (unknown)",
+   "Collapsing (unknown)"
+  ],
+  "lat": 40.5306284,
+  "lon": -105.9049354,
+  "url": "https://avalanche.state.co.us/report/6006b5ec-c248-4a00-9ef8-70f2d985be00"
+ },
+ {
+  "date": "2026-12-31",
+  "observer": "Anonymous",
+  "where": "",
+  "hs": [],
   "notes": "Toured into paradise bowl. Below tree line was consistently ground to surface faceted snow which made touring difficult (average 60-70cm). Low snow amount made exit interesting. Dug a quick pit on a NE aspect NTL,10921. Snow depth 90 cm, was very wind loaded. three distinct wind slabs with one finger to fist hardness in between. Picture shows ECTP10 at 82cm. 89-82cm wind slab broke on column isolation for CT test. All wind slabs were about 8-10cm thick. Tried talk to text pit app, looks like I have a learning curve to tackle, snow profile not worth sharing. Other photos are of nokhu crags, and looking north from paradise ridge you can see current snow coverage for most common Cameron pass areas including 12/27 avalanche crow on Mr Big.",
   "signs": [],
   "lat": 40.4957133,
@@ -93,20 +108,6 @@
  },
  {
   "date": "2026-12-24",
-  "observer": "Anonymous",
-  "where": "South diamond trees",
-  "hs": [],
-  "notes": "Relatively small slide, likely in the wind slab. The wind felt predominantly out of the north today. Wind has been depositing a ton of snow and the slopes all look loaded.",
-  "signs": [
-   "Saw avalanche",
-   "Cracking (minor)"
-  ],
-  "lat": 40.5174,
-  "lon": -105.9062,
-  "url": "https://avalanche.state.co.us/report/75aff355-3bf2-454e-978d-41e7463e2ff1"
- },
- {
-  "date": "2026-12-24",
   "observer": "JP",
   "where": "I left the Zimmerman Lake trailhead and ascended the standard route up to Montgomery Bowl to make observation\u2026",
   "hs": [
@@ -128,6 +129,20 @@
   "lat": 40.5208,
   "lon": -105.8925,
   "url": "https://avalanche.state.co.us/report/5843f556-ecb7-4c64-afce-70a1e5fd9a06"
+ },
+ {
+  "date": "2026-12-24",
+  "observer": "Anonymous",
+  "where": "South diamond trees",
+  "hs": [],
+  "notes": "Relatively small slide, likely in the wind slab. The wind felt predominantly out of the north today. Wind has been depositing a ton of snow and the slopes all look loaded.",
+  "signs": [
+   "Saw avalanche",
+   "Cracking (minor)"
+  ],
+  "lat": 40.5174,
+  "lon": -105.9062,
+  "url": "https://avalanche.state.co.us/report/75aff355-3bf2-454e-978d-41e7463e2ff1"
  },
  {
   "date": "2026-12-18",
@@ -156,20 +171,6 @@
  },
  {
   "date": "2026-12-17",
-  "observer": "Anonymous",
-  "where": "South diamond trees.",
-  "hs": [],
-  "notes": "This was the most verbal snowpack I have heard in a while. Tons of settling, especially in the sparse trees. We saw no signs of natural avalanches, but experienced a myriad of settling and shooting cracks on low angle slopes.",
-  "signs": [
-   "Cracking (shooting)",
-   "Collapsing (rumbling)"
-  ],
-  "lat": 40.5208,
-  "lon": -105.8925,
-  "url": "https://avalanche.state.co.us/report/c0a975ec-d99f-4592-b13d-134d13f1f4c7"
- },
- {
-  "date": "2026-12-17",
   "observer": "Andrew",
   "where": "I parked at the Zimmerman Lakes trailhead and skinned up the trail towards Montgomery Pass.",
   "hs": [],
@@ -194,19 +195,18 @@
   "url": "https://avalanche.state.co.us/report/2873fde9-9b84-4d15-9397-dffcdcca71ca"
  },
  {
-  "date": "2026-12-12",
-  "observer": "Hudson",
-  "where": "",
+  "date": "2026-12-17",
+  "observer": "Anonymous",
+  "where": "South diamond trees.",
   "hs": [],
-  "notes": "Location: Hotdogog Bowl\nElevation: 11,160 ft\nAspect: Northeast\nSlope Angle: 30\u201335\u00b0\nAvalanche Type: Suspected Persistent Slab\nDestructive Size: D1\nTrigger: Remote human trigger\nWhile traveling through the Hotdogog Bowl area, we approached from within the bowl and began ascending toward the ridge above. During the ascent, we experienced widespread whumpfing and observed shooting cracks throughout open areas along our skin track. Cracks propagated up to approximately 50 feet in diameter, including across relatively flat terrain.\nAs we progressed into more exposed sections of the bowl, we intentionally avoided avalanche terrain and selected a route that minimized exposure to steeper slopes while continuing toward the ridge.\nFor our descent, we selected a line that primarily avoided steeper terrain. However, a steeper adjacent slope remained immediately to skier\u2019s right of our intended route. The first two skiers descended without incident. On the third descent, the skier remotely triggered a small D1 persistent slab avalanche on the adjacent steeper slope. The skier was approximately 15 feet from the release point.\nThe avalanche had an estimated crown depth of up to 18 inches, a width of approximately 40 feet, and a vertical fall of approximately 10 feet. The avalanche propagated across the slope.\nWe did not perform snowpack tests to identify the specific weak layer responsible for the failure. Therefore, the avalanche is classified as a suspected persistent slab based on the\u2026",
+  "notes": "This was the most verbal snowpack I have heard in a while. Tons of settling, especially in the sparse trees. We saw no signs of natural avalanches, but experienced a myriad of settling and shooting cracks on low angle slopes.",
   "signs": [
-   "Triggered avalanche",
    "Cracking (shooting)",
    "Collapsing (rumbling)"
   ],
-  "lat": 40.5237509,
-  "lon": -105.8738336,
-  "url": "https://avalanche.state.co.us/report/08e91651-9254-402a-9b3b-909020b501e2"
+  "lat": 40.5208,
+  "lon": -105.8925,
+  "url": "https://avalanche.state.co.us/report/c0a975ec-d99f-4592-b13d-134d13f1f4c7"
  },
  {
   "date": "2026-12-12",
@@ -222,6 +222,21 @@
   "lat": 40.5235,
   "lon": -105.8767,
   "url": "https://avalanche.state.co.us/report/06e444da-7b50-43b7-91c2-c3e308f57e89"
+ },
+ {
+  "date": "2026-12-12",
+  "observer": "Hudson",
+  "where": "",
+  "hs": [],
+  "notes": "Location: Hotdogog Bowl\nElevation: 11,160 ft\nAspect: Northeast\nSlope Angle: 30\u201335\u00b0\nAvalanche Type: Suspected Persistent Slab\nDestructive Size: D1\nTrigger: Remote human trigger\nWhile traveling through the Hotdogog Bowl area, we approached from within the bowl and began ascending toward the ridge above. During the ascent, we experienced widespread whumpfing and observed shooting cracks throughout open areas along our skin track. Cracks propagated up to approximately 50 feet in diameter, including across relatively flat terrain.\nAs we progressed into more exposed sections of the bowl, we intentionally avoided avalanche terrain and selected a route that minimized exposure to steeper slopes while continuing toward the ridge.\nFor our descent, we selected a line that primarily avoided steeper terrain. However, a steeper adjacent slope remained immediately to skier\u2019s right of our intended route. The first two skiers descended without incident. On the third descent, the skier remotely triggered a small D1 persistent slab avalanche on the adjacent steeper slope. The skier was approximately 15 feet from the release point.\nThe avalanche had an estimated crown depth of up to 18 inches, a width of approximately 40 feet, and a vertical fall of approximately 10 feet. The avalanche propagated across the slope.\nWe did not perform snowpack tests to identify the specific weak layer responsible for the failure. Therefore, the avalanche is classified as a suspected persistent slab based on the\u2026",
+  "signs": [
+   "Triggered avalanche",
+   "Cracking (shooting)",
+   "Collapsing (rumbling)"
+  ],
+  "lat": 40.5237509,
+  "lon": -105.8738336,
+  "url": "https://avalanche.state.co.us/report/08e91651-9254-402a-9b3b-909020b501e2"
  },
  {
   "date": "2026-12-09",
@@ -298,19 +313,6 @@
  },
  {
   "date": "2026-11-30",
-  "observer": "Anonymous",
-  "where": "Ascended Montgomery pass and then followed the ridge up to Mr Big.",
-  "hs": [],
-  "notes": "Lots of variable snow conditions. High winds have moved all of the snow to other areas and deposited them in deeper pockets",
-  "signs": [
-   "Cracking (minor)"
-  ],
-  "lat": 40.5428,
-  "lon": -105.907,
-  "url": "https://avalanche.state.co.us/report/ba6136cc-a407-485f-b30a-7143faa98367"
- },
- {
-  "date": "2026-11-30",
   "observer": "Ian",
   "where": "I went up the southeast ridge of South Diamond peak to the summit then descended towards the saddle and back\u2026",
   "hs": [],
@@ -323,6 +325,19 @@
   "lat": 40.5208,
   "lon": -105.8925,
   "url": "https://avalanche.state.co.us/report/4002379d-0341-4f7b-a87c-c03f7ad20206"
+ },
+ {
+  "date": "2026-11-30",
+  "observer": "Anonymous",
+  "where": "Ascended Montgomery pass and then followed the ridge up to Mr Big.",
+  "hs": [],
+  "notes": "Lots of variable snow conditions. High winds have moved all of the snow to other areas and deposited them in deeper pockets",
+  "signs": [
+   "Cracking (minor)"
+  ],
+  "lat": 40.5428,
+  "lon": -105.907,
+  "url": "https://avalanche.state.co.us/report/ba6136cc-a407-485f-b30a-7143faa98367"
  },
  {
   "date": "2026-11-29",
