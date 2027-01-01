@@ -1,5 +1,5 @@
 {
- "generated": "2027-01-01T23:33:48+00:00",
+ "generated": "2027-01-01T23:45:25+00:00",
  "legend": {
   "breaks_in": [
    0.5,
@@ -117,7 +117,7 @@
      "lon": -105.88747,
      "elev_ft": 10140.0,
      "depth_in": 16.0,
-     "as_of": "2027-01-01 14:00",
+     "as_of": "2027-01-01 15:00",
      "km": 1.4,
      "trend_in": 17.1
     },
@@ -139,7 +139,7 @@
      "lon": -105.81941,
      "elev_ft": 10680.0,
      "depth_in": 22.5,
-     "as_of": "2027-01-01 14:00",
+     "as_of": "2027-01-01 15:00",
      "km": 13.3,
      "trend_in": 20.7
     },
@@ -172,7 +172,7 @@
      "lon": -105.73588,
      "elev_ft": 10710.0,
      "depth_in": 16.0,
-     "as_of": "2027-01-01 14:00",
+     "as_of": "2027-01-01 15:00",
      "km": 16.4,
      "trend_in": 20.9
     },
@@ -238,7 +238,7 @@
      "lon": -105.77018,
      "elev_ft": 10240.0,
      "depth_in": 20.0,
-     "as_of": "2027-01-01 14:00",
+     "as_of": "2027-01-01 15:00",
      "km": 33.3,
      "trend_in": 17.8
     },
@@ -249,7 +249,7 @@
      "lon": -106.04675,
      "elev_ft": 9710.0,
      "depth_in": 15.0,
-     "as_of": "2027-01-01 14:00",
+     "as_of": "2027-01-01 15:00",
      "km": 41.5,
      "trend_in": 14.3
     },
@@ -282,7 +282,7 @@
      "lon": -105.66404,
      "elev_ft": 8940.0,
      "depth_in": 14.0,
-     "as_of": "2027-01-01 14:00",
+     "as_of": "2027-01-01 15:00",
      "km": 45.1,
      "trend_in": 9.2
     },
@@ -361,8 +361,8 @@
    "treeline_ft": 11149,
    "surface": {
     "alpine": {
-     "type": "Wind-loaded",
-     "why": "159 h strong wind this week",
+     "type": "Melt-freeze crust",
+     "why": "3 h above freezing since the last snow",
      "elev_ft": 11461
     },
     "below": {
@@ -518,7 +518,7 @@
      "lon": -105.73588,
      "elev_ft": 10710.0,
      "depth_in": 16.0,
-     "as_of": "2027-01-01 14:00",
+     "as_of": "2027-01-01 15:00",
      "km": 4.7,
      "trend_in": 20.3
     },
@@ -529,7 +529,7 @@
      "lon": -105.81941,
      "elev_ft": 10680.0,
      "depth_in": 22.5,
-     "as_of": "2027-01-01 14:00",
+     "as_of": "2027-01-01 15:00",
      "km": 9.8,
      "trend_in": 20.1
     },
@@ -575,7 +575,7 @@
      "depth_in": 11.0,
      "as_of": "2027-01-01 15:00",
      "km": 21.0,
-     "trend_in": 11.2
+     "trend_in": 11.3
     },
     {
      "triplet": "1031:CO:SNTL",
@@ -595,7 +595,7 @@
      "lon": -105.88747,
      "elev_ft": 10140.0,
      "depth_in": 16.0,
-     "as_of": "2027-01-01 14:00",
+     "as_of": "2027-01-01 15:00",
      "km": 21.5,
      "trend_in": 16.4
     },
@@ -660,10 +660,10 @@
      "lat": 40.0359,
      "lon": -105.75472,
      "elev_ft": 10630.0,
-     "depth_in": 18.0,
-     "as_of": "2027-01-01 14:00",
+     "depth_in": 18.5,
+     "as_of": "2027-01-01 15:00",
      "km": 40.5,
-     "trend_in": 19.7
+     "trend_in": 19.8
     },
     {
      "triplet": "838:CO:SNTL",
@@ -672,7 +672,7 @@
      "lon": -105.57562,
      "elev_ft": 10330.0,
      "depth_in": 11.0,
-     "as_of": "2027-01-01 14:00",
+     "as_of": "2027-01-01 15:00",
      "km": 42.1,
      "trend_in": 17.7
     },
@@ -705,7 +705,7 @@
      "lon": -105.77018,
      "elev_ft": 10240.0,
      "depth_in": 20.0,
-     "as_of": "2027-01-01 14:00",
+     "as_of": "2027-01-01 15:00",
      "km": 45.7,
      "trend_in": 17.1
     }
@@ -735,13 +735,13 @@
      "n": 18
     },
     "idw": {
-     "rmse_in": 6.6,
+     "rmse_in": 6.7,
      "bias_in": -0.4,
      "n": 18
     },
     "model": {
      "rmse_in": 4.0,
-     "bias_in": -0.3,
+     "bias_in": -0.4,
      "n": 18
     }
    },
@@ -876,7 +876,7 @@
      "depth_in": 8.0,
      "as_of": "2027-01-01 15:00",
      "km": 14.4,
-     "trend_in": 13.6
+     "trend_in": 13.7
     },
     {
      "triplet": "838:CO:SNTL",
@@ -885,9 +885,9 @@
      "lon": -105.57562,
      "elev_ft": 10330.0,
      "depth_in": 11.0,
-     "as_of": "2027-01-01 14:00",
+     "as_of": "2027-01-01 15:00",
      "km": 14.8,
-     "trend_in": 16.0
+     "trend_in": 16.1
     },
     {
      "triplet": "322:CO:SNTL",
@@ -906,8 +906,8 @@
      "lat": 40.0359,
      "lon": -105.75472,
      "elev_ft": 10630.0,
-     "depth_in": 18.0,
-     "as_of": "2027-01-01 14:00",
+     "depth_in": 18.5,
+     "as_of": "2027-01-01 15:00",
      "km": 22.1,
      "trend_in": 17.9
     },
@@ -940,7 +940,7 @@
      "lon": -105.73588,
      "elev_ft": 10710.0,
      "depth_in": 16.0,
-     "as_of": "2027-01-01 14:00",
+     "as_of": "2027-01-01 15:00",
      "km": 33.5,
      "trend_in": 18.4
     },
@@ -951,7 +951,7 @@
      "lon": -105.81941,
      "elev_ft": 10680.0,
      "depth_in": 22.5,
-     "as_of": "2027-01-01 14:00",
+     "as_of": "2027-01-01 15:00",
      "km": 35.5,
      "trend_in": 18.2
     },
@@ -975,7 +975,7 @@
      "depth_in": 18.0,
      "as_of": "2027-01-01 15:00",
      "km": 42.3,
-     "trend_in": 20.9
+     "trend_in": 21.0
     },
     {
      "triplet": "1123:CO:SNTL",
@@ -997,7 +997,7 @@
      "depth_in": 21.0,
      "as_of": "2027-01-01 15:00",
      "km": 43.0,
-     "trend_in": 15.8
+     "trend_in": 15.9
     },
     {
      "triplet": "335:CO:SNTL",
@@ -1008,7 +1008,7 @@
      "depth_in": 21.0,
      "as_of": "2027-01-01 15:00",
      "km": 44.4,
-     "trend_in": 22.0
+     "trend_in": 22.1
     },
     {
      "triplet": "1122:CO:SNTL",
@@ -1028,7 +1028,7 @@
      "lon": -105.88747,
      "elev_ft": 10140.0,
      "depth_in": 16.0,
-     "as_of": "2027-01-01 14:00",
+     "as_of": "2027-01-01 15:00",
      "km": 49.5,
      "trend_in": 14.9
     },
@@ -1041,11 +1041,11 @@
      "depth_in": 14.0,
      "as_of": "2027-01-01 15:00",
      "km": 49.9,
-     "trend_in": 11.0
+     "trend_in": 11.1
     }
    ],
    "trend": {
-    "in_per_1000ft": 6.1,
+    "in_per_1000ft": 6.2,
     "capped_above_ft": 12120
    },
    "wind": {
@@ -1082,7 +1082,7 @@
    "sentinel2": {
     "date": "2026-12-21",
     "id": "S2C_13TDE_20261221_0_L2A",
-    "network_change_since_in": -2.0,
+    "network_change_since_in": -1.5,
     "open_seen_bare_pct": 26.7,
     "model_snow_but_s2_bare_pct": 26.7,
     "used": true
@@ -1107,8 +1107,8 @@
    "treeline_ft": 11095,
    "surface": {
     "alpine": {
-     "type": "Sun crust",
-     "why": "11 h of strong sun on sunny slopes since the last snow",
+     "type": "Melt-freeze crust",
+     "why": "3 h above freezing since the last snow",
      "elev_ft": 11466
     },
     "below": {
